@@ -101,27 +101,78 @@ video {
 }
 
 @media (max-width: 768px) {
-  body {
-    display: flex;
-    flex-direction: column;
-    padding: 15px;
-  }
-  
-  .top-header, .main-content {
-    grid-column: auto;
-    text-align: center;
-  }
-  
-  .main-nav {
-    position: static;
-    flex-direction: row;
-    width: 100%;
-  }
+    body {
+        display: flex;
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+        background-attachment: scroll; /* чтобы фон не тормозил на телефонах */
+    }
 
-  .main-nav a {
-    flex: 1;
-    text-align: center;
-  }
+    /* Удобное меню плитками (по 2 кнопки в ряд, без вылезания за экран) */
+    .main-nav {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .main-nav a {
+        flex: 1 1 40%;
+        text-align: center;
+        padding: 12px 10px;
+        font-size: 1rem;
+    }
+
+    /* Заголовок страницы */
+    .top-header {
+        grid-column: auto;
+        text-align: center;
+        margin-bottom: 5px;
+    }
+
+    .top-header h1 {
+        font-size: 2rem;
+    }
+
+    /* Основной контент на всю ширину */
+    .main-content {
+        grid-column: auto;
+        text-align: left;
+        max-width: 100%;
+        font-size: 1.05rem;
+    }
+
+    /* Блоки «картинка + текст» и «медиа + текст» перестраиваем вертикально */
+    .side-by-side,
+    .media-container {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .hero-image,
+    video,
+    .media-container p {
+        width: 100%;
+    }
+
+    /* Кнопки на странице контактов и в формах — на всю ширину для удобного нажатия пальцем */
+    .contact-btn {
+        width: 100%;
+        margin-right: 0;
+        font-size: 17px;
+        padding: 14px;
+    }
+
+    /* Форма обратной связи / записи на курс */
+    .sleep-form-section {
+        padding: 18px 15px;
+        margin-top: 20px;
+    }
 }
 .side-by-side {
     display: flex;
