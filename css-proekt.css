@@ -33,12 +33,12 @@ body {
 }
 
 .main-content {
-    grid-column: 2 / 3;
-    text-align: left;
-    max-width: 100%;
-    font-size: 1.2rem;
-    line-height: 1.6;
-    color: #9ACD32;
+  grid-column: 2 / 3;
+  text-align: left;
+  max-width: 100%;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #9ACD32;
 }
 
 .main-nav {
@@ -66,238 +66,207 @@ body {
 }
 
 .main-nav a:hover {
-  background-color:#9ACD32;
+  background-color: #9ACD32;
   transform: translateX(4px);
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
 }
 
 .main-nav a.active {
-    background-color:#1a3300;
-    color: #9ACD32;
-    border-color:#1a3300;
+  background-color: #1a3300;
+  color: #9ACD32;
+  border-color: #1a3300;
 }
+
 video {
-    width: 100%;
-    height: auto;
-    display: block;
-    margin-left: 0;
-    margin-right: auto;
-    margin-top: 50px;
-    border-radius: 20px;
-	width: 75%; 
-    height: auto;
+  width: 75%; 
+  height: auto;
+  display: block;
+  margin-left: 0;
+  margin-right: auto;
+  margin-top: 50px;
+  border-radius: 20px;
 }
+
 .media-container {
-    width: 100%; 
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    margin-top: 20px;
+  width: 100%; 
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 20px;
 }
 
 .media-container p {
-    width: 25%; 
-    margin: 0;
+  width: 25%; 
+  margin: 0;
 }
 
-@media (max-width: 768px) {
-    body {
-        display: flex;
-        flex-direction: column;
-        padding: 15px;
-        gap: 15px;
-        background-attachment: scroll; /* чтобы фон не тормозил на телефонах */
-    }
-@media (max-width: 768px) {
-    body {
-        display: flex;
-        flex-direction: column;
-        padding: 15px;
-        gap: 15px;
-        background-attachment: scroll;
-    }
-
-    .top-header {
-        order: 1;
-        grid-column: auto;
-        text-align: center;
-        margin-bottom: 5px;
-    }
-
-    .top-header h1 {
-        font-size: 2rem;
-    }
-
-    .main-nav {
-        order: 2;
-        position: static;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-        width: 100%;
-    }
-
-    .main-nav a {
-        flex: 1 1 40%;
-        text-align: center;
-        padding: 12px 10px;
-        font-size: 1rem;
-    }
-
-    .main-content {
-        order: 3;
-        grid-column: auto;
-        text-align: left;
-        max-width: 100%;
-        font-size: 1.05rem;
-    }
-
-    .side-by-side,
-    .media-container {
-        flex-direction: column;
-        gap: 15px;
-        margin-top: 25px;
-    }
-
-    .hero-image,
-    video,
-    .media-container p {
-        width: 100%;
-    }
-
-    .contact-btn {
-        width: 100%;
-        margin-right: 0;
-        font-size: 17px;
-        padding: 14px;
-    }
-
-    .sleep-form-section {
-        padding: 18px 15px;
-        margin-top: 20px;
-    }
-}
-    /* Блоки «картинка + текст» и «медиа + текст» перестраиваем вертикально */
-    .side-by-side,
-    .media-container {
-        flex-direction: column;
-        gap: 15px;
-        margin-top: 25px;
-    }
-
-    .hero-image,
-    video,
-    .media-container p {
-        width: 100%;
-    }
-
-    /* Кнопки на странице контактов и в формах — на всю ширину для удобного нажатия пальцем */
-    .contact-btn {
-        width: 100%;
-        margin-right: 0;
-        font-size: 17px;
-        padding: 14px;
-    }
-
-    /* Форма обратной связи / записи на курс */
-    .sleep-form-section {
-        padding: 18px 15px;
-        margin-top: 20px;
-    }
-}
 .side-by-side {
-    display: flex;
-    align-items: center;    
-    gap: 50px;             
-    margin-top: 50px;
+  display: flex;
+  align-items: center;    
+  gap: 50px;             
+  margin-top: 50px;
 }
 
 .hero-image {
-    width: 60%;              
-    height: auto;
-    border-radius: 10px;
+  width: 60%;              
+  height: auto;
+  border-radius: 10px;
 }
 
 .side-by-side p {
-    flex: 1;                 
-    margin: 0;
-	font-size: 15px;
+  flex: 1;                 
+  margin: 0;
+  font-size: 15px;
 }
 
 .contact-btn {
-    background-color: #9acd32; 
-    color: #333;
-    border: 2px solid #b5e655;
-    border-radius: 12px;
-    padding: 12px 20px;
-    font-size: 20px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-right: 10px;
-    margin-bottom: 10px;
-    transition: 0.3s;
+  background-color: #9acd32; 
+  color: #333;
+  border: 2px solid #b5e655;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  transition: 0.3s;
 }
 
 .contact-btn:hover {
-    background-color: #26380a;
-    color: #9acd32;
+  background-color: #26380a;
+  color: #9acd32;
 }
+
 .sleep-form-section {
-    width: 100%;
-    max-width: 100%;
-    margin-top: 30px;
-    padding: 25px 30px;
-    background-color: rgba(26, 36, 8, 0.88);
-    border: 2px solid #9acd32;
-    border-radius: 18px;
-    box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 30px;
+  padding: 25px 30px;
+  background-color: rgba(26, 36, 8, 0.88);
+  border: 2px solid #9acd32;
+  border-radius: 18px;
+  box-sizing: border-box;
 }
 
 .sleep-form-section h2 {
-    margin-top: 0;
-    color: #b5e655;
+  margin-top: 0;
+  color: #b5e655;
 }
 
 .sleep-form .form-group {
-    margin-bottom: 18px;
-    width: 100%;
+  margin-bottom: 18px;
+  width: 100%;
 }
 
 .sleep-form label {
-    display: block;
-    margin-bottom: 8px;
-    color: #d4ff70;
-    font-size: 16px;
+  display: block;
+  margin-bottom: 8px;
+  color: #d4ff70;
+  font-size: 16px;
 }
 
 .sleep-form input[type="text"],
 .sleep-form input[type="email"],
 .sleep-form textarea {
-    width: 100%;
-    padding: 12px 15px;
-    border-radius: 12px;
-    border: 2px solid #9acd32;
-    background-color: #1a2408;
-    color: #e8f5c8;
-    font-size: 16px;
-    font-family: inherit;
-    box-sizing: border-box;
-    resize: vertical;
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 2px solid #9acd32;
+  background-color: #1a2408;
+  color: #e8f5c8;
+  font-size: 16px;
+  font-family: inherit;
+  box-sizing: border-box;
+  resize: vertical;
 }
 
 .sleep-form input:focus,
 .sleep-form textarea:focus {
-    outline: none;
-    border-color: #d4ff70;
-    background-color: #26380a;
+  outline: none;
+  border-color: #d4ff70;
+  background-color: #26380a;
 }
 
 .sleep-form .contact-btn {
-    margin-top: 10px;
+  margin-top: 10px;
+  width: 100%;
+  padding: 14px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+/* =========================================
+   АДАПТАЦІЯ ПІД ТЕЛЕФОН (ЗАВЖДИ В КІНЦІ)
+   ========================================= */
+@media (max-width: 768px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    gap: 15px;
+    background-attachment: scroll;
+  }
+
+  .top-header {
+    order: 1;
+    grid-column: auto;
+    text-align: center;
+    margin-bottom: 5px;
+  }
+
+  .top-header h1 {
+    font-size: 2rem;
+  }
+
+  .main-nav {
+    order: 2;
+    position: static;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
     width: 100%;
-    padding: 14px;
+  }
+
+  .main-nav a {
+    flex: 1 1 40%;
+    text-align: center;
+    padding: 12px 10px;
+    font-size: 1rem;
+  }
+
+  .main-content {
+    order: 3;
+    grid-column: auto;
+    text-align: left;
+    max-width: 100%;
+    font-size: 1.05rem;
+  }
+
+  .side-by-side,
+  .media-container {
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+  }
+
+  .hero-image,
+  video,
+  .media-container p {
+    width: 100%;
+  }
+
+  .contact-btn {
+    width: 100%;
+    margin-right: 0;
     font-size: 17px;
-    cursor: pointer;
+    padding: 14px;
+  }
+
+  .sleep-form-section {
+    padding: 18px 15px;
+    margin-top: 20px;
+  }
 }
