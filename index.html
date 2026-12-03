@@ -1,75 +1,162 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8">
-  <title>сон</title>
-  <link rel="stylesheet" href="css-proekt.css?v=2">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СОН — простір спокою та відновлення</title>
+    <link rel="stylesheet" href="css-proekt.css?v=3">
 </head>
 <body>
 
-  <header class="top-header">
-    <h1>СОН</h1>
-  </header>
-  <main class="main-content">
-    <p>«Сон — це насправді дивовижно складна і досі невивчена до кінця річ. Мільйони людей щовечора зіштовхуються з труднощами, намагаючись просто заснути та відновити сили...»</p>
-	<div class="side-by-side">
-        <img src="головна 1.jpg" alt="Сон" class="hero-image">
-        <p>Якщо думки після довгого дня не дають спокою, а безсоння заважає повноцінно відпочити — ти не один. Ми створили цей сайт, щоб допомогти тобі легко розслабитися, зняти напругу та поринути у глибокий, здоровий сон.</p>
-    </div>
-  </main>
-  <nav class="main-nav">
-      <a href="index.html" class="active">головна</a>
-      <a href="podcasts.html">подкасти</a>
-      <a href="contacts.html">контакти</a>
-	  <a href="breath.html">дихання</a>
-	  <a href="contacts.html">про проєкт</a>
+    <header class="top-header">
+        <div class="hero-tags">
+            <span class="tag-pill">ЗДОРОВИЙ СОН</span>
+            <span class="tag-pill">ПОДКАСТИ</span>
+            <span class="tag-pill">ДИХАННЯ</span>
+        </div>
+        <h1>СОН</h1>
+        <p class="hero-subtitle">«Сон — це насправді дивовижно складна і досі невивчена до кінця річ. Мільйони людей щовечора зіштовхуються з труднощами, намагаючись просто заснути та відновити сили...»</p>
+        
+        <div class="hero-actions">
+            <a href="podcasts.html" class="btn-pill btn-solid">🎧 Слухати подкасти</a>
+            <a href="breath.html" class="btn-pill btn-outline">🌬️ Практики дихання</a>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <a href="index.html" class="active">головна</a>
+        <a href="podcasts.html">подкасти</a>
+        <a href="contacts.html">контакти</a>
+        <a href="breath.html">дихання</a>
+        <a href="about.html">про проєкт</a>
     </nav>
-	<div class="hero-section">
-    </div>
-	<footer>
-	<p>розробниця учениця 11-д класу Поліна Бороденко (друге ім'я - безкінечне безсоння)</p>
-	
-	<section class="sleep-form-section" style="margin-top: 30px;">
-    <h2>Реєстрація на курс із практик засинання 🌙</h2>
-    <p>Оберіть програму курсу та зручний темп, щоб навчитися легко та швидко засинати:</p>
 
-    <form id="sleepForm" class="sleep-form">
-        <div class="form-group">
-            <label for="userName"><strong>Прізвище та ім'я:</strong></label>
-            <input type="text" id="userName" placeholder="Введіть ваше прізвище та ім'я" required>
-        </div>
-        <div class="form-group">
-            <label for="userAge"><strong>Ваш вік:</strong></label>
-            <input type="number" id="userAge" min="5" max="120" placeholder="Наприклад: 16" required>
-        </div>
-        <div class="form-group">
-            <label for="courseName"><strong>Оберіть курс:</strong></label>
-            <select id="courseName">
-                <option value="Швидке засинання за 5 хвилин">Швидке засинання за 5 хвилин</option>
-                <option value="Вечірні дихальні техніки">Вечірні дихальні техніки</option>
-                <option value="Здоровий режим сну для студентів і школярів">Здоровий режим сну для студентів і школярів</option>
-                <option value="Антистрес та глибоке розслаблення перед сном">Антистрес та глибоке розслаблення перед сном</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <strong>Тривалість курсу:</strong><br>
-            <label class="radio-label">
-                <input type="radio" name="coursePace" value="Експрес-курс (7 днів)" checked> Експрес-курс (7 днів)
-            </label><br>
-            <label class="radio-label">
-                <input type="radio" name="coursePace" value="Поглиблений курс (21 день)"> Поглиблений курс (21 день)
-            </label>
-        </div>
-        <div class="form-group">
-            <label class="checkbox-label">
-                <input type="checkbox" id="confirmCourse"> Підтверджую запис на курс та згоден(на) виконувати вечірні практики
-            </label>
-        </div>
+    <main class="main-content">
+        
+        <!-- Секція 1: 4 овальні капсули (як у референсі "Карелия") -->
+        <section class="section-block">
+            <span class="section-kicker">ЯК ЦЕ ПРАЦЮЄ</span>
+            <div class="capsules-grid">
+                <div class="capsule-card">
+                    <span class="capsule-num">01</span>
+                    <span class="capsule-icon">🌙</span>
+                    <h3>Тиша</h3>
+                    <p>Знижуємо інформаційний шум перед сном</p>
+                </div>
+                <div class="capsule-card">
+                    <span class="capsule-num">02</span>
+                    <span class="capsule-icon">🌬️</span>
+                    <h3>Дихання</h3>
+                    <p>Уповільнюємо пульс за 2–3 хвилини</p>
+                </div>
+                <div class="capsule-card">
+                    <span class="capsule-num">03</span>
+                    <span class="capsule-icon">🎧</span>
+                    <h3>Голос</h3>
+                    <p>Монотонні історії відволікають від тривог</p>
+                </div>
+                <div class="capsule-card">
+                    <span class="capsule-num">04</span>
+                    <span class="capsule-icon">✨</span>
+                    <h3>Відновлення</h3>
+                    <p>Легке пробудження без відчуття втоми</p>
+                </div>
+            </div>
+        </section>
 
-        <button type="submit" class="contact-btn">Записатися на курс</button>
-    </form>
-    <div id="formResult"></div>
-</section>
-<script src="script.js"></script>
+        <!-- Секція 2: Зигзаг із пунктирною стежкою та твоєю картинкою в арочній рамці -->
+        <section class="section-block">
+            <span class="section-kicker">МАРШРУТ У СПОКІЙ</span>
+            
+            <div class="zigzag-path">
+                <!-- Крок 1: Твоя картинка "головна 1.jpg" в арці + твій текст -->
+                <div class="zigzag-row">
+                    <div class="arch-frame">
+                        <img src="головна 1.jpg" alt="Сон">
+                    </div>
+                    <div class="zigzag-text">
+                        <span class="step-badge">КРОК 01 • ВЕЧІРНІЙ РИТУАЛ</span>
+                        <h2>Ти не один у боротьбі з безсонням</h2>
+                        <p>Якщо думки після довгого дня не дають спокою, а безсоння заважає повноцінно відпочити — ти не один. Ми створили цей сайт, щоб допомогти тобі легко розслабитися, зняти напругу та поринути у глибокий, здоровий сон.</p>
+                    </div>
+                </div>
+
+                <!-- Крок 2: Текст зліва — картка-практика справа -->
+                <div class="zigzag-row reverse">
+                    <div class="zigzag-text">
+                        <span class="step-badge">КРОК 02 • ТЕХНІКА 4-7-8</span>
+                        <h2>Дихай повільно — засинай швидше</h2>
+                        <p>Ритмічне дихання допомагає нервовій системі зрозуміти, що ти в безпеці. Спробуй інтерактивний тренажер дихання прямо на сайті перед тим, як вимкнути світло.</p>
+                        <a href="breath.html" class="text-link">Перейти до тренажера →</a>
+                    </div>
+                    <div class="feature-box">
+                        <div class="stat-row">
+                            <span class="stat-big">4 сек</span>
+                            <span>спокійний вдих носом</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-big">7 сек</span>
+                            <span>м'яка затримка дихання</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-big">8 сек</span>
+                            <span>довгий видих і розслаблення</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секція 3: Твоя форма реєстрації на курс -->
+        <section class="sleep-form-section">
+            <h2>Реєстрація на курс із практик засинання 🌙</h2>
+            <p>Оберіть програму курсу та зручний темп, щоб навчитися легко та швидко засинати:</p>
+
+            <form id="sleepForm" class="sleep-form">
+                <div class="form-group">
+                    <label for="userName"><strong>Прізвище та ім'я:</strong></label>
+                    <input type="text" id="userName" placeholder="Введіть ваше прізвище та ім'я" required>
+                </div>
+                <div class="form-group">
+                    <label for="userAge"><strong>Ваш вік:</strong></label>
+                    <input type="number" id="userAge" min="5" max="120" placeholder="Наприклад: 16" required>
+                </div>
+                <div class="form-group">
+                    <label for="courseName"><strong>Оберіть курс:</strong></label>
+                    <select id="courseName">
+                        <option value="Швидке засинання за 5 хвилин">Швидке засинання за 5 хвилин</option>
+                        <option value="Вечірні дихальні техніки">Вечірні дихальні техніки</option>
+                        <option value="Здоровий режим сну для студентів і школярів">Здоровий режим сну для студентів і школярів</option>
+                        <option value="Антистрес та глибоке розслаблення перед сном">Антистрес та глибоке розслаблення перед сном</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <strong>Тривалість курсу:</strong><br>
+                    <label class="radio-label">
+                        <input type="radio" name="coursePace" value="Експрес-курс (7 днів)" checked> Експрес-курс (7 днів)
+                    </label><br>
+                    <label class="radio-label">
+                        <input type="radio" name="coursePace" value="Поглиблений курс (21 день)"> Поглиблений курс (21 день)
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="confirmCourse"> Підтверджую запис на курс та згоден(на) виконувати вечірні практики
+                    </label>
+                </div>
+
+                <button type="submit" class="contact-btn">Записатися на курс</button>
+            </form>
+            <div id="formResult"></div>
+        </section>
+
+        <!-- Твій підпис розробниці -->
+        <footer class="site-footer">
+            <p>розробниця учениця 11-д класу Поліна Бороденко (друге ім'я - безкінечне безсоння)</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
