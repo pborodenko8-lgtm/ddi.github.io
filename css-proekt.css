@@ -108,9 +108,28 @@ video {
         gap: 15px;
         background-attachment: scroll; /* чтобы фон не тормозил на телефонах */
     }
+@media (max-width: 768px) {
+    body {
+        display: flex;
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+        background-attachment: scroll;
+    }
 
-    /* Удобное меню плитками (по 2 кнопки в ряд, без вылезания за экран) */
+    .top-header {
+        order: 1;
+        grid-column: auto;
+        text-align: center;
+        margin-bottom: 5px;
+    }
+
+    .top-header h1 {
+        font-size: 2rem;
+    }
+
     .main-nav {
+        order: 2;
         position: static;
         display: flex;
         flex-direction: row;
@@ -127,25 +146,39 @@ video {
         font-size: 1rem;
     }
 
-    /* Заголовок страницы */
-    .top-header {
-        grid-column: auto;
-        text-align: center;
-        margin-bottom: 5px;
-    }
-
-    .top-header h1 {
-        font-size: 2rem;
-    }
-
-    /* Основной контент на всю ширину */
     .main-content {
+        order: 3;
         grid-column: auto;
         text-align: left;
         max-width: 100%;
         font-size: 1.05rem;
     }
 
+    .side-by-side,
+    .media-container {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .hero-image,
+    video,
+    .media-container p {
+        width: 100%;
+    }
+
+    .contact-btn {
+        width: 100%;
+        margin-right: 0;
+        font-size: 17px;
+        padding: 14px;
+    }
+
+    .sleep-form-section {
+        padding: 18px 15px;
+        margin-top: 20px;
+    }
+}
     /* Блоки «картинка + текст» и «медиа + текст» перестраиваем вертикально */
     .side-by-side,
     .media-container {
