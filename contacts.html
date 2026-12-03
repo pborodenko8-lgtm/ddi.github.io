@@ -32,6 +32,37 @@
         
         </div>
     </main>
+
+
+<section class="sleep-form-section" style="margin-top: 30px;">
+    <h2>Зворотний зв'язок 🌙</h2>
+    <p>Маєш питання або пропозиції щодо практик сну? Напиши нам:</p>
+
+    <form id="contactForm" class="sleep-form" novalidate>
+        <!-- 1. Поле для імені -->
+        <div class="form-group">
+            <label for="senderName"><strong>Ваше ім'я:</strong></label>
+            <input type="text" id="senderName" name="name" placeholder="Введіть ваше ім'я" required>
+        </div>
+
+        <!-- 2. Поле для електронної пошти -->
+        <div class="form-group">
+            <label for="senderEmail"><strong>Електронна пошта:</strong></label>
+            <input type="email" id="senderEmail" name="email" placeholder="example@gmail.com" required>
+        </div>
+
+        <!-- 3. Поле для повідомлення -->
+        <div class="form-group">
+            <label for="senderMessage"><strong>Повідомлення:</strong></label>
+            <textarea id="senderMessage" name="message" rows="4" placeholder="Напишіть ваше повідомлення..." required></textarea>
+        </div>
+
+        <button type="submit" class="contact-btn">Надіслати повідомлення</button>
+    </form>
+
+    <!-- Блок для повідомлень про помилку або успішну відправку -->
+    <div id="formStatus"></div>
+</section>
 <script src="script.js"></script>
 </body>
 </html>

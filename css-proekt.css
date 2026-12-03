@@ -160,3 +160,24 @@ video {
     background-color: #26380a;
     color: #9acd32;
 }
+.sleep-form input[type="text"],
+.sleep-form input[type="email"],
+.sleep-form textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid #9acd32;
+    background-color: #1a2408;
+    color: #e8f5c8;
+    font-size: 15px;
+    font-family: inherit;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+.sleep-form input:focus,
+.sleep-form textarea:focus {
+    outline: none;
+    border-color: #d4ff70;
+    background-color: #26380a;
+}
