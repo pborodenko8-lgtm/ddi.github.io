@@ -33,12 +33,12 @@ body {
 }
 
 .main-content {
-  grid-column: 2 / 3;
-  text-align: left;
-  max-width: 800px;
-  font-size: 1.2rem;
-  line-height: 1.6;
-  color: #9ACD32;
+    grid-column: 2 / 3;
+    text-align: left;
+    max-width: 100%;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #9ACD32;
 }
 
 .main-nav {
@@ -160,16 +160,44 @@ video {
     background-color: #26380a;
     color: #9acd32;
 }
+.sleep-form-section {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 30px;
+    padding: 25px 30px;
+    background-color: rgba(26, 36, 8, 0.88);
+    border: 2px solid #9acd32;
+    border-radius: 18px;
+    box-sizing: border-box;
+}
+
+.sleep-form-section h2 {
+    margin-top: 0;
+    color: #b5e655;
+}
+
+.sleep-form .form-group {
+    margin-bottom: 18px;
+    width: 100%;
+}
+
+.sleep-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #d4ff70;
+    font-size: 16px;
+}
+
 .sleep-form input[type="text"],
 .sleep-form input[type="email"],
 .sleep-form textarea {
     width: 100%;
-    padding: 10px;
-    border-radius: 10px;
+    padding: 12px 15px;
+    border-radius: 12px;
     border: 2px solid #9acd32;
     background-color: #1a2408;
     color: #e8f5c8;
-    font-size: 15px;
+    font-size: 16px;
     font-family: inherit;
     box-sizing: border-box;
     resize: vertical;
@@ -180,4 +208,12 @@ video {
     outline: none;
     border-color: #d4ff70;
     background-color: #26380a;
+}
+
+.sleep-form .contact-btn {
+    margin-top: 10px;
+    width: 100%;
+    padding: 14px;
+    font-size: 17px;
+    cursor: pointer;
 }
