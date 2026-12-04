@@ -3,25 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>СОН — простір спокою та відновлення</title>
-    <link rel="stylesheet" href="css-proekt.css?v=3">
+    <title>СОН — покроковий путівник у спокій</title>
+    <link rel="stylesheet" href="css-proekt.css?v=8">
 </head>
-<body>
+<body class="theme-forest" id="siteBody">
 
-    <header class="top-header">
-        <div class="hero-tags">
-            <span class="tag-pill">ЗДОРОВИЙ СОН</span>
-            <span class="tag-pill">ПОДКАСТИ</span>
-            <span class="tag-pill">ДИХАННЯ</span>
-        </div>
-        <h1>СОН</h1>
-        <p class="hero-subtitle">«Сон — це насправді дивовижно складна і досі невивчена до кінця річ. Мільйони людей щовечора зіштовхуються з труднощами, намагаючись просто заснути та відновити сили...»</p>
-        
-        <div class="hero-actions">
-            <a href="podcasts.html" class="btn-pill btn-solid">🎧 Слухати подкасти</a>
-            <a href="breath.html" class="btn-pill btn-outline">🌬️ Практики дихання</a>
-        </div>
-    </header>
+    <!-- Фоновий контейнер для ефектів на весь екран (світлячки / туман) -->
+    <div class="ambient-effects" id="ambientEffects"></div>
 
     <nav class="main-nav">
         <a href="index.html" class="active">головна</a>
@@ -31,132 +19,205 @@
         <a href="about.html">про проєкт</a>
     </nav>
 
+    <header class="top-header hero-split">
+        <div class="hero-left">
+            <div class="hero-tags">
+                <span class="tag-pill">ПОКРОКОВА ІНСТРУКЦІЯ</span>
+                <span class="tag-pill">ТЕОРІЯ СНУ</span>
+                <span class="tag-pill">КОНСТРУКТОР СПОКОЮ</span>
+            </div>
+            <h1>СОН</h1>
+            <p class="hero-subtitle">«Сон — це дивовижно складна і досі невивчена до кінця річ. Якщо ввечері думки не дають спокою, а безсоння заважає відновити сили — цей сайт працює як покроковий конструктор, який м'яко проведе тебе від напруги до глибокого сну.»</p>
+            
+            <div class="hero-actions">
+                <a href="#instruction" class="btn-pill btn-solid">🧭 Покрокова інструкція</a>
+                <a href="podcasts.html" class="btn-pill btn-outline">🎧 Одразу до подкастів</a>
+            </div>
+        </div>
+
+        <!-- Інтерактивний лісовий віджет справа -->
+        <div class="hero-right">
+            <div class="forest-portal" id="forestPortal">
+                <div class="portal-sky" id="portalSky">
+                    <div class="breathing-orb" id="breathingOrb">
+                        <span class="orb-label" id="orbLabel">вдих</span>
+                    </div>
+                    <div class="fireflies-container" id="firefliesContainer">
+                        <span class="firefly f1"></span>
+                        <span class="firefly f2"></span>
+                        <span class="firefly f3"></span>
+                    </div>
+                    <div class="pine-silhouette">🌲🌲🌲🌲🌲</div>
+                </div>
+
+                <p class="portal-mood-text" id="portalText">Обери атмосферу вечора — це змінить настрій та сяйво всього сайту.</p>
+
+                <div class="portal-controls">
+                    <button type="button" class="mood-chip active" data-mood="forest">🌲 Хвойна тиша</button>
+                    <button type="button" class="mood-chip" data-mood="fireflies">✨ Світлячки</button>
+                    <button type="button" class="mood-chip" data-mood="mist">🌫️ Нічний туман</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
     <main class="main-content">
         
-        <!-- Секція 1: 4 овальні капсули (як у референсі "Карелия") -->
+        <!-- Блок 1: Базова теорія про сон та безсоння -->
         <section class="section-block">
-            <span class="section-kicker">ЯК ЦЕ ПРАЦЮЄ</span>
-            <div class="capsules-grid">
-                <div class="capsule-card">
-                    <span class="capsule-num">01</span>
-                    <span class="capsule-icon">🌙</span>
-                    <h3>Тиша</h3>
-                    <p>Знижуємо інформаційний шум перед сном</p>
+            <span class="section-kicker">БАЗОВА ТЕОРІЯ • ЧОМУ МИ НЕ МОЖЕМО ЗАСНУТИ</span>
+            <div class="theory-grid">
+                <div class="theory-card">
+                    <span class="step-badge">ФАКТ 01 • МОЗОК</span>
+                    <h3>Пастка тривожних думок</h3>
+                    <p>Вдень мозок зайнятий справами, а в тиші спальні починає «пережовувати» події дня. Безсоння часто виникає не через брак втоми, а через нездатність нервової системи перемкнутися в режим безпеки.</p>
                 </div>
-                <div class="capsule-card">
-                    <span class="capsule-num">02</span>
-                    <span class="capsule-icon">🌬️</span>
-                    <h3>Дихання</h3>
-                    <p>Уповільнюємо пульс за 2–3 хвилини</p>
+                <div class="theory-card">
+                    <span class="step-badge">ФАКТ 02 • ТІЛО</span>
+                    <h3>Прихована м'язова напруга</h3>
+                    <p>Навіть коли ми лежимо в ліжку, плечі, щелепа та дихання залишаються напруженими. Поки тіло дихає часто і поверхнево, організм думає, що потрібно бути напоготові.</p>
                 </div>
-                <div class="capsule-card">
-                    <span class="capsule-num">03</span>
-                    <span class="capsule-icon">🎧</span>
-                    <h3>Голос</h3>
-                    <p>Монотонні історії відволікають від тривог</p>
-                </div>
-                <div class="capsule-card">
-                    <span class="capsule-num">04</span>
-                    <span class="capsule-icon">✨</span>
-                    <h3>Відновлення</h3>
-                    <p>Легке пробудження без відчуття втоми</p>
+                <div class="theory-card">
+                    <span class="step-badge">ФАКТ 03 • РИТУАЛ</span>
+                    <h3>Сон любить передбачуваність</h3>
+                    <p>Різко «вимкнути» голову неможливо. Потрібен місток тривалістю 15–20 хвилин: приглушене світло, уповільнення пульсу через дихання та монотонний голос на фоні.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Секція 2: Зигзаг із пунктирною стежкою та твоєю картинкою в арочній рамці -->
+        <!-- Блок 2: Покрокова інструкція по використанню сайту -->
+        <section id="instruction" class="section-block">
+            <span class="section-kicker">ІНСТРУКЦІЯ • ЩО РОБИТИ, ЩОБ ЗАСНУТИ (4 КРОКИ)</span>
+            <div class="capsules-grid">
+                <div class="capsule-card">
+                    <span class="capsule-num">01</span>
+                    <span class="capsule-icon">📵</span>
+                    <h3>Підготовка</h3>
+                    <p>Відклади зайві вкладки, зменш яскравість екрана до мінімуму та ляж зручно.</p>
+                </div>
+                <div class="capsule-card">
+                    <span class="capsule-num">02</span>
+                    <span class="capsule-icon">🌬️</span>
+                    <h3>Збий пульс</h3>
+                    <p>Відкрий розділ <a href="breath.html" class="inline-lime">«Дихання»</a> та обери техніку під свою причину безсоння.</p>
+                </div>
+                <div class="capsule-card">
+                    <span class="capsule-num">03</span>
+                    <span class="capsule-icon">🎧</span>
+                    <h3>Увімкни фон</h3>
+                    <p>Перейди в <a href="podcasts.html" class="inline-lime">«Подкасти»</a>, обери тему під настрій і постав таймер вимкнення.</p>
+                </div>
+                <div class="capsule-card">
+                    <span class="capsule-num">04</span>
+                    <span class="capsule-icon">🌙</span>
+                    <h3>Закрій очі</h3>
+                    <p>Не змушуй себе заснути силоміць — просто слухай голос і стеж за видихом.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок 3: Конструктор маршруту + твоя картинка в арці -->
         <section class="section-block">
-            <span class="section-kicker">МАРШРУТ У СПОКІЙ</span>
+            <span class="section-kicker">КОНСТРУКТОР МАРШРУТУ ПО САЙТУ</span>
             
             <div class="zigzag-path">
-                <!-- Крок 1: Твоя картинка "головна 1.jpg" в арці + твій текст -->
                 <div class="zigzag-row">
                     <div class="arch-frame">
                         <img src="головна 1.jpg" alt="Сон">
                     </div>
                     <div class="zigzag-text">
-                        <span class="step-badge">КРОК 01 • ВЕЧІРНІЙ РИТУАЛ</span>
-                        <h2>Ти не один у боротьбі з безсонням</h2>
-                        <p>Якщо думки після довгого дня не дають спокою, а безсоння заважає повноцінно відпочити — ти не один. Ми створили цей сайт, щоб допомогти тобі легко розслабитися, зняти напругу та поринути у глибокий, здоровий сон.</p>
-                    </div>
-                </div>
-
-                <!-- Крок 2: Текст зліва — картка-практика справа -->
-                <div class="zigzag-row reverse">
-                    <div class="zigzag-text">
-                        <span class="step-badge">КРОК 02 • ТЕХНІКА 4-7-8</span>
-                        <h2>Дихай повільно — засинай швидше</h2>
-                        <p>Ритмічне дихання допомагає нервовій системі зрозуміти, що ти в безпеці. Спробуй інтерактивний тренажер дихання прямо на сайті перед тим, як вимкнути світло.</p>
-                        <a href="breath.html" class="text-link">Перейти до тренажера →</a>
-                    </div>
-                    <div class="feature-box">
-                        <div class="stat-row">
-                            <span class="stat-big">4 сек</span>
-                            <span>спокійний вдих носом</span>
-                        </div>
-                        <div class="stat-row">
-                            <span class="stat-big">7 сек</span>
-                            <span>м'яка затримка дихання</span>
-                        </div>
-                        <div class="stat-row">
-                            <span class="stat-big">8 сек</span>
-                            <span>довгий видих і розслаблення</span>
-                        </div>
+                        <span class="step-badge">ЯК ОБРАТИ СВІЙ СЦЕНАРІЙ</span>
+                        <h2>Обери, що заважає тобі саме сьогодні</h2>
+                        <p><strong>Якщо в голові безліч думок:</strong> почни з розділу <a href="breath.html" class="text-link">Дихання та медитації</a> — вправи заспокоять нервову систему за кілька хвилин.</p>
+                        <p><strong>Якщо некомфортно в повній тиші:</strong> відкрий <a href="podcasts.html" class="text-link">Каталог подкастів</a> — спокійний голос м'яко перемкне увагу з тривог на історію.</p>
+                        <p><strong>Якщо хочеш дізнатися більше про ідею:</strong> зазирни на сторінку <a href="about.html" class="text-link">Про проєкт</a>, де я ділюся власним досвідом.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Секція 3: Твоя форма реєстрації на курс -->
-        <section class="sleep-form-section">
-            <h2>Реєстрація на курс із практик засинання 🌙</h2>
-            <p>Оберіть програму курсу та зручний темп, щоб навчитися легко та швидко засинати:</p>
-
-            <form id="sleepForm" class="sleep-form">
-                <div class="form-group">
-                    <label for="userName"><strong>Прізвище та ім'я:</strong></label>
-                    <input type="text" id="userName" placeholder="Введіть ваше прізвище та ім'я" required>
-                </div>
-                <div class="form-group">
-                    <label for="userAge"><strong>Ваш вік:</strong></label>
-                    <input type="number" id="userAge" min="5" max="120" placeholder="Наприклад: 16" required>
-                </div>
-                <div class="form-group">
-                    <label for="courseName"><strong>Оберіть курс:</strong></label>
-                    <select id="courseName">
-                        <option value="Швидке засинання за 5 хвилин">Швидке засинання за 5 хвилин</option>
-                        <option value="Вечірні дихальні техніки">Вечірні дихальні техніки</option>
-                        <option value="Здоровий режим сну для студентів і школярів">Здоровий режим сну для студентів і школярів</option>
-                        <option value="Антистрес та глибоке розслаблення перед сном">Антистрес та глибоке розслаблення перед сном</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <strong>Тривалість курсу:</strong><br>
-                    <label class="radio-label">
-                        <input type="radio" name="coursePace" value="Експрес-курс (7 днів)" checked> Експрес-курс (7 днів)
-                    </label><br>
-                    <label class="radio-label">
-                        <input type="radio" name="coursePace" value="Поглиблений курс (21 день)"> Поглиблений курс (21 день)
-                    </label>
-                </div>
-                <div class="form-group">
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="confirmCourse"> Підтверджую запис на курс та згоден(на) виконувати вечірні практики
-                    </label>
-                </div>
-
-                <button type="submit" class="contact-btn">Записатися на курс</button>
-            </form>
-            <div id="formResult"></div>
-        </section>
-
-        <!-- Твій підпис розробниці -->
         <footer class="site-footer">
             <p>розробниця учениця 11-д класу Поліна Бороденко (друге ім'я - безкінечне безсоння)</p>
         </footer>
 
     </main>
 
-    <script src="script.js"></script>
+    <script>
+        // Ритм дихання у віджеті
+        const orbLabel = document.getElementById('orbLabel');
+        if (orbLabel) {
+            setInterval(() => {
+                orbLabel.textContent = orbLabel.textContent === 'вдих' ? 'видих' : 'вдих';
+            }, 4000);
+        }
+
+        // Повна зміна дизайну та тем сайту
+        const siteBody = document.getElementById('siteBody');
+        const portalText = document.getElementById('portalText');
+        const orb = document.getElementById('breathingOrb');
+        const firefliesContainer = document.getElementById('firefliesContainer');
+        const ambientEffects = document.getElementById('ambientEffects');
+        const chips = document.querySelectorAll('.mood-chip');
+
+        const themes = {
+            forest: {
+                className: 'theme-forest',
+                text: 'Уяви нічний хвойний ліс. Повітря прохолодне й тихе. Спокій та затишок.',
+                glow: 'rgba(154, 205, 50, 0.35)',
+                ambientCount: 6
+            },
+            fireflies: {
+                className: 'theme-fireflies',
+                text: '✨ Режим сяйва увімкнено! Все навколо наповнюється м’яким світлом та лісовими світлячками.',
+                glow: 'rgba(212, 255, 112, 0.85)',
+                ambientCount: 22
+            },
+            mist: {
+                className: 'theme-mist',
+                text: '🌫️ Нічний туман м’яко огортає простір. Прохолода, спокій і ніяких зайвих думок.',
+                glow: 'rgba(181, 230, 85, 0.25)',
+                ambientCount: 4
+            }
+        };
+
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                
+                const key = chip.dataset.mood;
+                const theme = themes[key];
+
+                // Змінюємо клас теми для всього body
+                siteBody.className = theme.className;
+                portalText.textContent = theme.text;
+                orb.style.boxShadow = `0 0 45px ${theme.glow}, inset 0 0 25px ${theme.glow}`;
+
+                // Генеруємо плаваючі світлячки у віджеті
+                firefliesContainer.innerHTML = '';
+                for (let i = 0; i < 5; i++) {
+                    const f = document.createElement('span');
+                    f.className = 'firefly';
+                    f.style.top = `${Math.random() * 80 + 10}%`;
+                    f.style.left = `${Math.random() * 80 + 10}%`;
+                    f.style.animationDelay = `${Math.random() * 3}s`;
+                    firefliesContainer.appendChild(f);
+                }
+
+                // Генеруємо магічні елементи на фоні всього сайту
+                ambientEffects.innerHTML = '';
+                for (let i = 0; i < theme.ambientCount; i++) {
+                    const el = document.createElement('span');
+                    el.className = key === 'mist' ? 'mist-particle' : 'ambient-sparkle';
+                    el.style.top = `${Math.random() * 100}%`;
+                    el.style.left = `${Math.random() * 100}%`;
+                    el.style.animationDuration = `${Math.random() * 6 + 4}s`;
+                    el.style.animationDelay = `${Math.random() * 4}s`;
+                    ambientEffects.appendChild(el);
+                }
+            });
+        });
+    </script>
+
 </body>
 </html>
