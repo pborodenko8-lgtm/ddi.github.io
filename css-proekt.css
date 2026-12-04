@@ -69,7 +69,7 @@ body {
 }
 
 /* =========================================
-   ШАПКА ТА КОНТЕНТ НА ВСЮ ШИРИНУ
+   ШАПКА ТА КОНТЕНТ
    ========================================= */
 .top-header {
   order: 2;
@@ -228,7 +228,7 @@ body {
 }
 
 /* =========================================
-   ТЕГИ, КНОПКИ, ТЕОРІЯ, КАПСУЛИ ТА ЗИГЗАГ
+   ЕЛЕМЕНТИ СІТКИ ТА КАРТОК
    ========================================= */
 .hero-tags {
   display: flex;
@@ -318,12 +318,7 @@ body {
   border: 1.5px solid rgba(154, 205, 50, 0.55);
   border-radius: 24px;
   padding: 24px;
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-.theory-card:hover {
-  transform: translateY(-4px);
-  border-color: #d4ff70;
+  transition: transform 0.25s ease;
 }
 
 .theory-card h3 {
@@ -361,12 +356,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-.capsule-card:hover {
-  transform: translateY(-4px);
-  border-color: #d4ff70;
+  transition: transform 0.25s ease;
 }
 
 .capsule-num {
@@ -455,10 +445,8 @@ body {
 }
 
 /* =========================================
-   ОФОРМЛЕННЯ ФОРМИ ТА КНОПОК
+   ФОРМА ТА ОРИГІНАЛЬНІ КНОПКИ
    ========================================= */
-
-/* Блок-плашка, що відділяє форму від фону */
 .sleep-form-section {
   width: 100%;
   max-width: 100%;
@@ -496,7 +484,6 @@ body {
   font-weight: bold;
 }
 
-/* Темні поля введення */
 .sleep-form input[type="text"],
 .sleep-form input[type="email"],
 .sleep-form input[type="number"],
@@ -522,7 +509,6 @@ body {
   background-color: #26380a;
 }
 
-/* Оригінальна кнопка */
 .contact-btn {
   background-color: #9acd32; 
   color: #333;
@@ -541,9 +527,6 @@ body {
   color: #9acd32;
 }
 
-/* =========================================
-   РЯДОК ІЗ 4 КОМПАКТНИМИ КНОПКАМИ
-   ========================================= */
 .inline-buttons-row {
   display: flex;
   flex-wrap: wrap;
@@ -563,11 +546,114 @@ body {
   margin-top: 0;
 }
 
-/* Адаптація для мобільних (по 2 в рядок) */
+.site-footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(154, 205, 50, 0.35);
+  font-size: 0.95rem;
+  color: #b5e655;
+  text-align: center;
+}
+
+/* =========================================
+   АДАПТАЦІЯ ПІД ТЕЛЕФОН (MOBILE RESPONSIVE)
+   ========================================= */
 @media (max-width: 768px) {
+  body {
+    padding: 16px 10px 95px 10px;
+    gap: 15px;
+    background-attachment: scroll;
+  }
+
+  .main-nav {
+    position: fixed;
+    top: auto;
+    bottom: 12px;
+    left: 10px;
+    right: 10px;
+    margin-bottom: 0;
+    padding: 6px;
+    gap: 4px;
+    justify-content: space-between;
+    border-radius: 30px;
+    background: rgba(18, 28, 5, 0.94);
+  }
+
+  .main-nav a {
+    flex: 1;
+    text-align: center;
+    padding: 9px 4px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .top-header {
+    order: 1;
+    text-align: center;
+    margin-bottom: 5px;
+  }
+
+  .hero-split {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .hero-right {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .top-header h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-tags,
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .main-content {
+    order: 2;
+    text-align: left;
+    font-size: 1.05rem;
+  }
+
+  .theory-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .capsules-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .capsule-card {
+    border-radius: 36px;
+    padding: 20px 12px;
+  }
+
+  .zigzag-path {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .zigzag-row {
+    flex-direction: column;
+  }
+
+  .arch-frame {
+    flex: none;
+    width: 100%;
+    height: 280px;
+  }
+
   .inline-buttons-row .contact-btn,
   .inline-buttons-row .mood-chip,
   .inline-buttons-row .btn-pill {
     flex: 1 1 calc(50% - 8px);
+  }
+
+  .site-footer {
+    margin-top: 30px;
   }
 }

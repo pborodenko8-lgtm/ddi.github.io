@@ -4,13 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>СОН — покроковий путівник у спокій</title>
-    <link rel="stylesheet" href="css-proekt.css?v=8">
+    <link rel="stylesheet" href="css-proekt.css?v=13">
 </head>
-<body class="theme-forest" id="siteBody">
+<body id="siteBody">
 
-    <!-- Фоновий контейнер для ефектів на весь екран (світлячки / туман) -->
-    <div class="ambient-effects" id="ambientEffects"></div>
-
+    <!-- Фіксована навігація (на ПК зверху, на мобільних знизу як док-бар) -->
     <nav class="main-nav">
         <a href="index.html" class="active">головна</a>
         <a href="podcasts.html">подкасти</a>
@@ -19,6 +17,7 @@
         <a href="about.html">про проєкт</a>
     </nav>
 
+    <!-- Двоколоночна шапка з віджетом справа -->
     <header class="top-header hero-split">
         <div class="hero-left">
             <div class="hero-tags">
@@ -50,7 +49,7 @@
                     <div class="pine-silhouette">🌲🌲🌲🌲🌲</div>
                 </div>
 
-                <p class="portal-mood-text" id="portalText">Обери атмосферу вечора — це змінить настрій та сяйво всього сайту.</p>
+                <p class="portal-mood-text" id="portalText">Уяви нічний хвойний ліс. Повітря прохолодне й тихе. Сфокусуйся на світлі кола.</p>
 
                 <div class="portal-controls">
                     <button type="button" class="mood-chip active" data-mood="forest">🌲 Хвойна тиша</button>
@@ -151,32 +150,23 @@
             }, 4000);
         }
 
-        // Повна зміна дизайну та тем сайту
-        const siteBody = document.getElementById('siteBody');
+        // Перемикання режимів віджета
+        const chips = document.querySelectorAll('.mood-chip');
         const portalText = document.getElementById('portalText');
         const orb = document.getElementById('breathingOrb');
-        const firefliesContainer = document.getElementById('firefliesContainer');
-        const ambientEffects = document.getElementById('ambientEffects');
-        const chips = document.querySelectorAll('.mood-chip');
 
-        const themes = {
+        const moods = {
             forest: {
-                className: 'theme-forest',
-                text: 'Уяви нічний хвойний ліс. Повітря прохолодне й тихе. Спокій та затишок.',
-                glow: 'rgba(154, 205, 50, 0.35)',
-                ambientCount: 6
+                text: 'Уяви нічний хвойний ліс. Повітря прохолодне й тихе. Сфокусуйся на світлі кола.',
+                glow: 'rgba(154, 205, 50, 0.35)'
             },
             fireflies: {
-                className: 'theme-fireflies',
-                text: '✨ Режим сяйва увімкнено! Все навколо наповнюється м’яким світлом та лісовими світлячками.',
-                glow: 'rgba(212, 255, 112, 0.85)',
-                ambientCount: 22
+                text: 'Маленькі вогники повільно кружляють між деревами, забираючи з собою зайві думки.',
+                glow: 'rgba(212, 255, 112, 0.65)'
             },
             mist: {
-                className: 'theme-mist',
-                text: '🌫️ Нічний туман м’яко огортає простір. Прохолода, спокій і ніяких зайвих думок.',
-                glow: 'rgba(181, 230, 85, 0.25)',
-                ambientCount: 4
+                text: 'М’який вечірній туман вкриває стежку. Тіло стає важким і розслабленим.',
+                glow: 'rgba(181, 230, 85, 0.25)'
             }
         };
 
@@ -186,35 +176,8 @@
                 chip.classList.add('active');
                 
                 const key = chip.dataset.mood;
-                const theme = themes[key];
-
-                // Змінюємо клас теми для всього body
-                siteBody.className = theme.className;
-                portalText.textContent = theme.text;
-                orb.style.boxShadow = `0 0 45px ${theme.glow}, inset 0 0 25px ${theme.glow}`;
-
-                // Генеруємо плаваючі світлячки у віджеті
-                firefliesContainer.innerHTML = '';
-                for (let i = 0; i < 5; i++) {
-                    const f = document.createElement('span');
-                    f.className = 'firefly';
-                    f.style.top = `${Math.random() * 80 + 10}%`;
-                    f.style.left = `${Math.random() * 80 + 10}%`;
-                    f.style.animationDelay = `${Math.random() * 3}s`;
-                    firefliesContainer.appendChild(f);
-                }
-
-                // Генеруємо магічні елементи на фоні всього сайту
-                ambientEffects.innerHTML = '';
-                for (let i = 0; i < theme.ambientCount; i++) {
-                    const el = document.createElement('span');
-                    el.className = key === 'mist' ? 'mist-particle' : 'ambient-sparkle';
-                    el.style.top = `${Math.random() * 100}%`;
-                    el.style.left = `${Math.random() * 100}%`;
-                    el.style.animationDuration = `${Math.random() * 6 + 4}s`;
-                    el.style.animationDelay = `${Math.random() * 4}s`;
-                    ambientEffects.appendChild(el);
-                }
+                portalText.textContent = moods[key].text;
+                orb.style.boxShadow = `0 0 45px ${moods[key].glow}, inset 0 0 25px ${moods[key].glow}`;
             });
         });
     </script>
