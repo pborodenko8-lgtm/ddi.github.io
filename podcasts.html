@@ -3,12 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>СОН — Подкасти для сну</title>
-    <link rel="stylesheet" href="css-proekt.css?v=21">
+    <title>Подкасти — СОН</title>
+    <link rel="stylesheet" href="css-proekt.css?v=28">
+    <style>
+        .mini-mode-switch {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .mini-mode-btn {
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.05);
+            color: inherit;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .mini-mode-btn:hover {
+            transform: translateY(-1px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .mini-mode-btn.active {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.45);
+        }
+
+        .author-note-card {
+            padding: 20px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .author-note-meta {
+            font-size: 0.85rem;
+            opacity: 0.75;
+        }
+
+        .author-note-title {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .author-note-desc {
+            margin: 0;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            opacity: 0.88;
+        }
+
+        .author-note-card audio {
+            width: 100%;
+            margin-top: 4px;
+        }
+
+        /* Адаптація під телефон */
+        @media (max-width: 768px) {
+            .mini-mode-switch {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                width: 100%;
+                gap: 8px;
+            }
+
+            .mini-mode-btn {
+                width: 100%;
+                padding: 10px 12px;
+                font-size: 0.88rem;
+                justify-content: center;
+            }
+
+            .category-arch-card .cat-icon svg {
+                width: 30px;
+                height: 30px;
+            }
+
+            .author-note-card {
+                padding: 16px;
+                border-radius: 16px;
+                gap: 10px;
+            }
+
+            .author-note-title {
+                font-size: 1.02rem;
+            }
+
+            .author-note-desc {
+                font-size: 0.88rem;
+                line-height: 1.45;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .mini-mode-switch {
+                grid-template-columns: 1fr;
+            }
+
+            .mini-mode-btn {
+                padding: 11px 14px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
 </head>
 <body>
+    <div id="fireflies-layer"></div>
 
-    <!-- Навігація сайту -->
     <nav class="main-nav">
         <a href="index.html">головна</a>
         <a href="podcasts.html" class="active">подкасти</a>
@@ -19,125 +129,392 @@
     </nav>
 
     <header class="top-header">
-        <h1>Подкасти для сну 🎧</h1>
-        <p class="hero-subtitle">Спокійні голоси та звуки природи, які допоможуть розслабитися та заснути.</p>
+        <div class="hero-tags">
+            <span class="tag-pill">АУДІОФОН ДЛЯ СНУ</span>
+            <span class="tag-pill">3 ТЕМАТИЧНІ ПІДБІРКИ</span>
+            <span class="tag-pill">ЛАЛАКАЛКИ АВТОРА</span>
+        </div>
+        <h1>ПОДКАСТИ</h1>
+        <p class="hero-subtitle">Обери формат під свії відчуття: тематичні подкасти для засинання або теплі лалакалки йоу вау автора.</p>
     </header>
 
     <main class="main-content">
+        <section class="section-block" style="margin-top: 10px;">
+            <span class="section-kicker">МІНІ-МЕНЮ • ЩО СЛУХАЄМО СЬОГОДНІ?</span>
+            <div class="mini-mode-switch" role="tablist" aria-label="Вибір розділу аудіо">
+                <button type="button" class="mini-mode-btn active" id="tabPodcasts" data-mode="podcasts">🎧 Подкасти</button>
+                <button type="button" class="mini-mode-btn" id="tabAuthorTalks" data-mode="author">🎙️ Лалакалки автора</button>
+            </div>
+        </section>
 
-        <!-- Блок з подкастами -->
+        <!-- РОЗДІЛ 1: ПОДКАСТИ -->
+        <div id="podcastsSection">
+            <section class="section-block" style="margin-top: 10px;">
+                <span class="section-kicker">КРОК 1 • ОБЕРИ ТЕМАТИКУ ПОДКАСТІВ</span>
+
+                <div class="podcast-categories" id="categoryButtons">
+                    <button type="button" class="category-arch-card active" data-cat="history">
+                        <span class="cat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 20L24 10l16 10" />
+                                <path d="M12 20v16M20 20v16M28 20v16M36 20v16" />
+                                <path d="M7 36h34M5 40h38" />
+                            </svg>
+                        </span>
+                        <div class="cat-info">
+                            <span class="cat-title">Історичні</span>
+                            <span class="cat-desc">Неспішні розповіді про минулі епохи, цивілізації та давні загадки</span>
+                            <span class="cat-count">7 випусків</span>
+                        </div>
+                    </button>
+
+                    <button type="button" class="category-arch-card" data-cat="space">
+                        <span class="cat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="24" cy="24" r="9" />
+                                <path d="M9 28c7-3 18-7 30-8" />
+                                <circle cx="13" cy="13" r="1.5" fill="currentColor" />
+                                <circle cx="36" cy="14" r="1.5" fill="currentColor" />
+                                <circle cx="35" cy="35" r="1.5" fill="currentColor" />
+                            </svg>
+                        </span>
+                        <div class="cat-info">
+                            <span class="cat-title">Космос</span>
+                            <span class="cat-desc">Далекі галактики, тиша Всесвіту, зорі та космічні подорожі</span>
+                            <span class="cat-count">6 випусків</span>
+                        </div>
+                    </button>
+
+                    <button type="button" class="category-arch-card" data-cat="myths">
+                        <span class="cat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M24 7c3 4 3 7 0 10-3-3-3-6 0-10z" />
+                                <path d="M19 21h10v19H19z" />
+                                <path d="M17 40h14" />
+                            </svg>
+                        </span>
+                        <div class="cat-info">
+                            <span class="cat-title">Міфи та легенди</span>
+                            <span class="cat-desc">Давні перекази, міфологія та казкові сюжети для засинання</span>
+                            <span class="cat-count">6 випусків</span>
+                        </div>
+                    </button>
+                </div>
+            </section>
+
+            <section class="podcasts-shelf" id="podcastsShelf">
+                <div class="shelf-header">
+                    <div>
+                        <h2 id="shelfTitle">🏛️ Історичні подкасти</h2>
+                        <p class="shelf-subtitle" id="shelfSubtitle">Натисни «Відкрити на YouTube», щоб перейти до випуску</p>
+                    </div>
+                </div>
+
+                <div class="podcasts-grid" id="podcastsGrid"></div>
+            </section>
+        </div>
+
+        <!-- РОЗДІЛ 2: ЛАЛАКАЛКИ АВТОРА -->
+        <div id="authorTalksSection" style="display: none;">
+            <section class="podcasts-shelf">
+                <div class="shelf-header">
+                    <div>
+                        <h2>🎙️ Лалакалки автора</h2>
+                        <p class="shelf-subtitle">Особисті записи, вечірні роздуми та голос автора для тих, хто не спить. Слухати можна навіть без інтернету!!</p>
+                    </div>
+                </div>
+
+                <div class="podcasts-grid" id="authorTalksGrid"></div>
+            </section>
+        </div>
+
         <section class="section-block">
-            <span class="section-kicker">АУДІОЗАПИСИ</span>
-
-            <!-- Епізод 1 (твій локальний файл) -->
-            <div class="sleep-form-section" style="margin-bottom: 20px;">
-                <h2>🌲 Епізод 1: Нічний ліс</h2>
-                <p>Заспокійлива атмосфера для розслаблення перед сном.</p>
-                <audio controls style="width: 100%; margin-top: 10px;">
-                    <source src="audio 1.m4a" type="audio/mp4">
-                    Твій браузер не підтримує аудіо.
-                </audio>
+            <span class="section-kicker">КРОК 2 • ВІДРЕГУЛЮЙ ГУЧНІСТЬ</span>
+            <div class="category-arch-card" style="cursor: default;">
+                <span class="cat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 20h6l9-7v22l-9-7h-6z" />
+                        <path d="M32 18a8 8 0 0 1 0 12" />
+                        <path d="M36 14a14 14 0 0 1 0 20" />
+                    </svg>
+                </span>
+                <div class="cat-info">
+                    <span class="cat-title">Зроби звук м’яким і комфортним</span>
+                    <span class="cat-desc">Постав гучність трохи нижче звичайної — голос або фон має супроводжувати спокійно, без напруги для вух і різких звуків перед сном.</span>
+                </div>
             </div>
+        </section>
 
-            <!-- Епізод 2 -->
-            <div class="sleep-form-section" style="margin-bottom: 20px;">
-                <h2>🌙 Епізод 2: Вечірні думки</h2>
-                <p>Як відпустити тривогу після насиченого дня.</p>
-                <audio controls style="width: 100%; margin-top: 10px;">
-                    <source src="audio 1.m4a" type="audio/mp4">
-                    Твій браузер не підтримує аудіо.
-                </audio>
-            </div>
-
-            <!-- Епізод 3 -->
-            <div class="sleep-form-section">
-                <h2>🌧️ Епізод 3: Шум дощу</h2>
-                <p>Монотонний природний звук для глибокого відпочинку.</p>
-                <audio controls style="width: 100%; margin-top: 10px;">
-                    <source src="audio 1.m4a" type="audio/mp4">
-                    Твій браузер не підтримує аудіо.
-                </audio>
+        <section class="section-block">
+            <span class="section-kicker">КРОК 3 • ЗАПЛЮЩ ОЧІ ТА ВІДПУСТИ ДУМКИ</span>
+            <div class="category-arch-card" style="cursor: default;">
+                <span class="cat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M31 14a13 13 0 1 0 6 19 11 11 0 0 1-6-19z" />
+                    </svg>
+                </span>
+                <div class="cat-info">
+                    <span class="cat-title">Поклади екран і дозволь собі відпочити</span>
+                    <span class="cat-desc">Заплющ очі, поклади пристрій екраном донизу, зроби кілька повільних вдихів-видихів і просто слухай, не намагаючись заснути силоміць.</span>
+                </div>
             </div>
         </section>
 
         <footer class="site-footer">
             <p>розробниця учениця 11-д класу Поліна Бороденко (друге ім'я - безкінечне безсоння)</p>
         </footer>
-
     </main>
-<div id="fireflies-layer"></div>
-<script>
-    // Автоматичне застосування обраної теми на всіх сторінках сайту
-    document.addEventListener('DOMContentLoaded', () => {
-        const savedTheme = localStorage.getItem('siteTheme');
-        
-        const firefliesLayer = document.getElementById('fireflies-layer');
-        if (firefliesLayer && firefliesLayer.children.length === 0) {
-            for (let i = 0; i < 28; i++) {
-                const dot = document.createElement('div');
-                dot.className = 'firefly-dot';
-                dot.style.left = Math.random() * 100 + 'vw';
-                dot.style.top = (Math.random() * 100 + 10) + 'vh';
-                dot.style.animationDuration = (6 + Math.random() * 8) + 's, ' + (1.5 + Math.random() * 2) + 's';
-                dot.style.animationDelay = (Math.random() * 4) + 's';
-                firefliesLayer.appendChild(dot);
-            }
-        }
 
-        if (savedTheme === 'fireflies') {
-            document.body.classList.add('mode-fireflies');
-        } else if (savedTheme === 'mist') {
-            document.body.classList.add('mode-fog');
-        }
-    });
-</script>
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const targets = document.querySelectorAll(
-            'section, .theory-card, .capsule-card, .zigzag-row, .pillow-message-card, .day-record-card'
-        );
-
-        targets.forEach((el) => {
-            const parent = el.parentElement;
-            let delay = 0;
-            if (parent) {
-                const siblings = Array.from(parent.children).filter(child =>
-                    child.matches('section, .theory-card, .capsule-card, .zigzag-row, .pillow-message-card, .day-record-card')
-                );
-                const pos = siblings.indexOf(el);
-                if (pos > 0) {
-                    delay = Math.min(pos * 85, 340);
+    <script>
+        (function () {
+            const podcastsData = {
+                history: {
+                    title: 'Історичні подкасти',
+                    subtitle: 'Неспішні історії для спокійного засинання (7 випусків)',
+                    videos: [
+                        { id: 'sgxSWB5LrkE', url: 'https://youtu.be/sgxSWB5LrkE?si=TPkpLWu9azYgUevT', label: 'Історичний випуск #1', author: 'Автор уточнюється', cover: '' },
+                        { id: 'Ol6BQqASv64', url: 'https://youtu.be/Ol6BQqASv64?si=v7I_BKg410Q449T9', label: 'Історичний випуск #2', author: 'Автор уточнюється', cover: '' },
+                        { id: '9XpjlfMnMy4', url: 'https://youtu.be/9XpjlfMnMy4?si=EUEUKBty-v1es20o', label: 'Історичний випуск #3', author: 'Автор уточнюється', cover: '' },
+                        { id: 'KTqjH2s--2w', url: 'https://youtu.be/KTqjH2s--2w?si=W8qoOnexc9egysqw', label: 'Історичний випуск #4', author: 'Автор уточнюється', cover: '' },
+                        { id: '8EyGsgchKWQ', url: 'https://youtu.be/8EyGsgchKWQ?si=-SmxQXeDjQ5RbzcA', label: 'Історичний випуск #5', author: 'Автор уточнюється', cover: '' },
+                        { id: 'mlz7lEOcicM', url: 'https://youtu.be/mlz7lEOcicM?si=h-CdSWQWPfRl4CGp', label: 'Історичний випуск #6', author: 'Автор уточнюється', cover: '' },
+                        { id: '2EXB45e4SI0', url: 'https://youtu.be/2EXB45e4SI0?si=SI76p5WaKQmK9kBb', label: 'Історичний випуск #7', author: 'Автор уточнюється', cover: '' }
+                    ]
+                },
+                space: {
+                    title: 'Подкасти про космос',
+                    subtitle: 'Заспокійлива подорож серед зірок і планет (6 випусків)',
+                    videos: [
+                        { id: 'CeACvmQ4hvI', url: 'https://youtu.be/CeACvmQ4hvI?si=ecrJnyjGmByvLwqC', label: 'Космічний випуск #1', author: 'Автор уточнюється', cover: '' },
+                        { id: 'UceI0DRbGrY', url: 'https://youtu.be/UceI0DRbGrY?si=Bw0nDfJ9JYVdx0ZI', label: 'Космічний випуск #2', author: 'Автор уточнюється', cover: '' },
+                        { id: 'IowDMW5QjEE', url: 'https://youtu.be/IowDMW5QjEE?si=hHzrh00vg4Y6ejwO', label: 'Космічний випуск #3', author: 'Автор уточнюється', cover: '' },
+                        { id: 'B1xiGLDCCeM', url: 'https://youtu.be/B1xiGLDCCeM?si=Xo-NaRvaPtFo65hY', label: 'Космічний випуск #4', author: 'Автор уточнюється', cover: '' },
+                        { id: 'Hq5Lr-xQiuE', url: 'https://youtu.be/Hq5Lr-xQiuE?si=-2q1wFXLRdLF7fxs', label: 'Космічний випуск #5', author: 'Автор уточнюється', cover: '' },
+                        { id: 'o1M2qDOq69Y', url: 'https://youtu.be/o1M2qDOq69Y?si=0S5Cq6HmCaGKTGsO', label: 'Космічний випуск #6', author: 'Автор уточнюється', cover: '' }
+                    ]
+                },
+                myths: {
+                    title: ' Міфи та легенди',
+                    subtitle: 'Давні міфи та містичні оповіді перед сном (6 випусків)',
+                    videos: [
+                        { id: '2EybVjdxfVA', url: 'https://youtu.be/2EybVjdxfVA?si=UKfeJmO5Hp2Di4Jx', label: 'Міфи та легенди #1', author: 'Автор уточнюється', cover: '' },
+                        { id: 'joC4tOXI004', url: 'https://youtu.be/joC4tOXI004?si=6tLLueVUCzSSDqqv', label: 'Міфи та легенди #2', author: 'Автор уточнюється', cover: '' },
+                        { id: 'MZc73hc0nio', url: 'https://youtu.be/MZc73hc0nio?si=HNZgdkvkqzQy60-A', label: 'Міфи та легенди #3', author: 'Автор уточнюється', cover: '' },
+                        { id: 'aGlXoPNqJfw', url: 'https://youtu.be/aGlXoPNqJfw?si=pHKMN7ECszfdenDQ', label: 'Міфи та легенди #4', author: 'Автор уточнюється', cover: '' },
+                        { id: 'H_RgGx4Qb2M', url: 'https://youtu.be/H_RgGx4Qb2M?si=wZzn0M0MLBhunRkm', label: 'Міфи та легенди #5', author: 'Автор уточнюється', cover: '' },
+                        { id: 'f2ZV9jMhVPY', url: 'https://youtu.be/f2ZV9jMhVPY?si=aC6zK1EGRr_NGZkJ', label: 'Міфи та легенди #6', author: 'Автор уточнюється', cover: '' }
+                    ]
                 }
-            }
-            el.style.setProperty('--reveal-delay', `${delay}ms`);
-            el.classList.add('reveal-on-scroll');
-        });
+            };
 
-        if ('IntersectionObserver' in window) {
-            const observer = new IntersectionObserver((entries, obs) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        obs.unobserve(entry.target);
-                    }
+            // Додавай сюди свої записи:
+            // audioUrl: 'audio/lalakalka-1.mp3' (або посилання на аудіо/YouTube)
+            const authorTalksData = [
+                {
+                    date: 'Скоро буде',
+                    title: 'Лалакалка #1 — Коли думки не дають заснути',
+                    desc: 'Тут з’явиться твій перший голосовий запис для тих, хто вночі ще не спить.',
+                    audioUrl: '',
+                    externalUrl: ''
+                }
+            ];
+
+            function initPodcastsPage() {
+                const grid = document.getElementById('podcastsGrid');
+                const shelfTitle = document.getElementById('shelfTitle');
+                const shelfSubtitle = document.getElementById('shelfSubtitle');
+                const catButtons = document.querySelectorAll('.category-arch-card[data-cat]');
+
+                const tabPodcasts = document.getElementById('tabPodcasts');
+                const tabAuthorTalks = document.getElementById('tabAuthorTalks');
+                const podcastsSection = document.getElementById('podcastsSection');
+                const authorTalksSection = document.getElementById('authorTalksSection');
+                const authorTalksGrid = document.getElementById('authorTalksGrid');
+
+                function switchMode(mode) {
+                    const isAuthor = mode === 'author';
+                    if (tabPodcasts) tabPodcasts.classList.toggle('active', !isAuthor);
+                    if (tabAuthorTalks) tabAuthorTalks.classList.toggle('active', isAuthor);
+                    if (podcastsSection) podcastsSection.style.display = isAuthor ? 'none' : '';
+                    if (authorTalksSection) authorTalksSection.style.display = isAuthor ? '' : 'none';
+                }
+
+                if (tabPodcasts) {
+                    tabPodcasts.addEventListener('click', () => switchMode('podcasts'));
+                }
+                if (tabAuthorTalks) {
+                    tabAuthorTalks.addEventListener('click', () => switchMode('author'));
+                }
+
+                function renderAuthorTalks() {
+                    if (!authorTalksGrid) return;
+                    authorTalksGrid.innerHTML = '';
+
+                    authorTalksData.forEach((item) => {
+                        const card = document.createElement('article');
+                        card.className = 'author-note-card';
+
+                        const meta = document.createElement('span');
+                        meta.className = 'author-note-meta';
+                        meta.textContent = item.date || 'Запис автора';
+
+                        const title = document.createElement('h3');
+                        title.className = 'author-note-title';
+                        title.textContent = item.title;
+
+                        const desc = document.createElement('p');
+                        desc.className = 'author-note-desc';
+                        desc.textContent = item.desc;
+
+                        card.appendChild(meta);
+                        card.appendChild(title);
+                        card.appendChild(desc);
+
+                        if (item.audioUrl) {
+                            const audio = document.createElement('audio');
+                            audio.controls = true;
+                            audio.preload = 'none';
+                            audio.src = item.audioUrl;
+                            card.appendChild(audio);
+                        } else if (item.externalUrl) {
+                            const link = document.createElement('a');
+                            link.href = item.externalUrl;
+                            link.target = '_blank';
+                            link.rel = 'noopener noreferrer';
+                            link.className = 'podcast-btn-watch';
+                            link.textContent = 'Послухати запис ↗';
+                            card.appendChild(link);
+                        } else {
+                            const badge = document.createElement('span');
+                            badge.className = 'author-note-meta';
+                            badge.textContent = 'Аудіофайл ще не додано — заглянь пізніше';
+                            card.appendChild(badge);
+                        }
+
+                        authorTalksGrid.appendChild(card);
+                    });
+                }
+
+                function renderCategory(catKey) {
+                    if (!grid || !shelfTitle || !shelfSubtitle) return;
+                    const category = podcastsData[catKey] || podcastsData.history;
+
+                    catButtons.forEach((btn) => {
+                        btn.classList.toggle('active', btn.dataset.cat === catKey);
+                    });
+
+                    shelfTitle.textContent = category.title;
+                    shelfSubtitle.textContent = category.subtitle;
+                    grid.innerHTML = '';
+
+                    category.videos.forEach((video, index) => {
+                        const card = document.createElement('article');
+                        card.className = 'podcast-video-card';
+
+                        const thumbLink = document.createElement('a');
+                        thumbLink.href = video.url;
+                        thumbLink.target = '_blank';
+                        thumbLink.rel = 'noopener noreferrer';
+                        thumbLink.className = 'podcast-thumb-wrap';
+
+                        const img = document.createElement('img');
+                        img.src = video.cover || ('https://img.youtube.com/vi/' + video.id + '/hqdefault.jpg');
+                        img.alt = video.label;
+                        img.loading = 'lazy';
+
+                        const epNum = document.createElement('span');
+                        epNum.className = 'podcast-ep-num';
+                        epNum.textContent = '0' + (index + 1);
+
+                        const playBadge = document.createElement('div');
+                        playBadge.className = 'podcast-play-badge';
+                        playBadge.innerHTML = '<span>↗</span>';
+
+                        thumbLink.appendChild(img);
+                        thumbLink.appendChild(epNum);
+                        thumbLink.appendChild(playBadge);
+
+                        const body = document.createElement('div');
+                        body.className = 'podcast-card-body';
+
+                        const infoBlock = document.createElement('div');
+
+                        const h3 = document.createElement('h3');
+                        h3.className = 'podcast-card-title';
+                        h3.textContent = video.label;
+
+                        const authorP = document.createElement('p');
+                        authorP.className = 'podcast-author-row';
+
+                        const strong = document.createElement('strong');
+                        strong.textContent = 'Автор: ';
+
+                        const authorSpan = document.createElement('span');
+                        authorSpan.textContent = video.author || 'Автор уточнюється';
+
+                        authorP.appendChild(strong);
+                        authorP.appendChild(authorSpan);
+
+                        infoBlock.appendChild(h3);
+                        infoBlock.appendChild(authorP);
+
+                        const actions = document.createElement('div');
+                        actions.className = 'podcast-card-actions';
+
+                        const ytLink = document.createElement('a');
+                        ytLink.href = video.url;
+                        ytLink.target = '_blank';
+                        ytLink.rel = 'noopener noreferrer';
+                        ytLink.className = 'podcast-btn-watch';
+                        ytLink.textContent = 'Відкрити на YouTube ↗';
+
+                        actions.appendChild(ytLink);
+
+                        body.appendChild(infoBlock);
+                        body.appendChild(actions);
+
+                        card.appendChild(thumbLink);
+                        card.appendChild(body);
+                        grid.appendChild(card);
+                    });
+                }
+
+                catButtons.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        renderCategory(btn.dataset.cat);
+                    });
                 });
-            }, {
-                threshold: 0.1,
-                rootMargin: '0px 0px -35px 0px'
-            });
 
-            targets.forEach(el => {
-                const rect = el.getBoundingClientRect();
-                if (rect.top < window.innerHeight * 0.94) {
-                    el.classList.add('is-visible');
-                } else {
-                    observer.observe(el);
+                renderCategory('history');
+                renderAuthorTalks();
+
+                const savedTheme = localStorage.getItem('siteTheme');
+                const firefliesLayer = document.getElementById('fireflies-layer');
+                if (firefliesLayer && firefliesLayer.children.length === 0) {
+                    for (let i = 0; i < 28; i++) {
+                        const dot = document.createElement('div');
+                        dot.className = 'firefly-dot';
+                        dot.style.left = (Math.random() * 100) + 'vw';
+                        dot.style.top = (Math.random() * 100 + 10) + 'vh';
+                        dot.style.animationDuration = (6 + Math.random() * 8) + 's, ' + (1.5 + Math.random() * 2) + 's';
+                        dot.style.animationDelay = (Math.random() * 4) + 's';
+                        firefliesLayer.appendChild(dot);
+                    }
                 }
-            });
-        } else {
-            targets.forEach(el => el.classList.add('is-visible'));
-        }
-    });
-</script>
+
+                if (savedTheme === 'fireflies') {
+                    document.body.classList.add('mode-fireflies');
+                } else if (savedTheme === 'mist') {
+                    document.body.classList.add('mode-fog');
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initPodcastsPage);
+            } else {
+                initPodcastsPage();
+            }
+        })();
+    </script>
 </body>
 </html>
