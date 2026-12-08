@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СОН — Щоденник сну</title>
+    <link rel="stylesheet" href="css-proekt.css?v=19">
+</head>
+<body>
+
+    <!-- Навігаційний док-бар / капсула -->
+    <nav class="main-nav">
+        <a href="index.html">головна</a>
+        <a href="podcasts.html">подкасти</a>
+        <a href="contacts.html">контакти</a>
+        <a href="breath.html">дихання</a>
+        <a href="todo.html" class="active">щоденник</a>
+        <a href="about.html">про проєкт</a>
+    </nav>
+
+    <header class="top-header">
+        <h1>Щоденник сну 🌙</h1>
+        <p class="hero-subtitle">Інтерактивний трекер твого відпочинку, аналітика та нотатки снів у зручному форматі.</p>
+    </header>
+
+    <main class="main-content">
+        
+        <div class="diary-layout">
+            
+            <!-- Ліва колонка: Форма додавання -->
+            <section class="sleep-form-section" style="margin-top: 0;">
+                <h2>✏️ Додати запис</h2>
+                <p>Фіксуй свій сон щоранку:</p>
+
+                <form id="sleepForm" class="sleep-form">
+                    <div class="form-group">
+                        <label for="sleepDate">Дата:</label>
+                        <input type="date" id="sleepDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sleepHours">Кількість годин сну:</label>
+                        <input type="number" id="sleepHours" step="0.5" min="0" max="24" placeholder="Наприклад: 7.5" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sleepQuality">Самопочуття / Стан:</label>
+                        <select id="sleepQuality" required>
+                            <option value="" disabled selected>Обери свій стан...</option>
+                            <option value="😴 Виснажений(а) / Важко заснути">😴 Виснажений(а) / Важко заснути</option>
+                            <option value="🥱 Нормально, але мало">🥱 Нормально, але мало</option>
+                            <option value="😌 Добре й спокійно">😌 Добре й спокійно</option>
+                            <option value="✨ Чудово виспався(лась)">✨ Чудово виспався(лась)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sleepDream">Що снилося? (Нотатка):</label>
+                        <textarea id="sleepDream" rows="3" placeholder="Запиши свій сон..."></textarea>
+                    </div>
+
+                    <button type="submit" class="contact-btn">Зберегти в щоденник</button>
+                </form>
+            </section>
+
+            <!-- Права колонка: Живий графік та історія -->
+            <div>
+                <!-- Віджет графіка за тиждень -->
+                <div class="stats-card-box" style="margin-top: 0;">
+                    <div class="stats-header">
+                        <span>📈 Графік сну (останні 7 днів)</span>
+                        <span id="avgSleepBadge" style="background: #9ACD32; color: #1a2408; padding: 2px 10px; border-radius: 12px; font-size: 0.85rem;">Середнє: 0 год</span>
+                    </div>
+                    
+                    <div class="sleep-chart-widget">
+                        <div class="svg-chart-wrapper" id="chartContainer">
+                            <p style="text-align: center; color: #b5e655; font-size: 0.9rem; padding: 30px 0; margin: 0;">Додай хоча б 2 записи, щоб побачити лінію графіка 🌱</p>
+                        </div>
+                        <div class="chart-days-labels" id="chartLabels"></div>
+                    </div>
+
+                    <p style="color: #e8f5c8; font-size: 0.88rem; margin: 0;">Графік автоматично оновлюється з кожним новим записом. Оптимальна зона — від 7 до 9 годин.</p>
+                </div>
+
+                <!-- Історія записів -->
+                <div class="stats-card-box">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h2 style="margin: 0;">📅 Історія записів</h2>
+                        <span id="totalRecordsCount" style="color: #b5e655; font-size: 0.9rem;">Всього: 0</span>
+                    </div>
+                    <div id="sleepRecordsList" style="margin-top: 15px;">
+                        <p style="color: #b5e655; font-style: italic;">Тут поки немає карток. Додай перший запис ліворуч! 🌲</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="site-footer">
+            <p>розробниця учениця 11-д класу Поліна Бороденко (друге ім'я - безкінечне безсоння)</p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript для побудови SVG-графіка та збереження -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('sleepDate');
+            if (dateInput) {
+                dateInput.valueAsDate = new Date();
+            }
+            loadRecords();
+        });
+
+        const sleepForm = document.getElementById('sleepForm');
+        const sleepRecordsList = document.getElementById('sleepRecordsList');
+        const totalRecordsCount = document.getElementById('totalRecordsCount');
+        const avgSleepBadge = document.getElementById('avgSleepBadge');
+        const chartContainer = document.getElementById('chartContainer');
+        const chartLabels = document.getElementById('chartLabels');
+
+        function renderWeeklyChart(records) {
+            // Беремо останні 7 записів і розвертаємо їх у хронологічному порядку (зліва направо)
+            const weekData = records.slice(0, 7).reverse();
+
+            if (weekData.length === 0) {
+                chartContainer.innerHTML = '<p style="text-align: center; color: #b5e655; font-size: 0.9rem; padding: 30px 0; margin: 0;">Додай записи, щоб графік почав малюватися 🌱</p>';
+                chartLabels.innerHTML = '';
+                return;
+            }
+
+            const width = 360;
+            const height = 130;
+            const padX = 20;
+            const padY = 20;
+            const maxHours = 12; // Максимум на шкалі (12 год)
+
+            // Горизонтальні лінії сітки (4, 8, 12 год)
+            let gridHtml = '';
+            [4, 8, 12].forEach(h => {
+                const y = height - padY - ((h / maxHours) * (height - padY * 2));
+                gridHtml += `
+                    <line x1="${padX}" y1="${y}" x2="${width - padX}" y2="${y}" stroke="rgba(154, 205, 50, 0.15)" stroke-dasharray="3,3" />
+                    <text x="2" y="${y + 3}" fill="#b5e655" font-size="9" opacity="0.7">${h}г</text>
+                `;
+            });
+
+            // Розрахунок координат точок
+            const points = weekData.map((rec, i) => {
+                const hours = Math.min(parseFloat(rec.hours) || 0, maxHours);
+                const x = weekData.length === 1 
+                    ? width / 2 
+                    : padX + (i / (weekData.length - 1)) * (width - padX * 2);
+                const y = height - padY - ((hours / maxHours) * (height - padY * 2));
+                return { x, y, hours: rec.hours, date: rec.date };
+            });
+
+            // Формування лінії та заливки під нею
+            let pathD = '';
+            let areaD = '';
+            let circlesHtml = '';
+
+            if (points.length > 1) {
+                pathD = points.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+                areaD = `${pathD} L ${points[points.length - 1].x} ${height - padY} L ${points[0].x} ${height - padY} Z`;
+            }
+
+            points.forEach(p => {
+                circlesHtml += `
+                    <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#d4ff70" stroke="#1a2408" stroke-width="1.5" />
+                    <text x="${p.x}" y="${p.y - 8}" fill="#d4ff70" font-size="10" font-weight="bold" text-anchor="middle">${p.hours}</text>
+                `;
+            });
+
+            chartContainer.innerHTML = `
+                <svg viewBox="0 0 ${width} ${height}" class="sleep-svg">
+                    <defs>
+                        <linearGradient id="limeGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#9ACD32" stop-opacity="0.45"/>
+                            <stop offset="100%" stop-color="#9ACD32" stop-opacity="0.0"/>
+                        </linearGradient>
+                    </defs>
+                    ${gridHtml}
+                    ${areaD ? `<path d="${areaD}" fill="url(#limeGrad)" />` : ''}
+                    ${pathD ? `<path d="${pathD}" fill="none" stroke="#9ACD32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+                    ${circlesHtml}
+                </svg>
+            `;
+
+            // Нижні міні-картки з датами (як під графіком на скріншоті)
+            chartLabels.innerHTML = weekData.map(rec => {
+                const shortDate = rec.date.slice(5).split('-').reverse().join('.'); // Формат ДД.ММ
+                return `
+                    <div class="day-pill-mini">
+                        ${shortDate}
+                        <span>${rec.hours}г</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function loadRecords() {
+            const records = JSON.parse(localStorage.getItem('sleepRecords')) || [];
+            totalRecordsCount.textContent = `Всього: ${records.length}`;
+
+            if (records.length > 0) {
+                let totalHours = 0;
+                records.forEach(rec => totalHours += parseFloat(rec.hours) || 0);
+                let avg = (totalHours / records.length).toFixed(1);
+                avgSleepBadge.textContent = `Середнє: ${avg} год`;
+            } else {
+                avgSleepBadge.textContent = `Середнє: 0 год`;
+            }
+
+            renderWeeklyChart(records);
+
+            if (!sleepRecordsList) return;
+
+            if (records.length === 0) {
+                sleepRecordsList.innerHTML = '<p style="color: #b5e655; font-style: italic;">Тут поки немає карток. Додай перший запис ліворуч! 🌲</p>';
+                return;
+            }
+
+            let html = '';
+            records.forEach((rec, index) => {
+                html += `
+                    <div class="day-record-card">
+                        <div class="day-card-top">
+                            <strong style="color: #d4ff70; font-size: 1.05rem;">📅 ${rec.date}</strong>
+                            <span class="hours-badge">⏳ ${rec.hours} год</span>
+                        </div>
+                        <p style="margin: 6px 0; color: #e8f5c8; font-size: 0.95rem;"><strong>Стан:</strong> ${rec.quality}</p>
+                        ${rec.dream ? `<p style="margin: 6px 0; color: #b5e655; font-size: 0.9rem; background: rgba(26,36,8,0.6); padding: 8px; border-radius: 8px;"><strong>Сон:</strong> ${rec.dream}</p>` : ''}
+                        <button onclick="deleteRecord(${index})" style="background: transparent; color: #ff6b6b; border: 1px solid #ff6b6b; border-radius: 8px; padding: 4px 10px; font-size: 0.78rem; cursor: pointer; margin-top: 6px; transition: 0.2s;">Видалити картку</button>
+                    </div>
+                `;
+            });
+            sleepRecordsList.innerHTML = html;
+        }
+
+        if (sleepForm) {
+            sleepForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const date = document.getElementById('sleepDate').value;
+                const hours = document.getElementById('sleepHours').value;
+                const quality = document.getElementById('sleepQuality').value;
+                const dream = document.getElementById('sleepDream').value;
+
+                const newRecord = { date, hours, quality, dream };
+                const records = JSON.parse(localStorage.getItem('sleepRecords')) || [];
+                
+                records.unshift(newRecord);
+                localStorage.setItem('sleepRecords', JSON.stringify(records));
+
+                sleepForm.reset();
+                document.getElementById('sleepDate').valueAsDate = new Date();
+                loadRecords();
+            });
+        }
+
+        window.deleteRecord = function(index) {
+            const records = JSON.parse(localStorage.getItem('sleepRecords')) || [];
+            records.splice(index, 1);
+            localStorage.setItem('sleepRecords', JSON.stringify(records));
+            loadRecords();
+        };
+    </script>
+<div id="fireflies-layer"></div>
+<script>
+    // Автоматичне застосування обраної теми на всіх сторінках сайту
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('siteTheme');
+        
+        const firefliesLayer = document.getElementById('fireflies-layer');
+        if (firefliesLayer && firefliesLayer.children.length === 0) {
+            for (let i = 0; i < 28; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'firefly-dot';
+                dot.style.left = Math.random() * 100 + 'vw';
+                dot.style.top = (Math.random() * 100 + 10) + 'vh';
+                dot.style.animationDuration = (6 + Math.random() * 8) + 's, ' + (1.5 + Math.random() * 2) + 's';
+                dot.style.animationDelay = (Math.random() * 4) + 's';
+                firefliesLayer.appendChild(dot);
+            }
+        }
+
+        if (savedTheme === 'fireflies') {
+            document.body.classList.add('mode-fireflies');
+        } else if (savedTheme === 'mist') {
+            document.body.classList.add('mode-fog');
+        }
+    });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const targets = document.querySelectorAll(
+            'section, .theory-card, .capsule-card, .zigzag-row, .pillow-message-card, .day-record-card'
+        );
+
+        targets.forEach((el) => {
+            const parent = el.parentElement;
+            let delay = 0;
+            if (parent) {
+                const siblings = Array.from(parent.children).filter(child =>
+                    child.matches('section, .theory-card, .capsule-card, .zigzag-row, .pillow-message-card, .day-record-card')
+                );
+                const pos = siblings.indexOf(el);
+                if (pos > 0) {
+                    delay = Math.min(pos * 85, 340);
+                }
+            }
+            el.style.setProperty('--reveal-delay', `${delay}ms`);
+            el.classList.add('reveal-on-scroll');
+        });
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -35px 0px'
+            });
+
+            targets.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.94) {
+                    el.classList.add('is-visible');
+                } else {
+                    observer.observe(el);
+                }
+            });
+        } else {
+            targets.forEach(el => el.classList.add('is-visible'));
+        }
+    });
+</script>
+</body>
+</html>

@@ -18,6 +18,7 @@ body {
   max-width: 1440px;
   margin-left: auto;
   margin-right: auto;
+  transition: background-color 0.6s ease, filter 0.6s ease;
 }
 
 /* =========================================
@@ -571,7 +572,6 @@ body {
     overflow-x: hidden;
   }
 
-  /* Мобільний док-бар знизу */
   .main-nav {
     position: fixed;
     top: auto;
@@ -601,7 +601,6 @@ body {
     margin-bottom: 0;
   }
 
-  /* Шапка: текст зверху, віджет по центру під ним */
   .hero-split {
     flex-direction: column;
     gap: 20px;
@@ -646,7 +645,6 @@ body {
     gap: 12px;
   }
 
-  /* Капсули в 2 охайні колонки на телефоні */
   .capsules-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
@@ -674,7 +672,6 @@ body {
     height: 240px;
   }
 
-  /* Кнопки в рядок по 2 на телефоні */
   .inline-buttons-row .contact-btn,
   .inline-buttons-row .mood-chip,
   .inline-buttons-row .btn-pill {
@@ -689,4 +686,633 @@ body {
   .site-footer {
     margin-top: 25px;
   }
+}
+
+/* =========================================
+   СТИЛІ ДЛЯ СТОРІНКИ ЩОДЕННИКА (todo.html)
+   ========================================= */
+.diary-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+    .diary-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.stats-card-box {
+    background: rgba(26, 36, 8, 0.88);
+    border: 2px solid #9acd32;
+    border-radius: 18px;
+    padding: 25px;
+    box-sizing: border-box;
+    margin-bottom: 25px;
+}
+
+.stats-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #26380a;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(154, 205, 50, 0.4);
+    color: #d4ff70;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.day-record-card {
+    background: rgba(20, 30, 6, 0.92);
+    border: 1.5px solid rgba(154, 205, 50, 0.45);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    transition: 0.2s;
+}
+
+.day-record-card:hover {
+    border-color: #9acd32;
+    transform: translateY(-2px);
+}
+
+.day-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(154, 205, 50, 0.2);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.hours-badge {
+    background: #9acd32;
+    color: #1a2408;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   ГРАФІК СНУ ЗА ТИЖДЕНЬ (SVG)
+   ========================================= */
+.sleep-chart-widget {
+    background: rgba(20, 30, 6, 0.95);
+    border: 1.5px solid rgba(154, 205, 50, 0.5);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 15px;
+}
+
+.chart-header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    color: #e8f5c8;
+}
+
+.svg-chart-wrapper {
+    width: 100%;
+    overflow: hidden;
+    background: rgba(14, 22, 4, 0.6);
+    border-radius: 10px;
+    padding: 10px 5px 5px 5px;
+    box-sizing: border-box;
+    border: 1px solid rgba(154, 205, 50, 0.2);
+}
+
+.sleep-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+.chart-days-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding: 0 10px;
+    font-size: 0.75rem;
+    color: #b5e655;
+}
+
+.day-pill-mini {
+    background: rgba(26, 36, 8, 0.9);
+    border: 1px solid rgba(154, 205, 50, 0.4);
+    border-radius: 6px;
+    padding: 3px 6px;
+    text-align: center;
+    min-width: 34px;
+}
+
+.day-pill-mini span {
+    display: block;
+    font-weight: bold;
+    color: #d4ff70;
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   РЕЖИМИ АТМОСФЕРИ (ЛІС / СВІТЛЯЧКИ / ТУМАН)
+   ========================================= */
+body {
+    transition: background-color 0.6s ease, filter 0.6s ease;
+}
+
+body.mode-fireflies .top-header h1,
+body.mode-fireflies h2,
+body.mode-fireflies h3 {
+    text-shadow: 0 0 14px rgba(212, 255, 112, 0.85), 0 0 28px rgba(154, 205, 50, 0.5);
+    transition: text-shadow 0.5s ease;
+}
+
+body.mode-fireflies .sleep-form-section,
+body.mode-fireflies .theory-card,
+body.mode-fireflies .stats-card-box,
+body.mode-fireflies .main-nav {
+    box-shadow: 0 0 22px rgba(154, 205, 50, 0.35), inset 0 0 12px rgba(212, 255, 112, 0.12);
+    border-color: #d4ff70;
+    transition: box-shadow 0.5s ease, border-color 0.5s ease;
+}
+
+#fireflies-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+    display: none;
+}
+
+body.mode-fireflies #fireflies-layer {
+    display: block;
+}
+
+.firefly-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #eaff96;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 3px rgba(181, 230, 85, 0.9), 0 0 20px 6px rgba(154, 205, 50, 0.5);
+    animation: floatFirefly linear infinite, pulseFirefly ease-in-out infinite alternate;
+}
+
+@keyframes floatFirefly {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(35px, -45px); }
+    50% { transform: translate(-25px, -90px); }
+    75% { transform: translate(40px, -135px); }
+    100% { transform: translate(-15px, -180px); }
+}
+
+@keyframes pulseFirefly {
+    0% { opacity: 0.25; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.3); }
+}
+
+/* --- РЕЖИМ: ТУМАН --- */
+body.mode-fog::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 4, 0.52);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity 0.6s ease;
+}
+
+body.mode-fog .main-nav,
+body.mode-fog .top-header,
+body.mode-fog .main-content {
+    position: relative;
+    z-index: 2;
+}
+
+body.mode-fog .sleep-form-section,
+body.mode-fog .theory-card,
+body.mode-fog .stats-card-box,
+body.mode-fog .main-nav {
+    background: rgba(10, 15, 4, 0.92) !important;
+    border-color: rgba(110, 145, 45, 0.35) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.75);
+    color: #b8c99a;
+}
+
+body.mode-fog h1,
+body.mode-fog h2,
+body.mode-fog h3 {
+    color: #a9cc66;
+    opacity: 0.9;
+}
+
+.sleep-form select:invalid {
+    color: rgba(232, 245, 200, 0.45);
+}
+
+.sleep-form select option {
+    color: #e8f5c8;
+    background-color: #1a2408;
+}
+/* =========================================
+   СТРІЧКА НАДІСЛАНИХ ПОВІДОМЛЕНЬ («ПОДУШКИ»)
+   ========================================= */
+.messages-feed-section {
+    margin-top: 30px;
+}
+
+.messages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.pillow-message-card {
+    background: rgba(20, 30, 6, 0.92);
+    border: 1.5px solid rgba(154, 205, 50, 0.55);
+    border-radius: 26px;
+    padding: 18px 22px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(212, 255, 112, 0.16);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.pillow-message-card:hover {
+    transform: translateY(-2px);
+    border-color: #d4ff70;
+}
+
+.pillow-msg-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(154, 205, 50, 0.25);
+}
+
+.pillow-author {
+    color: #d4ff70;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.pillow-type-badge {
+    background: rgba(154, 205, 50, 0.18);
+    color: #b5e655;
+    border: 1px solid rgba(154, 205, 50, 0.5);
+    border-radius: 50px;
+    padding: 3px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: lowercase;
+}
+
+.pillow-msg-text {
+    margin: 0;
+    color: #e8f5c8;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    white-space: pre-line;
+}
+
+.pillow-empty {
+    color: #b5e655;
+    font-style: italic;
+    margin: 0;
+}
+
+/* =========================================
+   ПЛАВНЕ ГОРТАННЯ ТА ЕФЕКТНІ ВИПЛИВАННЯ
+   ========================================= */
+html {
+    scroll-behavior: smooth;
+}
+
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Легкий акцент для карток під час появи */
+.theory-card.reveal-on-scroll,
+.capsule-card.reveal-on-scroll,
+.pillow-message-card.reveal-on-scroll,
+.day-record-card.reveal-on-scroll {
+    transform: translateY(32px) scale(0.97);
+}
+
+.theory-card.reveal-on-scroll.is-visible,
+.capsule-card.reveal-on-scroll.is-visible,
+.pillow-message-card.reveal-on-scroll.is-visible,
+.day-record-card.reveal-on-scroll.is-visible {
+    transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal-on-scroll,
+    .theory-card.reveal-on-scroll,
+    .capsule-card.reveal-on-scroll,
+    .pillow-message-card.reveal-on-scroll,
+    .day-record-card.reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+/* =========================================
+   ФІНАЛЬНА ПОЛІРОВКА СТИЛЮ ТА МОБІЛЬНОЇ АДАПТАЦІЇ
+   ========================================= */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: rgba(154, 205, 50, 0.35);
+    color: #f4ffdc;
+}
+
+/* М'яка глибина та підсвічування для скляних блоків */
+.forest-portal,
+.theory-card,
+.capsule-card,
+.sleep-form-section,
+.stats-card-box,
+.day-record-card,
+.pillow-message-card {
+    box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(212, 255, 112, 0.16);
+}
+
+.theory-card,
+.capsule-card,
+.btn-pill,
+.contact-btn,
+.mood-chip {
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        color 0.25s ease;
+}
+
+@media (hover: hover) {
+    .theory-card:hover,
+    .capsule-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(212, 255, 112, 0.85);
+        box-shadow:
+            0 18px 38px rgba(0, 0, 0, 0.45),
+            0 0 20px rgba(154, 205, 50, 0.18);
+    }
+}
+
+/* Приємніші поля вводу та випадаючі списки */
+.sleep-form input[type="text"],
+.sleep-form input[type="email"],
+.sleep-form input[type="number"],
+.sleep-form select,
+.sleep-form textarea {
+    background-color: rgba(18, 26, 5, 0.92);
+    border-color: rgba(154, 205, 50, 0.65);
+    transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sleep-form input:focus,
+.sleep-form select:focus,
+.sleep-form textarea:focus {
+    box-shadow: 0 0 0 3px rgba(154, 205, 50, 0.22);
+}
+
+/* Адаптація під смартфони та невеликі екрани */
+@media (max-width: 768px) {
+    body {
+        padding: 14px 12px 96px 12px;
+        font-size: 16px;
+        line-height: 1.55;
+        background-attachment: scroll;
+    }
+
+    .top-header {
+        margin-bottom: 6px;
+    }
+
+    .top-header h1 {
+        font-size: clamp(2.1rem, 9vw, 2.7rem);
+        letter-spacing: 1.5px;
+        line-height: 1.1;
+    }
+
+    .hero-subtitle {
+        font-size: 0.98rem;
+        line-height: 1.55;
+        margin: 10px 0 18px 0;
+        padding: 0 4px;
+    }
+
+    .tag-pill {
+        font-size: 0.68rem;
+        padding: 4px 10px;
+    }
+
+    .hero-actions {
+        gap: 10px;
+    }
+
+    .btn-pill {
+        padding: 11px 18px;
+        font-size: 0.9rem;
+    }
+
+    /* Лісовий віджет на телефоні */
+    .forest-portal {
+        border-radius: 110px 110px 22px 22px;
+        padding: 18px 14px 16px 14px;
+    }
+
+    .portal-sky {
+        height: 150px;
+        border-radius: 95px 95px 14px 14px;
+    }
+
+    .portal-mood-text {
+        font-size: 0.88rem;
+        min-height: auto;
+        margin-bottom: 12px;
+    }
+
+    .portal-controls {
+        gap: 6px;
+    }
+
+    .mood-chip {
+        padding: 7px 12px;
+        font-size: 0.78rem;
+    }
+
+    /* Секції та картки */
+    .section-block {
+        margin-top: 28px;
+    }
+
+    .section-kicker {
+        font-size: 0.72rem;
+        line-height: 1.4;
+        margin-bottom: 10px;
+    }
+
+    .theory-card {
+        padding: 16px;
+        border-radius: 18px;
+    }
+
+    .theory-card h3 {
+        font-size: 1.08rem;
+    }
+
+    .theory-card p {
+        font-size: 0.92rem;
+    }
+
+    .capsules-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .capsule-card {
+        border-radius: 26px;
+        padding: 16px 10px;
+    }
+
+    .capsule-card h3 {
+        font-size: 0.98rem;
+    }
+
+    .capsule-card p {
+        font-size: 0.82rem;
+    }
+
+    .arch-frame {
+        height: 220px;
+        border-radius: 110px 110px 18px 18px;
+    }
+
+    .zigzag-text h2 {
+        font-size: 1.28rem;
+    }
+
+    .zigzag-text p {
+        font-size: 0.96rem;
+    }
+
+    /* Форми, кнопки й картки-подушки на телефоні */
+    .sleep-form-section,
+    .stats-card-box {
+        margin-top: 22px;
+        padding: 18px 14px;
+        border-radius: 18px;
+    }
+
+    .sleep-form-section h2 {
+        font-size: 1.4rem;
+    }
+
+    .sleep-form input[type="text"],
+    .sleep-form input[type="email"],
+    .sleep-form input[type="number"],
+    .sleep-form select,
+    .sleep-form textarea {
+        font-size: 16px; /* Запобігає автозуму в iOS при фокусі */
+        padding: 11px 13px;
+    }
+
+    .contacts-info .contact-btn,
+    .sleep-form .contact-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .pillow-message-card {
+        border-radius: 20px;
+        padding: 15px 16px;
+    }
+
+    /* Нижній док-бар навігації */
+    .main-nav {
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        left: 8px;
+        right: 8px;
+        padding: 5px;
+        gap: 2px;
+        border-radius: 24px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .main-nav a {
+        padding: 9px 2px;
+        font-size: 0.68rem;
+        border-radius: 18px;
+    }
+
+    /* Полегшуємо важке розмиття на екранах телефонів */
+    body.mode-fog::before {
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+    }
+
+    body.mode-fog .sleep-form-section,
+    body.mode-fog .theory-card,
+    body.mode-fog .stats-card-box,
+    body.mode-fog .main-nav {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .site-footer {
+        margin-top: 28px;
+        padding-bottom: 12px;
+        font-size: 0.82rem;
+    }
+}
+
+/* На дуже вузьких екранах (до 380px) капсули йдуть в 1 колонку */
+@media (max-width: 380px) {
+    .capsules-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-nav a {
+        font-size: 0.62rem;
+    }
 }

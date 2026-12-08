@@ -2,10 +2,14 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Контакти — СОН</title>
-    <link rel="stylesheet" href="css-proekt.css?v=2">
+    <link rel="stylesheet" href="css-proekt.css?v=20">
 </head>
 <body>
+   
+    <div id="fireflies-layer"></div>
+
     <header class="top-header">
         <h1>КОНТАКТИ</h1>
     </header>
@@ -15,6 +19,7 @@
         <a href="podcasts.html">подкасти</a>
         <a href="contacts.html" class="active">контакти</a>
         <a href="breath.html">дихання</a>
+        <a href="todo.html">щоденник</a>
         <a href="about.html">про проєкт</a>
     </nav>
 
@@ -22,19 +27,20 @@
         <p>Якщо маєте бажання зв'язатися з нами напряму, натисніть на потрібну кнопку:</p>
         
         <div class="contacts-info">
-            <button class="contact-btn" onclick="showPhone()">📞 наш телефон</button>
-            <button class="contact-btn" onclick="showEmail()">✉️ наш Email</button>
-            <button class="contact-btn" onclick="showTelegram()">✈️ наш Telegram</button>
+            <button type="button" class="contact-btn" onclick="showPhone()">📞 наш телефон</button>
+            <button type="button" class="contact-btn" onclick="showEmail()">✉️ наш Email</button>
+            <button type="button" class="contact-btn" onclick="showTelegram()">✈️ наш Telegram</button>
             
             <br><br>
             
-            <button class="contact-btn date-btn" onclick="showDate()">📅 Поточна дата</button>
+            <button type="button" class="contact-btn date-btn" onclick="showDate()">📅 Поточна дата</button>
             <p style="margin-top: 20px;"><strong>Режим роботи:</strong> Цілодобово для вашого спокійного сну 🌙 (навіть у третій ночі, студенти є студенти)</p>
         </div>
 
+       
         <section class="sleep-form-section">
             <h2>Зворотний зв'язок 🌙</h2>
-            <p>Маєш питання або пропозиції щодо практик сну? Напиши нам:</p>
+            <p>Маєш питання, відгук або пропозиції щодо практик сну? Напиши нам:</p>
 
             <form id="contactForm" class="sleep-form" novalidate>
                 <div class="form-group">
@@ -48,6 +54,17 @@
                 </div>
 
                 <div class="form-group">
+                    <label for="messageType"><strong>Тип повідомлення:</strong></label>
+                    <select id="messageType" name="type" required>
+                        <option value="" disabled selected>Оберіть тип повідомлення...</option>
+                        <option value="коментар">коментар</option>
+                        <option value="відгук">відгук</option>
+                        <option value="пропозиція">пропозиція</option>
+                        <option value="скарга">скарга</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
                     <label for="senderMessage"><strong>Повідомлення:</strong></label>
                     <textarea id="senderMessage" name="message" rows="4" placeholder="Напишіть ваше повідомлення..." required></textarea>
                 </div>
@@ -57,8 +74,151 @@
 
             <div id="formStatus"></div>
         </section>
+
+        <section class="sleep-form-section messages-feed-section">
+            <h2> Нічні нотатки та відгуки</h2>
+           
+            <div id="messagesList" class="messages-list"></div>
+        </section>
     </main>
 
     <script src="script.js"></script>
+    <script>
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        const STORAGE_KEY = 'sonContactMessages';
+
+        function getSavedMessages() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            } catch {
+                return [];
+            }
+        }
+
+        function renderMessages() {
+            const messagesList = document.getElementById('messagesList');
+            if (!messagesList) return;
+
+            const items = getSavedMessages();
+            if (items.length === 0) {
+                messagesList.innerHTML = '<p class="pillow-empty">Поки що тут тихо. Залиш першу думку або відгук вище ✨</p>';
+                return;
+            }
+
+            messagesList.innerHTML = items.map(item => `
+                <article class="pillow-message-card">
+                    <div class="pillow-msg-top">
+                        <span class="pillow-author">🌿 ${escapeHTML(item.name)}</span>
+                        <span class="pillow-type-badge">${escapeHTML(item.type)}</span>
+                    </div>
+                    <p class="pillow-msg-text">${escapeHTML(item.text)}</p>
+                </article>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMessages();
+
+            const form = document.getElementById('contactForm');
+            if (form) {
+           
+                form.addEventListener('submit', () => {
+                    const nameEl = document.getElementById('senderName');
+                    const emailEl = document.getElementById('senderEmail');
+                    const typeEl = document.getElementById('messageType');
+                    const msgEl = document.getElementById('senderMessage');
+
+                    const name = nameEl ? nameEl.value.trim() : '';
+                    const email = emailEl ? emailEl.value.trim() : '';
+                    const type = typeEl ? typeEl.value.trim() : '';
+                    const text = msgEl ? msgEl.value.trim() : '';
+
+                    if (name && email && type && text) {
+                        const items = getSavedMessages();
+                        items.unshift({ name, type, text });
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+                        renderMessages();
+                    }
+                }, true);
+            }
+
+        
+            const savedTheme = localStorage.getItem('siteTheme');
+            const firefliesLayer = document.getElementById('fireflies-layer');
+            if (firefliesLayer && firefliesLayer.children.length === 0) {
+                for (let i = 0; i < 28; i++) {
+                    const dot = document.createElement('div');
+                    dot.className = 'firefly-dot';
+                    dot.style.left = Math.random() * 100 + 'vw';
+                    dot.style.top = (Math.random() * 100 + 10) + 'vh';
+                    dot.style.animationDuration = (6 + Math.random() * 8) + 's, ' + (1.5 + Math.random() * 2) + 's';
+                    dot.style.animationDelay = (Math.random() * 4) + 's';
+                    firefliesLayer.appendChild(dot);
+                }
+            }
+
+            if (savedTheme === 'fireflies') {
+                document.body.classList.add('mode-fireflies');
+            } else if (savedTheme === 'mist') {
+                document.body.classList.add('mode-fog');
+            }
+        });
+    </script>
+	<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const targets = document.querySelectorAll(
+            'section, .theory-card, .capsule-card, .zigzag-row, .pillow-message-card, .day-record-card'
+        );
+
+        targets.forEach((el) => {
+            const parent = el.parentElement;
+            let delay = 0;
+            if (parent) {
+                const siblings = Array.from(parent.children).filter(child =>
+                    child.matches('section, .theory-card, .capsule-card, .zigzag-row, .pillow-message-card, .day-record-card')
+                );
+                const pos = siblings.indexOf(el);
+                if (pos > 0) {
+                    delay = Math.min(pos * 85, 340);
+                }
+            }
+            el.style.setProperty('--reveal-delay', `${delay}ms`);
+            el.classList.add('reveal-on-scroll');
+        });
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -35px 0px'
+            });
+
+            targets.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.94) {
+                    el.classList.add('is-visible');
+                } else {
+                    observer.observe(el);
+                }
+            });
+        } else {
+            targets.forEach(el => el.classList.add('is-visible'));
+        }
+    });
+</script>
 </body>
 </html>
