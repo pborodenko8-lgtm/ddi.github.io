@@ -1,119 +1,703 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8">
-  <title> про проєкт - сон</title>
-  <link rel="stylesheet" href="css-proekt.css?v=2">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Про проєкт — СОН</title>
+    <link rel="stylesheet" href="css-proekt.css?v=28">
+    <style>
+        /* Єдиний темнувато-зелений стиль для плашок */
+        .constellation-box,
+        .about-card,
+        .about-dedication-card,
+        .media-station {
+            background: rgba(19, 31, 8, 0.92);
+            border: 1.5px solid rgba(154, 205, 50, 0.5);
+            border-radius: 22px;
+            box-sizing: border-box;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .constellation-box {
+            position: relative;
+            padding: 20px;
+            margin-bottom: 22px;
+        }
+
+        .about-card,
+        .about-dedication-card {
+            padding: 22px 24px;
+        }
+
+        .media-station {
+            padding: 22px;
+        }
+
+        /* Сяйво контуру обраної плашки при натисканні на сузір'я */
+        .about-card.highlighted,
+        .about-dedication-card.highlighted,
+        .media-station.highlighted {
+            border-color: #e6ff9e;
+            box-shadow:
+                0 0 0 1px rgba(230, 255, 158, 0.55),
+                0 0 22px rgba(173, 255, 47, 0.52),
+                0 14px 32px rgba(0, 0, 0, 0.42);
+        }
+
+        .constellation-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .constellation-title {
+            margin: 0;
+            font-size: 1.15rem;
+            color: #d4ff70;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .constellation-title svg {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+        }
+
+        .constellation-hint {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #b5e655;
+        }
+
+        .constellation-stage {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            border-radius: 18px;
+            border: 1px dashed rgba(154, 205, 50, 0.35);
+            background: rgba(14, 24, 6, 0.85);
+            overflow: hidden;
+        }
+
+        .constellation-lines {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star-node {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            border: 1.5px solid rgba(212, 255, 112, 0.65);
+            background: rgba(19, 31, 8, 0.96);
+            color: #e8f5c8;
+            border-radius: 999px;
+            padding: 7px 13px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 0 14px rgba(154, 205, 50, 0.25);
+            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+            z-index: 2;
+        }
+
+        .star-node::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #eaff96;
+            box-shadow: 0 0 10px #d4ff70;
+            flex-shrink: 0;
+        }
+
+        .star-node:hover,
+        .star-node.active {
+            background: #9ACD32;
+            color: #1a2408;
+            border-color: #ffffff;
+            transform: translate(-50%, -50%) scale(1.06);
+            box-shadow: 0 0 22px rgba(212, 255, 112, 0.7);
+        }
+
+        .star-node.active::before {
+            background: #1a2408;
+            box-shadow: none;
+        }
+
+        .star-origin { left: 20%; top: 36%; }
+        .star-friends { left: 50%; top: 68%; }
+        .star-media { left: 78%; top: 32%; }
+
+        .constellation-readout {
+            margin-top: 12px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            background: rgba(19, 31, 8, 0.92);
+            border: 1px solid rgba(154, 205, 50, 0.35);
+            color: #e8f5c8;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        .about-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .about-card-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .about-icon-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: rgba(154, 205, 50, 0.14);
+            border: 1px solid rgba(154, 205, 50, 0.45);
+            color: #d4ff70;
+            flex-shrink: 0;
+        }
+
+        .about-icon-badge svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .about-card h2 {
+            margin: 0;
+            font-size: 1.24rem;
+            color: #d4ff70;
+        }
+
+        .about-card p {
+            margin: 0;
+            font-size: 0.98rem;
+            line-height: 1.62;
+            color: #e8f5c8;
+        }
+
+        .about-card p + p {
+            margin-top: 10px;
+        }
+
+        /* Медіа-станція для аудіо та відео */
+        .media-station.eyes-closed-dim {
+            border-color: rgba(154, 205, 50, 0.35);
+        }
+
+        .media-station-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .media-station-tabs {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 5px;
+            border-radius: 999px;
+            background: rgba(14, 24, 6, 0.9);
+            border: 1px solid rgba(154, 205, 50, 0.42);
+        }
+
+        .media-tab-btn {
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: #d4ff70;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .media-tab-btn.active {
+            background: #9ACD32;
+            color: #1a2408;
+        }
+
+        .eyes-mode-btn {
+            cursor: pointer;
+            border: 1px solid rgba(212, 255, 112, 0.5);
+            background: rgba(14, 24, 6, 0.9);
+            color: #e8f5c8;
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .eyes-mode-btn.active {
+            background: #d4ff70;
+            color: #141e06;
+        }
+
+        .media-stage-panel {
+            display: none;
+        }
+
+        .media-stage-panel.active {
+            display: block;
+        }
+
+        .audio-capsule,
+        .video-capsule {
+            background: rgba(15, 25, 6, 0.86);
+            border: 1px solid rgba(154, 205, 50, 0.42);
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .audio-capsule-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .audio-capsule-title {
+            margin: 0;
+            font-size: 1.05rem;
+            color: #d4ff70;
+        }
+
+        .audio-capsule-desc {
+            margin: 4px 0 0 0;
+            font-size: 0.92rem;
+            color: #e8f5c8;
+            line-height: 1.5;
+        }
+
+        .audio-quick-btn {
+            cursor: pointer;
+            border: 1.5px solid #9ACD32;
+            background: #9ACD32;
+            color: #1a2408;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 700;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .audio-quick-btn:hover {
+            background: #b5e655;
+        }
+
+        .audio-capsule audio {
+            width: 100%;
+        }
+
+        .video-capsule {
+            background: rgba(15, 25, 6, 0.86);
+            border: 1px solid rgba(154, 205, 50, 0.42);
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .about-video-frame {
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(154, 205, 50, 0.42);
+            background: rgba(14, 24, 6, 0.92);
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-video-frame video {
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            max-height: 70vh;
+            display: block;
+            object-fit: contain;
+        }
+
+        .about-note-caption {
+            margin: 0;
+            font-size: 0.94rem;
+            line-height: 1.52;
+            color: #c8f274;
+        }
+
+        /* Реакція сторінки на теми сайту */
+        body.mode-fog .constellation-box,
+        body.mode-mist .constellation-box,
+        body.mode-fog .about-card,
+        body.mode-mist .about-card,
+        body.mode-fog .about-dedication-card,
+        body.mode-mist .about-dedication-card,
+        body.mode-fog .media-station,
+        body.mode-mist .media-station {
+            background: rgba(18, 30, 22, 0.92);
+            border-color: rgba(196, 226, 206, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .constellation-stage {
+                height: 240px;
+            }
+
+            .star-node {
+                font-size: 0.74rem;
+                padding: 6px 10px;
+            }
+
+            .star-origin { left: 28%; top: 24%; }
+            .star-friends { left: 56%; top: 54%; }
+            .star-media { left: 34%; top: 82%; }
+
+            .about-card,
+            .about-dedication-card,
+            .media-station,
+            .audio-capsule,
+            .video-capsule {
+                padding: 16px;
+                border-radius: 18px;
+            }
+
+            .about-card h2 {
+                font-size: 1.12rem;
+            }
+
+            .about-card p {
+                font-size: 0.93rem;
+                line-height: 1.56;
+            }
+        }
+    </style>
 </head>
 <body>
+    <div id="fireflies-layer"></div>
 
-  <header class="top-header">
-    <h1>ПРО ПРОЄКТ</h1>
-  </header>
-  <body>
     <nav class="main-nav">
         <a href="index.html">головна</a>
         <a href="podcasts.html">подкасти</a>
         <a href="contacts.html">контакти</a>
-		<a href="breath.html">дихання</a>
-		<a href="todo.html">щоденник</a>
-        <a href="about.html"class="active">про проєкт</a>
+        <a href="breath.html">дихання</a>
+        <a href="todo.html">щоденник</a>
+        <a href="about.html" class="active">про проєкт</a>
     </nav>
-	<main class="main-content">
-        <p>На цій галявинці нашого казкового лісу сну буде знаходитися уся основна інформація про створення проєкту. Звідки взялася ідея, як автор з цим пов'язаний та чому цей сайт настільки важливий зараз</p
-		
-		<main class="main-content">
-  <p>привітання для нових відвідувачів, яке можна слухати навіть не відкриваючи очей:</p>
-  <audio controls>
-    <source src="audio 1.m4a" type="audio/mpeg">
-    Твій браузер не підтримує аудіоелемент.
-  </audio>
-  
- <main class="main-content">
-    <div class="media-container">
-        <video controls>
-            <source src="відео 1.mp4" type="video/mp4">
-            Твій браузер не підтримує відеоелемент.
-        </video>
-        <p>трішки про сайт та для чого він взагалі існує</p>
-    </div>
-</main>
-</main>
 
+    <header class="top-header">
+        <h1>ПРО ПРОЄКТ</h1>
+        <p class="hero-subtitle">Особиста історія створення, нічний простір спокою та присвята тим, хто теж шукає свій сон.</p>
+    </header>
+
+    <main class="main-content">
+        <section class="constellation-box" aria-label="Інтерактивне сузір'я історії проєкту">
+            <div class="constellation-top">
+                <h2 class="constellation-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="12 2 14.9 8.6 22 9.3 16.6 14 18.2 21 12 17.3 5.8 21 7.4 14 2 9.3 9.1 8.6 12 2" />
+                    </svg>
+                    <span>Сузір’я історії</span>
+                </h2>
+                <p class="constellation-hint">Натисни на зірку, щоб підсвітити контур відповідної плашки</p>
+            </div>
+
+            <div class="constellation-stage">
+                <svg class="constellation-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <line x1="20" y1="36" x2="50" y2="68" stroke="rgba(212, 255, 112, 0.42)" stroke-width="0.6" stroke-dasharray="1.8, 1.8" />
+                    <line x1="50" y1="68" x2="78" y2="32" stroke="rgba(212, 255, 112, 0.42)" stroke-width="0.6" stroke-dasharray="1.8, 1.8" />
+                </svg>
+
+                <button type="button" class="star-node star-origin active" data-star="origin" onclick="selectStar('origin')">Чому я створила</button>
+                <button type="button" class="star-node star-friends" data-star="friends" onclick="selectStar('friends')">Присвята друзям</button>
+                <button type="button" class="star-node star-media" data-star="media" onclick="selectStar('media')">Голос і відео</button>
+            </div>
+
+            <div class="constellation-readout" id="starReadout">
+                <strong>Чому я створила:</strong> Цей сайт з’явився як тихий простір, де можна сповільнитися, знайти спокійний ритм і не залишатися наодинці з нічними думками.
+            </div>
+        </section>
+
+        <div class="about-stack">
+            <section class="about-card highlighted" id="card-origin">
+                <div class="about-card-head">
+                    <span class="about-icon-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                        </svg>
+                    </span>
+                    <h2>Чому я створила цей сайт</h2>
+                </div>
+                <p>На цій галявинці нашого казкового лісу сну знаходиться уся основна інформація про створення проєкту: звідки взялася ідея, як автор з цим пов'язаний та чому цей сайт настільки важливий зараз.</p>
+                <p>Коли ввечері накопичуються думки й справи, часто бракує простого й тихого місця, де не треба нічого доводити, а можна просто сповільнитися, подихати, увімкнути спокійний звук або зафіксувати свій стан.</p>
+            </section>
+
+            <section class="about-dedication-card" id="card-friends">
+                <div class="about-card-head">
+                    <span class="about-icon-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3L6 11h4l-5 8h14l-5-8h4z" />
+                            <line x1="12" y1="19" x2="12" y2="22" />
+                        </svg>
+                    </span>
+                    <h2>Присвята моїм любим друзям</h2>
+                </div>
+                <p>Цей проєкт присвячений моїм любим друзям, які також у пошуках майбутнього та справах втратили сон.</p>
+                <p>Коли навколо стільки виборів, планів, навчання і щоденної біганини, відпочинок найчастіше відкладається на потім. Хай цей лісовий куточок стане нагадуванням, що навіть у великих справах і пошуках себе ти маєш право на тишу, відновлення і спокійну ніч.</p>
+            </section>
+
+            <section class="media-station" id="card-media" aria-label="Аудіо та відео про проєкт">
+                <div class="media-station-header">
+                    <div class="about-card-head" style="margin-bottom: 0;">
+                        <span class="about-icon-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 14v-2a9 9 0 0 1 18 0v2" />
+                                <rect x="2" y="13" width="4" height="7" rx="1.5" />
+                                <rect x="18" y="13" width="4" height="7" rx="1.5" />
+                            </svg>
+                        </span>
+                        <h2>Нічна станція: голос і відео</h2>
+                    </div>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                        <div class="media-station-tabs" role="tablist" aria-label="Формат запису">
+                            <button type="button" class="media-tab-btn active" id="tabAudioStation" onclick="switchMediaPanel('audio')">Аудіо</button>
+                            <button type="button" class="media-tab-btn" id="tabVideoStation" onclick="switchMediaPanel('video')">Відео</button>
+                        </div>
+                        <button type="button" class="eyes-mode-btn" id="eyesModeBtn" onclick="toggleEyesClosedMode()">Заплющені очі: вимк.</button>
+                    </div>
+                </div>
+
+                <div class="media-stage-panel active" id="panelAudioStation">
+                    <div class="audio-capsule">
+                        <div class="audio-capsule-top">
+                            <div>
+                                <h3 class="audio-capsule-title">Привітання для нових відвідувачів</h3>
+                                <p class="audio-capsule-desc">Можна слухати навіть не відкриваючи очей — просто вмостись зручніше й дай собі кілька хвилин тиші.</p>
+                            </div>
+                            <button type="button" class="audio-quick-btn" id="quickAudioBtn" onclick="toggleQuickAudio()">Пуск / Пауза</button>
+                        </div>
+                        <audio id="aboutAudioPlayer" controls>
+                            <source src="audio 1.m4a" type="audio/mpeg">
+                            Твій браузер не підтримує аудіоелемент.
+                        </audio>
+                    </div>
+                </div>
+
+                <div class="media-stage-panel" id="panelVideoStation">
+                    <div class="video-capsule">
+                        <div class="about-video-frame">
+                            <video id="aboutVideoPlayer" controls>
+                                <source src="відео 1.mp4" type="video/mp4">
+                                Твій браузер не підтримує відеоелемент.
+                            </video>
+                        </div>
+                        <p class="about-note-caption">Трішки про сайт та для чого він взагалі існує.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="site-footer">
+            <p>розробниця учениця 11-д класу Поліна Бороденко (друге ім'я - безкінечне безсоння)</p>
+        </footer>
     </main>
-	<div id="fireflies-layer"></div>
-<script>
-    // Автоматичне застосування обраної теми на всіх сторінках сайту
-    document.addEventListener('DOMContentLoaded', () => {
-        const savedTheme = localStorage.getItem('siteTheme');
-        
-        const firefliesLayer = document.getElementById('fireflies-layer');
-        if (firefliesLayer && firefliesLayer.children.length === 0) {
-            for (let i = 0; i < 28; i++) {
-                const dot = document.createElement('div');
-                dot.className = 'firefly-dot';
-                dot.style.left = Math.random() * 100 + 'vw';
-                dot.style.top = (Math.random() * 100 + 10) + 'vh';
-                dot.style.animationDuration = (6 + Math.random() * 8) + 's, ' + (1.5 + Math.random() * 2) + 's';
-                dot.style.animationDelay = (Math.random() * 4) + 's';
-                firefliesLayer.appendChild(dot);
+
+    <script>
+        const STAR_STORIES = {
+            origin: {
+                text: '<strong>Чому я створила:</strong> Цей сайт з’явився як тихий простір, де можна сповільнитися, знайти спокійний ритм і не залишатися наодинці з нічними думками.',
+                targetId: 'card-origin',
+                mediaTab: null
+            },
+            friends: {
+                text: '<strong>Присвята друзям:</strong> Присвячується моїм любим друзям, які теж у пошуках майбутнього та справах втратили сон і заслуговують на спокійний відпочинок.',
+                targetId: 'card-friends',
+                mediaTab: null
+            },
+            media: {
+                text: '<strong>Голос і відео:</strong> Увімкни аудіо із заплющеними очима або перейди на вкладку «Відео», щоб подивитися розповідь про проєкт.',
+                targetId: 'card-media',
+                mediaTab: 'audio'
+            }
+        };
+
+        window.switchMediaPanel = function(mode) {
+            const isAudio = mode === 'audio';
+            const tabAudio = document.getElementById('tabAudioStation');
+            const tabVideo = document.getElementById('tabVideoStation');
+            const panelAudio = document.getElementById('panelAudioStation');
+            const panelVideo = document.getElementById('panelVideoStation');
+            const audioEl = document.getElementById('aboutAudioPlayer');
+            const videoEl = document.getElementById('aboutVideoPlayer');
+
+            if (isAudio && videoEl && !videoEl.paused) {
+                videoEl.pause();
+            } else if (!isAudio && audioEl && !audioEl.paused) {
+                audioEl.pause();
+            }
+
+            if (tabAudio) tabAudio.classList.toggle('active', isAudio);
+            if (tabVideo) tabVideo.classList.toggle('active', !isAudio);
+            if (panelAudio) panelAudio.classList.toggle('active', isAudio);
+            if (panelVideo) panelVideo.classList.toggle('active', !isAudio);
+        };
+
+        window.toggleEyesClosedMode = function() {
+            const station = document.getElementById('card-media');
+            const btn = document.getElementById('eyesModeBtn');
+            if (!station || !btn) return;
+
+            const isDim = station.classList.toggle('eyes-closed-dim');
+            btn.classList.toggle('active', isDim);
+            btn.textContent = isDim ? 'Заплющені очі: увімк.' : 'Заплющені очі: вимк.';
+        };
+
+        window.toggleQuickAudio = function() {
+            const audioEl = document.getElementById('aboutAudioPlayer');
+            if (!audioEl) return;
+
+            if (audioEl.paused) {
+                audioEl.play().catch(() => {});
+            } else {
+                audioEl.pause();
+            }
+        };
+
+        window.selectStar = function(starKey) {
+            const story = STAR_STORIES[starKey];
+            if (!story) return;
+
+            if (story.mediaTab) {
+                window.switchMediaPanel(story.mediaTab);
+            }
+
+            document.querySelectorAll('.star-node').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.star === starKey);
+            });
+
+            const readout = document.getElementById('starReadout');
+            if (readout) {
+                readout.innerHTML = story.text;
+            }
+
+            document.querySelectorAll('.about-card, .about-dedication-card, .media-station').forEach(card => {
+                card.classList.remove('highlighted');
+            });
+
+            const targetEl = document.getElementById(story.targetId);
+            if (targetEl) {
+                targetEl.classList.add('highlighted');
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        };
+
+        function applySavedTheme() {
+            const savedTheme = localStorage.getItem('siteTheme') || 'default';
+            document.body.classList.remove('mode-fireflies', 'mode-fog', 'mode-mist');
+
+            if (savedTheme === 'fireflies') {
+                document.body.classList.add('mode-fireflies');
+            } else if (savedTheme === 'mist' || savedTheme === 'fog') {
+                document.body.classList.add('mode-fog');
             }
         }
 
-        if (savedTheme === 'fireflies') {
-            document.body.classList.add('mode-fireflies');
-        } else if (savedTheme === 'mist') {
-            document.body.classList.add('mode-fog');
-        }
-    });
-</script>
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const targets = document.querySelectorAll(
-            'section, .theory-card, .capsule-card, .zigzag-row, .pillow-message-card, .day-record-card'
-        );
-
-        targets.forEach((el) => {
-            const parent = el.parentElement;
-            let delay = 0;
-            if (parent) {
-                const siblings = Array.from(parent.children).filter(child =>
-                    child.matches('section, .theory-card, .capsule-card, .zigzag-row, .pillow-message-card, .day-record-card')
-                );
-                const pos = siblings.indexOf(el);
-                if (pos > 0) {
-                    delay = Math.min(pos * 85, 340);
+        document.addEventListener('DOMContentLoaded', () => {
+            const firefliesLayer = document.getElementById('fireflies-layer');
+            if (firefliesLayer && firefliesLayer.children.length === 0) {
+                for (let i = 0; i < 28; i++) {
+                    const dot = document.createElement('div');
+                    dot.className = 'firefly-dot';
+                    dot.style.left = Math.random() * 100 + 'vw';
+                    dot.style.top = (Math.random() * 100 + 10) + 'vh';
+                    dot.style.animationDuration = (6 + Math.random() * 8) + 's, ' + (1.5 + Math.random() * 2) + 's';
+                    dot.style.animationDelay = (Math.random() * 4) + 's';
+                    firefliesLayer.appendChild(dot);
                 }
             }
-            el.style.setProperty('--reveal-delay', `${delay}ms`);
-            el.classList.add('reveal-on-scroll');
-        });
 
-        if ('IntersectionObserver' in window) {
-            const observer = new IntersectionObserver((entries, obs) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        obs.unobserve(entry.target);
+            applySavedTheme();
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const targets = document.querySelectorAll(
+                'section, .theory-card, .capsule-card, .zigzag-row, .pillow-message-card, .day-record-card, .about-card, .about-dedication-card, .media-station, .constellation-box'
+            );
+
+            targets.forEach((el) => {
+                const parent = el.parentElement;
+                let delay = 0;
+                if (parent) {
+                    const siblings = Array.from(parent.children).filter(child =>
+                        child.matches('section, .theory-card, .capsule-card, .zigzag-row, .pillow-message-card, .day-record-card, .about-card, .about-dedication-card, .media-station, .constellation-box')
+                    );
+                    const pos = siblings.indexOf(el);
+                    if (pos > 0) {
+                        delay = Math.min(pos * 85, 340);
+                    }
+                }
+                el.style.setProperty('--reveal-delay', `${delay}ms`);
+                el.classList.add('reveal-on-scroll');
+            });
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -35px 0px'
+                });
+
+                targets.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight * 0.94) {
+                        el.classList.add('is-visible');
+                    } else {
+                        observer.observe(el);
                     }
                 });
-            }, {
-                threshold: 0.1,
-                rootMargin: '0px 0px -35px 0px'
-            });
-
-            targets.forEach(el => {
-                const rect = el.getBoundingClientRect();
-                if (rect.top < window.innerHeight * 0.94) {
-                    el.classList.add('is-visible');
-                } else {
-                    observer.observe(el);
-                }
-            });
-        } else {
-            targets.forEach(el => el.classList.add('is-visible'));
-        }
-    });
-</script>
+            } else {
+                targets.forEach(el => el.classList.add('is-visible'));
+            }
+        });
+    </script>
 </body>
 </html>
