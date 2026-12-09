@@ -22,7 +22,16 @@
             border-radius: 999px;
             font-size: 0.95rem;
             font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .mini-mode-btn svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
         }
 
         .mini-mode-btn:hover {
@@ -33,6 +42,18 @@
         .mini-mode-btn.active {
             background: rgba(255, 255, 255, 0.18);
             border-color: rgba(255, 255, 255, 0.45);
+        }
+
+        .shelf-heading-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .shelf-heading-icon {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
         }
 
         .author-note-card {
@@ -142,8 +163,22 @@
         <section class="section-block" style="margin-top: 10px;">
             <span class="section-kicker">МІНІ-МЕНЮ • ЩО СЛУХАЄМО СЬОГОДНІ?</span>
             <div class="mini-mode-switch" role="tablist" aria-label="Вибір розділу аудіо">
-                <button type="button" class="mini-mode-btn active" id="tabPodcasts" data-mode="podcasts">🎧 Подкасти</button>
-                <button type="button" class="mini-mode-btn" id="tabAuthorTalks" data-mode="author">🎙️ Лалакалки автора</button>
+                <button type="button" class="mini-mode-btn active" id="tabPodcasts" data-mode="podcasts">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 14v-2a9 9 0 0 1 18 0v2" />
+                        <rect x="2" y="13" width="4" height="7" rx="1.5" />
+                        <rect x="18" y="13" width="4" height="7" rx="1.5" />
+                    </svg>
+                    <span>Подкасти</span>
+                </button>
+                <button type="button" class="mini-mode-btn" id="tabAuthorTalks" data-mode="author">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z" />
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                        <line x1="12" y1="19" x2="12" y2="22" />
+                    </svg>
+                    <span>Лалакалки автора</span>
+                </button>
             </div>
         </section>
 
@@ -205,7 +240,14 @@
             <section class="podcasts-shelf" id="podcastsShelf">
                 <div class="shelf-header">
                     <div>
-                        <h2 id="shelfTitle">🏛️ Історичні подкасти</h2>
+                        <div class="shelf-heading-wrap">
+                            <svg class="shelf-heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 14v-2a9 9 0 0 1 18 0v2" />
+                                <rect x="2" y="13" width="4" height="7" rx="1.5" />
+                                <rect x="18" y="13" width="4" height="7" rx="1.5" />
+                            </svg>
+                            <h2 id="shelfTitle">Історичні подкасти</h2>
+                        </div>
                         <p class="shelf-subtitle" id="shelfSubtitle">Натисни «Відкрити на YouTube», щоб перейти до випуску</p>
                     </div>
                 </div>
@@ -219,8 +261,15 @@
             <section class="podcasts-shelf">
                 <div class="shelf-header">
                     <div>
-                        <h2>🎙️ Лалакалки автора</h2>
-                        <p class="shelf-subtitle">Особисті записи, вечірні роздуми та голос автора для тих, хто не спить. Слухати можна навіть без інтернету!!</p>
+                        <div class="shelf-heading-wrap">
+                            <svg class="shelf-heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z" />
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                                <line x1="12" y1="19" x2="12" y2="22" />
+                            </svg>
+                            <h2>Лалакалки автора</h2>
+                        </div>
+                        <p class="shelf-subtitle">Особисті записи, вечірні роздуми та голос автора для тих, хто не спить. Слухати можна навіть без інтернету!</p>
                     </div>
                 </div>
 
@@ -294,7 +343,7 @@
                     ]
                 },
                 myths: {
-                    title: ' Міфи та легенди',
+                    title: 'Міфи та легенди',
                     subtitle: 'Давні міфи та містичні оповіді перед сном (6 випусків)',
                     videos: [
                         { id: '2EybVjdxfVA', url: 'https://youtu.be/2EybVjdxfVA?si=UKfeJmO5Hp2Di4Jx', label: 'Міфи та легенди #1', author: 'Автор уточнюється', cover: '' },
@@ -307,8 +356,6 @@
                 }
             };
 
-            // Додавай сюди свої записи:
-            // audioUrl: 'audio/lalakalka-1.mp3' (або посилання на аудіо/YouTube)
             const authorTalksData = [
                 {
                     date: 'Скоро буде',
@@ -382,7 +429,7 @@
                             link.target = '_blank';
                             link.rel = 'noopener noreferrer';
                             link.className = 'podcast-btn-watch';
-                            link.textContent = 'Послухати запис ↗';
+                            link.textContent = 'Послухати запис';
                             card.appendChild(link);
                         } else {
                             const badge = document.createElement('span');
@@ -428,7 +475,7 @@
 
                         const playBadge = document.createElement('div');
                         playBadge.className = 'podcast-play-badge';
-                        playBadge.innerHTML = '<span>↗</span>';
+                        playBadge.innerHTML = '<span>&rarr;</span>';
 
                         thumbLink.appendChild(img);
                         thumbLink.appendChild(epNum);
@@ -466,7 +513,7 @@
                         ytLink.target = '_blank';
                         ytLink.rel = 'noopener noreferrer';
                         ytLink.className = 'podcast-btn-watch';
-                        ytLink.textContent = 'Відкрити на YouTube ↗';
+                        ytLink.textContent = 'Відкрити на YouTube';
 
                         actions.appendChild(ytLink);
 
