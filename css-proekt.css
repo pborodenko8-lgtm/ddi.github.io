@@ -1670,3 +1670,27 @@ body {
         gap: 14px;
     }
 }
+.contacts-info {
+    background: rgba(20, 30, 6, 0.88);
+    border: 1.5px solid rgba(154, 205, 50, 0.5);
+    border-radius: 20px;
+    padding: 20px;
+    box-sizing: border-box;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+body.mode-fog .contacts-info {
+    background: rgba(10, 15, 4, 0.92) !important;
+    border: 1.5px solid rgba(110, 145, 45, 0.35) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.75) !important;
+    color: #b8c99a;
+}
+
+@media (max-width: 768px) {
+    .contacts-info,
+    body.mode-fog .contacts-info {
+        padding: 15px 14px;
+        border-radius: 16px !important;
+    }
+}

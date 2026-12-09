@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>СОН — Щоденник сну</title>
     <link rel="stylesheet" href="css-proekt.css?v=19">
+    <style>
+        .ui-svg-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1em;
+            height: 1em;
+            vertical-align: -0.14em;
+            color: currentColor;
+        }
+        .ui-svg-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
 </head>
 <body>
 
@@ -19,7 +34,14 @@
     </nav>
 
     <header class="top-header">
-        <h1>Щоденник сну 🌙</h1>
+        <h1>
+            Щоденник сну
+            <span class="ui-svg-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+            </span>
+        </h1>
         <p class="hero-subtitle">Інтерактивний трекер твого відпочинку, аналітика та нотатки снів у зручному форматі.</p>
     </header>
 
@@ -29,7 +51,15 @@
             
             <!-- Ліва колонка: Форма додавання -->
             <section class="sleep-form-section" style="margin-top: 0;">
-                <h2>✏️ Додати запис</h2>
+                <h2>
+                    <span class="ui-svg-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                            <path d="m15 5 4 4" />
+                        </svg>
+                    </span>
+                    Додати запис
+                </h2>
                 <p>Фіксуй свій сон щоранку:</p>
 
                 <form id="sleepForm" class="sleep-form">
@@ -47,10 +77,10 @@
                         <label for="sleepQuality">Самопочуття / Стан:</label>
                         <select id="sleepQuality" required>
                             <option value="" disabled selected>Обери свій стан...</option>
-                            <option value="😴 Виснажений(а) / Важко заснути">😴 Виснажений(а) / Важко заснути</option>
-                            <option value="🥱 Нормально, але мало">🥱 Нормально, але мало</option>
-                            <option value="😌 Добре й спокійно">😌 Добре й спокійно</option>
-                            <option value="✨ Чудово виспався(лась)">✨ Чудово виспався(лась)</option>
+                            <option value="Виснажений(а) / Важко заснути">Виснажений(а) / Важко заснути</option>
+                            <option value="Нормально, але мало">Нормально, але мало</option>
+                            <option value="Добре й спокійно">Добре й спокійно</option>
+                            <option value="Чудово виспався(лась)">Чудово виспався(лась)</option>
                         </select>
                     </div>
 
@@ -68,13 +98,29 @@
                 <!-- Віджет графіка за тиждень -->
                 <div class="stats-card-box" style="margin-top: 0;">
                     <div class="stats-header">
-                        <span>📈 Графік сну (останні 7 днів)</span>
+                        <span>
+                            <span class="ui-svg-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                                    <polyline points="16 7 22 7 22 13" />
+                                </svg>
+                            </span>
+                            Графік сну (останні 7 днів)
+                        </span>
                         <span id="avgSleepBadge" style="background: #9ACD32; color: #1a2408; padding: 2px 10px; border-radius: 12px; font-size: 0.85rem;">Середнє: 0 год</span>
                     </div>
                     
                     <div class="sleep-chart-widget">
                         <div class="svg-chart-wrapper" id="chartContainer">
-                            <p style="text-align: center; color: #b5e655; font-size: 0.9rem; padding: 30px 0; margin: 0;">Додай хоча б 2 записи, щоб побачити лінію графіка 🌱</p>
+                            <p style="text-align: center; color: #b5e655; font-size: 0.9rem; padding: 30px 0; margin: 0;">
+                                Додай хоча б 2 записи, щоб побачити лінію графіка
+                                <span class="ui-svg-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                                    </svg>
+                                </span>
+                            </p>
                         </div>
                         <div class="chart-days-labels" id="chartLabels"></div>
                     </div>
@@ -85,11 +131,29 @@
                 <!-- Історія записів -->
                 <div class="stats-card-box">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <h2 style="margin: 0;">📅 Історія записів</h2>
+                        <h2 style="margin: 0;">
+                            <span class="ui-svg-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                                    <line x1="16" y1="2" x2="16" y2="6" />
+                                    <line x1="8" y1="2" x2="8" y2="6" />
+                                    <line x1="3" y1="10" x2="21" y2="10" />
+                                </svg>
+                            </span>
+                            Історія записів
+                        </h2>
                         <span id="totalRecordsCount" style="color: #b5e655; font-size: 0.9rem;">Всього: 0</span>
                     </div>
                     <div id="sleepRecordsList" style="margin-top: 15px;">
-                        <p style="color: #b5e655; font-style: italic;">Тут поки немає карток. Додай перший запис ліворуч! 🌲</p>
+                        <p style="color: #b5e655; font-style: italic;">
+                            Тут поки немає карток. Додай перший запис ліворуч!
+                            <span class="ui-svg-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3L6 11h4l-5 8h14l-5-8h4z" />
+                                    <line x1="12" y1="19" x2="12" y2="22" />
+                                </svg>
+                            </span>
+                        </p>
                     </div>
                 </div>
             </div>
@@ -119,12 +183,17 @@
         const chartContainer = document.getElementById('chartContainer');
         const chartLabels = document.getElementById('chartLabels');
 
+        const leafSvg = `<span class="ui-svg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></svg></span>`;
+        const pineSvg = `<span class="ui-svg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L6 11h4l-5 8h14l-5-8h4z" /><line x1="12" y1="19" x2="12" y2="22" /></svg></span>`;
+        const calendarSvg = `<span class="ui-svg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg></span>`;
+        const clockSvg = `<span class="ui-svg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15 15" /></svg></span>`;
+
         function renderWeeklyChart(records) {
             // Беремо останні 7 записів і розвертаємо їх у хронологічному порядку (зліва направо)
             const weekData = records.slice(0, 7).reverse();
 
             if (weekData.length === 0) {
-                chartContainer.innerHTML = '<p style="text-align: center; color: #b5e655; font-size: 0.9rem; padding: 30px 0; margin: 0;">Додай записи, щоб графік почав малюватися 🌱</p>';
+                chartContainer.innerHTML = `<p style="text-align: center; color: #b5e655; font-size: 0.9rem; padding: 30px 0; margin: 0;">Додай записи, щоб графік почав малюватися ${leafSvg}</p>`;
                 chartLabels.innerHTML = '';
                 return;
             }
@@ -217,7 +286,7 @@
             if (!sleepRecordsList) return;
 
             if (records.length === 0) {
-                sleepRecordsList.innerHTML = '<p style="color: #b5e655; font-style: italic;">Тут поки немає карток. Додай перший запис ліворуч! 🌲</p>';
+                sleepRecordsList.innerHTML = `<p style="color: #b5e655; font-style: italic;">Тут поки немає карток. Додай перший запис ліворуч! ${pineSvg}</p>`;
                 return;
             }
 
@@ -226,8 +295,8 @@
                 html += `
                     <div class="day-record-card">
                         <div class="day-card-top">
-                            <strong style="color: #d4ff70; font-size: 1.05rem;">📅 ${rec.date}</strong>
-                            <span class="hours-badge">⏳ ${rec.hours} год</span>
+                            <strong style="color: #d4ff70; font-size: 1.05rem;">${calendarSvg} ${rec.date}</strong>
+                            <span class="hours-badge">${clockSvg} ${rec.hours} год</span>
                         </div>
                         <p style="margin: 6px 0; color: #e8f5c8; font-size: 0.95rem;"><strong>Стан:</strong> ${rec.quality}</p>
                         ${rec.dream ? `<p style="margin: 6px 0; color: #b5e655; font-size: 0.9rem; background: rgba(26,36,8,0.6); padding: 8px; border-radius: 8px;"><strong>Сон:</strong> ${rec.dream}</p>` : ''}

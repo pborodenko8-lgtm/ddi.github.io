@@ -5,6 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>СОН — покроковий путівник у спокій</title>
     <link rel="stylesheet" href="css-proekt.css?v=16">
+    <style>
+        .btn-pill .ui-icon,
+        .mood-chip .ui-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            margin-right: 6px;
+            vertical-align: -2px;
+            color: currentColor;
+        }
+
+        .capsule-card .capsule-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(210, 235, 130, 0.8);
+            transition: transform 0.25s ease, color 0.25s ease, filter 0.25s ease;
+        }
+
+        .capsule-card:hover .capsule-icon {
+            color: #d4f26a;
+            transform: translateY(-2px);
+            filter: drop-shadow(0 0 8px rgba(212, 242, 106, 0.35));
+        }
+
+        .capsule-card .capsule-icon svg {
+            width: 34px;
+            height: 34px;
+        }
+    </style>
 </head>
 <body id="siteBody">
 
@@ -17,7 +49,7 @@
         <a href="podcasts.html">подкасти</a>
         <a href="contacts.html">контакти</a>
         <a href="breath.html">дихання</a>
-		<a href="todo.html">щоденник</a>
+        <a href="todo.html">щоденник</a>
         <a href="about.html">про проєкт</a>
     </nav>
 
@@ -33,8 +65,24 @@
             <p class="hero-subtitle">«Сон — це дивовижно складна і досі невивчена до кінця річ. Якщо ввечері думки не дають спокою, а безсоння заважає відновити сили — цей сайт працює як покроковий конструктор, який м'яко проведе тебе від напруги до глибокого сну.»</p>
             
             <div class="hero-actions">
-                <a href="#instruction" class="btn-pill btn-solid">🧭 Покрокова інструкція</a>
-                <a href="podcasts.html" class="btn-pill btn-outline">🎧 Одразу до подкастів</a>
+                <a href="#instruction" class="btn-pill btn-solid">
+                    <span class="ui-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                        </svg>
+                    </span>
+                    Покрокова інструкція
+                </a>
+                <a href="podcasts.html" class="btn-pill btn-outline">
+                    <span class="ui-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                        </svg>
+                    </span>
+                    Одразу до подкастів
+                </a>
             </div>
         </div>
 
@@ -49,15 +97,51 @@
                         <span class="firefly f2"></span>
                         <span class="firefly f3"></span>
                     </div>
-                    <div class="pine-silhouette">🌲🌲🌲🌲🌲</div>
+                    <div class="pine-silhouette" aria-hidden="true">
+                        <svg viewBox="0 0 240 44" width="100%" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M24 6L12 22h7l-9 14h28l-9-14h7z" />
+                            <path d="M72 4L58 22h8l-10 14h32l-10-14h8z" />
+                            <path d="M120 7L107 23h7l-9 13h30l-9-13h7z" />
+                            <path d="M168 4L154 22h8l-10 14h32l-10-14h8z" />
+                            <path d="M216 6L204 22h7l-9 14h28l-9-14h7z" />
+                        </svg>
+                    </div>
                 </div>
 
                 <p class="portal-mood-text" id="portalText">Уяви нічний хвойний ліс. Повітря прохолодне й тихе. Сфокусуйся на світлі кола.</p>
 
                 <div class="portal-controls">
-                    <button type="button" class="mood-chip active" data-mood="forest" onclick="setAtmosphere('forest', this)">🌲 Хвойна тиша</button>
-                    <button type="button" class="mood-chip" data-mood="fireflies" onclick="setAtmosphere('fireflies', this)">✨ Світлячки</button>
-                    <button type="button" class="mood-chip" data-mood="mist" onclick="setAtmosphere('mist', this)">🌫️ Нічний туман</button>
+                    <button type="button" class="mood-chip active" data-mood="forest" onclick="setAtmosphere('forest', this)">
+                        <span class="ui-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3L6 11h4l-5 8h14l-5-8h4z" />
+                                <line x1="12" y1="19" x2="12" y2="22" />
+                            </svg>
+                        </span>
+                        Хвойна тиша
+                    </button>
+                    <button type="button" class="mood-chip" data-mood="fireflies" onclick="setAtmosphere('fireflies', this)">
+                        <span class="ui-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3v4M12 17v4M3 12h4M17 12h4" />
+                                <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+                                <circle cx="6.5" cy="6.5" r="1.2" fill="currentColor" />
+                                <circle cx="17.5" cy="17.5" r="1.2" fill="currentColor" />
+                            </svg>
+                        </span>
+                        Світлячки
+                    </button>
+                    <button type="button" class="mood-chip" data-mood="mist" onclick="setAtmosphere('mist', this)">
+                        <span class="ui-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 8h14" />
+                                <path d="M3 12h18" />
+                                <path d="M6 16h12" />
+                                <path d="M9 20h6" />
+                            </svg>
+                        </span>
+                        Нічний туман
+                    </button>
                 </div>
             </div>
         </div>
@@ -91,25 +175,47 @@
             <div class="capsules-grid">
                 <div class="capsule-card">
                     <span class="capsule-num">01</span>
-                    <span class="capsule-icon">📵</span>
+                    <span class="capsule-icon" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="14" y="7" width="20" height="34" rx="4" />
+                            <line x1="21" y1="36" x2="27" y2="36" />
+                            <line x1="11" y1="11" x2="37" y2="37" />
+                        </svg>
+                    </span>
                     <h3>Підготовка</h3>
                     <p>Відклади зайві вкладки, зменш яскравість екрана до мінімуму та ляж зручно.</p>
                 </div>
                 <div class="capsule-card">
                     <span class="capsule-num">02</span>
-                    <span class="capsule-icon">🌬️</span>
+                    <span class="capsule-icon" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 19c4 0 7-2 7-5a4 4 0 0 0-8 0" />
+                            <path d="M9 25h22a5 5 0 1 0-5-5" />
+                            <path d="M13 31h14a4 4 0 1 1-4 4" />
+                        </svg>
+                    </span>
                     <h3>Збий пульс</h3>
                     <p>Відкрий розділ <a href="breath.html" class="inline-lime">«Дихання»</a> та обери техніку під свою причину безсоння.</p>
                 </div>
                 <div class="capsule-card">
                     <span class="capsule-num">03</span>
-                    <span class="capsule-icon">🎧</span>
+                    <span class="capsule-icon" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 28v-4a14 14 0 0 1 28 0v4" />
+                            <rect x="8" y="27" width="7" height="11" rx="3" />
+                            <rect x="33" y="27" width="7" height="11" rx="3" />
+                        </svg>
+                    </span>
                     <h3>Увімкни фон</h3>
                     <p>Перейди в <a href="podcasts.html" class="inline-lime">«Подкасти»</a>, обери тему під настрій і постав таймер вимкнення.</p>
                 </div>
                 <div class="capsule-card">
                     <span class="capsule-num">04</span>
-                    <span class="capsule-icon">🌙</span>
+                    <span class="capsule-icon" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M31 14a13 13 0 1 0 6 19 11 11 0 0 1-6-19z" />
+                        </svg>
+                    </span>
                     <h3>Закрій очі</h3>
                     <p>Не змушуй себе заснути силоміць — просто слухай голос і стеж за видихом.</p>
                 </div>
