@@ -93,6 +93,10 @@
             pointer-events: none;
         }
 
+        .constellation-lines-mobile {
+            display: none;
+        }
+
         .star-node {
             position: absolute;
             transform: translate(-50%, -50%);
@@ -108,6 +112,8 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
+            max-width: calc(100% - 24px);
+            text-align: left;
             box-shadow: 0 0 14px rgba(154, 205, 50, 0.25);
             transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
             z-index: 2;
@@ -370,36 +376,54 @@
             border-color: rgba(196, 226, 206, 0.5);
         }
 
+        /* Адаптація виключно сузір'я під телефон */
         @media (max-width: 768px) {
-            .constellation-stage {
-                height: 240px;
-            }
-
-            .star-node {
-                font-size: 0.74rem;
-                padding: 6px 10px;
-            }
-
-            .star-origin { left: 28%; top: 24%; }
-            .star-friends { left: 56%; top: 54%; }
-            .star-media { left: 34%; top: 82%; }
-
-            .about-card,
-            .about-dedication-card,
-            .media-station,
-            .audio-capsule,
-            .video-capsule {
-                padding: 16px;
+            .constellation-box {
+                padding: 15px;
                 border-radius: 18px;
             }
 
-            .about-card h2 {
-                font-size: 1.12rem;
+            .constellation-title {
+                font-size: 1.04rem;
             }
 
-            .about-card p {
-                font-size: 0.93rem;
-                line-height: 1.56;
+            .constellation-hint {
+                font-size: 0.8rem;
+            }
+
+            .constellation-stage {
+                height: 235px;
+                border-radius: 14px;
+            }
+
+            .constellation-lines-desktop {
+                display: none;
+            }
+
+            .constellation-lines-mobile {
+                display: block;
+            }
+
+            .star-node {
+                font-size: 0.75rem;
+                padding: 7px 12px;
+                gap: 6px;
+                white-space: nowrap;
+            }
+
+            .star-node:hover,
+            .star-node.active {
+                transform: translate(-50%, -50%) scale(1.03);
+            }
+
+            .star-origin { left: 36%; top: 20%; }
+            .star-friends { left: 62%; top: 50%; }
+            .star-media { left: 40%; top: 80%; }
+
+            .constellation-readout {
+                padding: 10px 12px;
+                font-size: 0.86rem;
+                border-radius: 12px;
             }
         }
     </style>
@@ -434,9 +458,14 @@
             </div>
 
             <div class="constellation-stage">
-                <svg class="constellation-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <svg class="constellation-lines constellation-lines-desktop" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                     <line x1="20" y1="36" x2="50" y2="68" stroke="rgba(212, 255, 112, 0.42)" stroke-width="0.6" stroke-dasharray="1.8, 1.8" />
                     <line x1="50" y1="68" x2="78" y2="32" stroke="rgba(212, 255, 112, 0.42)" stroke-width="0.6" stroke-dasharray="1.8, 1.8" />
+                </svg>
+
+                <svg class="constellation-lines constellation-lines-mobile" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <line x1="36" y1="20" x2="62" y2="50" stroke="rgba(212, 255, 112, 0.45)" stroke-width="0.7" stroke-dasharray="2, 2" />
+                    <line x1="62" y1="50" x2="40" y2="80" stroke="rgba(212, 255, 112, 0.45)" stroke-width="0.7" stroke-dasharray="2, 2" />
                 </svg>
 
                 <button type="button" class="star-node star-origin active" data-star="origin" onclick="selectStar('origin')">Чому я створила</button>
