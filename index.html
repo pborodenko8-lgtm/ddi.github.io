@@ -6,6 +6,10 @@
     <title>СОН — покроковий путівник у спокій</title>
     <link rel="stylesheet" href="css-proekt.css?v=16">
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
         .btn-pill .ui-icon,
         .mood-chip .ui-icon {
             display: inline-flex;
@@ -16,6 +20,201 @@
             margin-right: 6px;
             vertical-align: -2px;
             color: currentColor;
+        }
+
+        /* Плавний і лаконічний SOS-блок у загальній гамі */
+        .sos-spotlight-section {
+            position: relative;
+            background: rgba(19, 31, 8, 0.94);
+            border: 1.5px solid rgba(230, 255, 158, 0.78);
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+            transition: border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        body.mode-fog .sos-spotlight-section,
+        body.mode-mist .sos-spotlight-section {
+            background: rgba(18, 30, 22, 0.94);
+            border-color: rgba(216, 242, 226, 0.72);
+        }
+
+        .sos-main-title {
+            margin: 4px 0 0 0;
+            color: #d4ff70;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .sos-layout-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.22fr) minmax(300px, 1.08fr);
+            gap: 18px;
+            margin-top: 16px;
+            align-items: stretch;
+        }
+
+        .sos-box-card,
+        .owl-game-card {
+            background: rgba(14, 24, 6, 0.88);
+            border: 1px solid rgba(212, 255, 112, 0.36);
+            border-radius: 18px;
+            padding: 16px;
+            transition: border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        body.mode-fog .sos-box-card,
+        body.mode-fog .owl-game-card,
+        body.mode-mist .sos-box-card,
+        body.mode-mist .owl-game-card {
+            background: rgba(14, 24, 18, 0.88);
+            border-color: rgba(196, 226, 206, 0.36);
+        }
+
+        .sos-situations {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .sos-sit-btn {
+            cursor: pointer;
+            border-radius: 999px;
+            padding: 6px 13px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid rgba(212, 255, 112, 0.42);
+            background: rgba(19, 31, 8, 0.85);
+            color: #e8f5c8;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .sos-sit-btn:hover,
+        .sos-sit-btn.active {
+            background: #9ACD32;
+            color: #1a2408;
+            border-color: #e6ff9e;
+        }
+
+        .sos-situation-heading {
+            margin: 0 0 10px 0;
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: #d4ff70;
+        }
+
+        .sos-steps-list {
+            margin: 0;
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            color: #e8f5c8;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        .sos-steps-list a {
+            color: #d4ff70;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .sos-steps-list a:hover {
+            color: #ffffff;
+        }
+
+        /* Міні-гра: старт за кнопкою */
+        .owl-game-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .owl-game-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #d4ff70;
+        }
+
+        .owl-score-pill {
+            background: rgba(154, 205, 50, 0.2);
+            border: 1px solid rgba(212, 255, 112, 0.45);
+            color: #e8f5c8;
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 0.78rem;
+            white-space: nowrap;
+        }
+
+        .owl-canvas-wrap {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 255, 112, 0.36);
+            background: #0b1607;
+        }
+
+        #owlForestCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .owl-game-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .owl-game-hint {
+            margin: 0;
+            font-size: 0.79rem;
+            color: #c8f274;
+        }
+
+        .owl-game-btns {
+            display: flex;
+            gap: 7px;
+        }
+
+        .sos-mini-btn {
+            cursor: pointer;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border: 1px solid rgba(212, 255, 112, 0.48);
+            background: transparent;
+            color: #d4ff70;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .sos-mini-btn.primary {
+            background: #9ACD32;
+            color: #1a2408;
+            border-color: #e6ff9e;
+        }
+
+        .sos-mini-btn:hover {
+            background: #9ACD32;
+            color: #1a2408;
+            border-color: #ffffff;
         }
 
         .capsule-card .capsule-icon {
@@ -36,6 +235,179 @@
             width: 34px;
             height: 34px;
         }
+
+        .floating-top-btn {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 950;
+            cursor: pointer;
+            background: rgba(19, 31, 8, 0.94);
+            border: 1.5px solid rgba(212, 255, 112, 0.6);
+            color: #d4ff70;
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .floating-top-btn.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .floating-top-btn:hover {
+            background: #9ACD32;
+            color: #1a2408;
+            border-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        body.mode-fog .floating-top-btn,
+        body.mode-mist .floating-top-btn {
+            background: rgba(18, 30, 22, 0.94);
+            border-color: rgba(196, 226, 206, 0.55);
+        }
+
+        @media (max-width: 860px) {
+            .sos-layout-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                overflow-x: hidden;
+            }
+
+            .main-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+                padding: 8px 10px;
+            }
+
+            .main-nav a {
+                font-size: 0.78rem;
+                padding: 5px 10px;
+            }
+
+            .hero-split {
+                grid-template-columns: 1fr;
+                gap: 18px;
+                padding: 18px 14px;
+            }
+
+            .hero-left h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.92rem;
+                line-height: 1.5;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .hero-actions .btn-pill {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .portal-controls {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .portal-controls .mood-chip {
+                flex: 1 1 auto;
+                justify-content: center;
+                font-size: 0.78rem;
+                padding: 6px 10px;
+            }
+
+            .main-content {
+                padding: 12px 12px 68px 12px;
+            }
+
+            .section-block {
+                padding: 16px 12px;
+            }
+
+            .sos-spotlight-section {
+                padding: 16px 13px;
+                border-radius: 18px;
+            }
+
+            .sos-box-card,
+            .owl-game-card {
+                padding: 14px;
+                border-radius: 15px;
+            }
+
+            .sos-steps-list {
+                font-size: 0.88rem;
+                padding-left: 18px;
+            }
+
+            .owl-canvas-wrap {
+                height: 164px;
+            }
+
+            .owl-game-footer {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .owl-game-btns {
+                width: 100%;
+            }
+
+            .owl-game-btns .sos-mini-btn {
+                flex: 1;
+                text-align: center;
+                padding: 8px 10px;
+            }
+
+            .theory-grid,
+            .capsules-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .zigzag-row {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .arch-frame img {
+                max-height: 220px;
+                width: 100%;
+                object-fit: cover;
+            }
+
+            .floating-top-btn {
+                right: 12px;
+                bottom: 14px;
+                padding: 8px 13px;
+                font-size: 0.78rem;
+            }
+        }
     </style>
 </head>
 <body id="siteBody">
@@ -50,6 +422,7 @@
         <a href="contacts.html">контакти</a>
         <a href="breath.html">дихання</a>
         <a href="todo.html">щоденник</a>
+        <a href="#sos-section">sos</a>
         <a href="about.html">про проєкт</a>
     </nav>
 
@@ -148,6 +521,44 @@
     </header>
 
     <main class="main-content">
+
+        <section id="sos-section" class="section-block sos-spotlight-section" aria-label="SOS-ситуації та рішення">
+            <span class="section-kicker">SOS • СИТУАЦІЇ ТА КРОКИ ПО САЙТУ</span>
+            <h2 class="sos-main-title">Обери ситуацію — отримай послідовне рішення</h2>
+
+            <div class="sos-layout-grid">
+                <div class="sos-box-card">
+                    <div class="sos-situations">
+                        <button type="button" class="sos-sit-btn active" data-sit="thoughts" onclick="selectSosSituation('thoughts')">Рої думок</button>
+                        <button type="button" class="sos-sit-btn" data-sit="silence" onclick="selectSosSituation('silence')">Важко в тиші</button>
+                        <button type="button" class="sos-sit-btn" data-sit="tension" onclick="selectSosSituation('tension')">Напруга в тілі</button>
+                        <button type="button" class="sos-sit-btn" data-sit="routine" onclick="selectSosSituation('routine')">Збитий режим</button>
+                    </div>
+
+                    <p class="sos-situation-heading" id="sosSituationTitle">Ситуація: рої думок у голові</p>
+                    <ol class="sos-steps-list" id="sosStepsList"></ol>
+                </div>
+
+                <div class="owl-game-card">
+                    <div class="owl-game-top">
+                        <span>Сова над деревами</span>
+                        <span class="owl-score-pill" id="owlGameScore">Очки: 0 • Рекорд: 0</span>
+                    </div>
+
+                    <div class="owl-canvas-wrap">
+                        <canvas id="owlForestCanvas" onclick="handleOwlCanvasClick()" aria-label="Гра: сова перестрибує верхівки дерев"></canvas>
+                    </div>
+
+                    <div class="owl-game-footer">
+                        <p class="owl-game-hint" id="owlGameHint">Натисни «Почати гру», щоб розвантажити голову.</p>
+                        <div class="owl-game-btns">
+                            <button type="button" class="sos-mini-btn primary" id="owlStartOrJumpBtn" onclick="handleOwlPrimaryAction()">Почати гру</button>
+                            <button type="button" class="sos-mini-btn" id="owlRestartBtn" onclick="restartOwlGame()" style="display: none;">Заново</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
         
         <section class="section-block">
             <span class="section-kicker">БАЗОВА ТЕОРІЯ • ЧОМУ МИ НЕ МОЖЕМО ЗАСНУТИ</span>
@@ -246,8 +657,478 @@
 
     </main>
 
+    <button type="button" id="floatingScrollTopBtn" class="floating-top-btn" aria-label="Прокрутити вгору" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="M5 12l7-7 7 7" />
+        </svg>
+        <span>Вгору</span>
+    </button>
+
     <script>
-        // Ритм дихання у віджеті
+        const SOS_SCENARIOS = {
+            thoughts: {
+                title: 'Ситуація: рої думок у голові',
+                steps: [
+                    'Запиши думки та справи на завтра у <a href="todo.html">Щоденнику сну</a>, щоб не тримати їх у голові.',
+                    'Зроби заспокійливу практику в розділі <a href="breath.html">Дихання</a>.',
+                    'Увімкни спокійний голос на фоні у <a href="podcasts.html">Подкастах</a> та заплющ очі.'
+                ]
+            },
+            silence: {
+                title: 'Ситуація: важко заснути в тиші',
+                steps: [
+                    'Перейди у <a href="podcasts.html">Подкасти</a> та обери вечірній випуск замість повної тиші.',
+                    'Поєднай прослуховування з вправою у розділі <a href="breath.html">Дихання</a>.',
+                    'Зранку зафіксуй стан після ночі у <a href="todo.html">Щоденнику сну</a>.'
+                ]
+            },
+            tension: {
+                title: 'Ситуація: напруга в тілі після дня',
+                steps: [
+                    'Відкрий <a href="breath.html">Дихання</a> та зніми напругу в плечах і щелепі.',
+                    'Додай тихий звуковий фон у <a href="podcasts.html">Подкастах</a>.',
+                    'За бажанням зазирни на <a href="about.html">Про проєкт</a> або напиши через <a href="contacts.html">Контакти</a>.'
+                ]
+            },
+            routine: {
+                title: 'Ситуація: збитий режим і безсоння',
+                steps: [
+                    'Запиши години сну та стан у <a href="todo.html">Щоденнику сну</a>, щоб бачити динаміку.',
+                    'Зроби коротку практику у розділі <a href="breath.html">Дихання</a> перед сном.',
+                    'Увімкни спокійний аудіосупровід у <a href="podcasts.html">Подкастах</a>.'
+                ]
+            }
+        };
+
+        function selectSosSituation(key) {
+            const scenario = SOS_SCENARIOS[key];
+            if (!scenario) return;
+
+            const titleEl = document.getElementById('sosSituationTitle');
+            const listEl = document.getElementById('sosStepsList');
+            if (titleEl) titleEl.textContent = scenario.title;
+            if (listEl) {
+                listEl.innerHTML = scenario.steps.map(step => `<li>${step}</li>`).join('');
+            }
+
+            document.querySelectorAll('.sos-sit-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.sit === key);
+            });
+        }
+
+        // Міні-гра з совою: запускається лише натисканням кнопки
+        const owlCanvas = document.getElementById('owlForestCanvas');
+        const owlCtx = owlCanvas ? owlCanvas.getContext('2d') : null;
+        let owlLogicalW = 380;
+        let owlLogicalH = 180;
+        let owlScore = 0;
+        let owlBest = Number(localStorage.getItem('owlTreeBestScore') || 0);
+        let owlStarted = false;
+        let owlGameOver = false;
+        let owlFrameId = null;
+
+        const owlState = {
+            x: 64,
+            y: 74,
+            vy: 0,
+            radius: 12,
+            baseY: 118,
+            trees: [],
+            stars: [],
+            spawnTimer: 22,
+            starTimer: 46,
+            wingPhase: 0
+        };
+
+        function resizeOwlCanvas() {
+            if (!owlCanvas || !owlCtx) return;
+            const wrap = owlCanvas.parentElement;
+            const cssW = Math.max(240, wrap ? wrap.clientWidth : 380);
+            const cssH = Math.max(150, wrap ? wrap.clientHeight : 180);
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            owlLogicalW = cssW;
+            owlLogicalH = cssH;
+            owlCanvas.width = Math.round(cssW * dpr);
+            owlCanvas.height = Math.round(cssH * dpr);
+            owlCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            renderOwlScene();
+        }
+
+        function updateOwlScoreboard() {
+            const scoreEl = document.getElementById('owlGameScore');
+            if (scoreEl) {
+                scoreEl.textContent = `Очки: ${owlScore} • Рекорд: ${owlBest}`;
+            }
+        }
+
+        function syncOwlButtons() {
+            const actionBtn = document.getElementById('owlStartOrJumpBtn');
+            const restartBtn = document.getElementById('owlRestartBtn');
+            const hint = document.getElementById('owlGameHint');
+
+            if (!owlStarted) {
+                if (actionBtn) actionBtn.textContent = 'Почати гру';
+                if (restartBtn) restartBtn.style.display = 'none';
+                if (hint) hint.textContent = 'Натисни «Почати гру», щоб розвантажити голову.';
+                return;
+            }
+
+            if (owlGameOver) {
+                if (actionBtn) actionBtn.textContent = 'Ще раз';
+                if (restartBtn) restartBtn.style.display = 'inline-block';
+                if (hint) hint.textContent = 'Раунд завершено. Натисни «Ще раз» або Space.';
+            } else {
+                if (actionBtn) actionBtn.textContent = 'Стрибок';
+                if (restartBtn) restartBtn.style.display = 'inline-block';
+                if (hint) hint.textContent = 'Тисни Space, тап по полю або «Стрибок».';
+            }
+        }
+
+        function startOwlGame() {
+            owlStarted = true;
+            owlGameOver = false;
+            owlScore = 0;
+            owlState.y = Math.min(74, owlLogicalH * 0.42);
+            owlState.vy = 0;
+            owlState.trees = [];
+            owlState.stars = [];
+            owlState.spawnTimer = 22;
+            owlState.starTimer = 46;
+            updateOwlScoreboard();
+            syncOwlButtons();
+            if (!owlFrameId) {
+                owlFrameId = requestAnimationFrame(stepOwlGame);
+            }
+        }
+
+        function restartOwlGame() {
+            startOwlGame();
+        }
+
+        function jumpOwl() {
+            if (!owlStarted) return;
+            if (owlGameOver) {
+                startOwlGame();
+                return;
+            }
+            if (owlState.y >= owlState.baseY - 6 || owlState.vy > -1.8) {
+                owlState.vy = -6.2;
+            }
+        }
+
+        function handleOwlPrimaryAction() {
+            if (!owlStarted || owlGameOver) {
+                startOwlGame();
+            } else {
+                jumpOwl();
+            }
+        }
+
+        function handleOwlCanvasClick() {
+            if (owlStarted) {
+                jumpOwl();
+            }
+        }
+
+        function spawnTreeObstacle() {
+            const groundY = owlLogicalH - 22;
+            const treeHeight = 28 + Math.random() * 22;
+            const halfWidth = 14 + Math.random() * 5;
+            owlState.trees.push({
+                x: owlLogicalW + 18,
+                topY: groundY - treeHeight,
+                bottomY: groundY,
+                halfWidth,
+                passed: false
+            });
+        }
+
+        function spawnStarPickup() {
+            const y = 28 + Math.random() * Math.max(38, owlLogicalH - 94);
+            owlState.stars.push({
+                x: owlLogicalW + 14,
+                y,
+                r: 5.5,
+                collected: false
+            });
+        }
+
+        function drawSparkleStar(ctx, x, y, r) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.fillStyle = '#e6ff9e';
+            ctx.beginPath();
+            for (let i = 0; i < 8; i++) {
+                const rad = i % 2 === 0 ? r * 1.2 : r * 0.45;
+                const ang = (i * Math.PI) / 4;
+                const px = Math.cos(ang) * rad;
+                const py = Math.sin(ang) * rad;
+                if (i === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawDetailedOwl(ctx, x, y, vy, wingPhase) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            const flap = vy < 0 ? -0.45 : Math.sin(wingPhase) * 0.25;
+            ctx.save();
+            ctx.translate(-6, 1);
+            ctx.rotate(flap);
+            ctx.fillStyle = '#88b828';
+            ctx.beginPath();
+            ctx.ellipse(-6, 0, 9, 4.5, -0.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            ctx.fillStyle = '#d9f58c';
+            ctx.beginPath();
+            ctx.ellipse(0, 1, 11.5, 12.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.lineWidth = 1.4;
+            ctx.strokeStyle = '#14260c';
+            ctx.stroke();
+
+            ctx.strokeStyle = '#88b828';
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.arc(-2, 6, 3.2, 0.2, Math.PI - 0.2);
+            ctx.moveTo(3, 7.5);
+            ctx.arc(3, 7.5, 3, 0.2, Math.PI - 0.2);
+            ctx.stroke();
+
+            ctx.fillStyle = '#d9f58c';
+            ctx.strokeStyle = '#14260c';
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.moveTo(-7, -8);
+            ctx.lineTo(-10, -14.5);
+            ctx.lineTo(-2, -10.5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(7, -8);
+            ctx.lineTo(10, -14.5);
+            ctx.lineTo(2, -10.5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(-3.6, -4.2, 3.6, 0, Math.PI * 2);
+            ctx.arc(4.2, -4.2, 3.6, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#0c1807';
+            ctx.beginPath();
+            ctx.arc(-2.9, -4.2, 1.75, 0, Math.PI * 2);
+            ctx.arc(4.9, -4.2, 1.75, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(-3.4, -4.8, 0.7, 0, Math.PI * 2);
+            ctx.arc(4.4, -4.8, 0.7, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#f5b82e';
+            ctx.beginPath();
+            ctx.moveTo(0.5, -2.2);
+            ctx.lineTo(4.2, 0.2);
+            ctx.lineTo(0.2, 2.2);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.save();
+            ctx.translate(-2, 2);
+            ctx.rotate(-flap * 0.85);
+            ctx.fillStyle = '#9ACD32';
+            ctx.strokeStyle = '#14260c';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.ellipse(-4, 1, 8.5, 4.5, -0.18, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.restore();
+        }
+
+        function renderOwlScene() {
+            if (!owlCtx || !owlCanvas) return;
+            const w = owlLogicalW;
+            const h = owlLogicalH;
+            const groundY = h - 22;
+
+            owlCtx.clearRect(0, 0, w, h);
+            owlCtx.fillStyle = '#0c1808';
+            owlCtx.fillRect(0, 0, w, h);
+
+            owlCtx.beginPath();
+            owlCtx.arc(w - 44, 28, 10, 0, Math.PI * 2);
+            owlCtx.fillStyle = '#e6ff9e';
+            owlCtx.fill();
+
+            owlCtx.fillStyle = '#152b0d';
+            owlCtx.fillRect(0, groundY, w, h - groundY);
+            owlCtx.strokeStyle = 'rgba(212, 255, 112, 0.35)';
+            owlCtx.lineWidth = 1.2;
+            owlCtx.beginPath();
+            owlCtx.moveTo(0, groundY);
+            owlCtx.lineTo(w, groundY);
+            owlCtx.stroke();
+
+            owlState.trees.forEach(t => {
+                owlCtx.fillStyle = '#9ACD32';
+                owlCtx.beginPath();
+                owlCtx.moveTo(t.x, t.topY);
+                owlCtx.lineTo(t.x + t.halfWidth, t.bottomY);
+                owlCtx.lineTo(t.x - t.halfWidth, t.bottomY);
+                owlCtx.closePath();
+                owlCtx.fill();
+            });
+
+            owlState.stars.forEach(s => {
+                drawSparkleStar(owlCtx, s.x, s.y, s.r);
+            });
+
+            drawDetailedOwl(owlCtx, owlState.x, owlState.y, owlState.vy, owlState.wingPhase);
+
+            if (!owlStarted) {
+                owlCtx.fillStyle = 'rgba(10, 20, 7, 0.65)';
+                owlCtx.fillRect(0, 0, w, h);
+                owlCtx.fillStyle = '#d4ff70';
+                owlCtx.font = 'bold 13px sans-serif';
+                owlCtx.textAlign = 'center';
+                owlCtx.fillText('Гра на паузі до старту', w / 2, h / 2 - 4);
+                owlCtx.fillStyle = '#e8f5c8';
+                owlCtx.font = '12px sans-serif';
+                owlCtx.fillText('Натисни «Почати гру» нижче', w / 2, h / 2 + 15);
+            } else if (owlGameOver) {
+                owlCtx.fillStyle = 'rgba(10, 20, 7, 0.76)';
+                owlCtx.fillRect(0, 0, w, h);
+                owlCtx.fillStyle = '#e6ff9e';
+                owlCtx.font = 'bold 14px sans-serif';
+                owlCtx.textAlign = 'center';
+                owlCtx.fillText(`Раунд завершено • Очки: ${owlScore}`, w / 2, h / 2 - 4);
+                owlCtx.fillStyle = '#e8f5c8';
+                owlCtx.font = '12px sans-serif';
+                owlCtx.fillText('Натисни «Ще раз» або Space', w / 2, h / 2 + 16);
+            }
+        }
+
+        function stepOwlGame() {
+            owlFrameId = null;
+            if (!owlStarted || !owlCtx || !owlCanvas) {
+                renderOwlScene();
+                return;
+            }
+
+            const h = owlLogicalH;
+            const groundY = h - 22;
+            owlState.baseY = groundY - 14;
+            owlState.wingPhase += 0.22;
+
+            if (!owlGameOver) {
+                owlState.vy += 0.33;
+                owlState.y += owlState.vy;
+                if (owlState.y > owlState.baseY) {
+                    owlState.y = owlState.baseY;
+                    owlState.vy = 0;
+                }
+                if (owlState.y < 20) {
+                    owlState.y = 20;
+                    owlState.vy = 0;
+                }
+
+                owlState.spawnTimer -= 1;
+                if (owlState.spawnTimer <= 0) {
+                    spawnTreeObstacle();
+                    owlState.spawnTimer = 64 + Math.floor(Math.random() * 32);
+                }
+
+                owlState.starTimer -= 1;
+                if (owlState.starTimer <= 0) {
+                    spawnStarPickup();
+                    owlState.starTimer = 76 + Math.floor(Math.random() * 42);
+                }
+
+                for (let i = owlState.trees.length - 1; i >= 0; i--) {
+                    const t = owlState.trees[i];
+                    t.x -= 2.7;
+
+                    if (!t.passed && t.x + t.halfWidth < owlState.x - owlState.radius) {
+                        t.passed = true;
+                        owlScore += 1;
+                        if (owlScore > owlBest) {
+                            owlBest = owlScore;
+                            localStorage.setItem('owlTreeBestScore', String(owlBest));
+                        }
+                        updateOwlScoreboard();
+                    }
+
+                    const hitX = Math.abs(owlState.x - t.x) < t.halfWidth + owlState.radius * 0.6;
+                    const hitY = owlState.y + owlState.radius * 0.72 > t.topY + 5;
+                    if (hitX && hitY) {
+                        owlGameOver = true;
+                        syncOwlButtons();
+                    }
+
+                    if (t.x < -30) {
+                        owlState.trees.splice(i, 1);
+                    }
+                }
+
+                for (let i = owlState.stars.length - 1; i >= 0; i--) {
+                    const s = owlState.stars[i];
+                    s.x -= 2.7;
+                    const dx = s.x - owlState.x;
+                    const dy = s.y - owlState.y;
+                    if (!s.collected && Math.hypot(dx, dy) < s.r + owlState.radius + 3) {
+                        s.collected = true;
+                        owlScore += 2;
+                        if (owlScore > owlBest) {
+                            owlBest = owlScore;
+                            localStorage.setItem('owlTreeBestScore', String(owlBest));
+                        }
+                        updateOwlScoreboard();
+                    }
+                    if (s.collected || s.x < -20) {
+                        owlState.stars.splice(i, 1);
+                    }
+                }
+            }
+
+            renderOwlScene();
+            owlFrameId = requestAnimationFrame(stepOwlGame);
+        }
+
+        window.addEventListener('resize', resizeOwlCanvas);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && owlStarted) {
+                const section = document.getElementById('sos-section');
+                if (section) {
+                    const rect = section.getBoundingClientRect();
+                    const visible = rect.top < window.innerHeight && rect.bottom > 0;
+                    if (visible) {
+                        e.preventDefault();
+                        jumpOwl();
+                    }
+                }
+            }
+        });
+
+        // Ритм дихання у віджеті шапки
         const orbLabel = document.getElementById('orbLabel');
         if (orbLabel) {
             setInterval(() => {
@@ -316,11 +1197,25 @@
             }
         }
 
-        // Застосування збереженої теми при завантаженні сторінки
+        // Застосування збереженої теми та логіка плаваючої кнопки «Вгору»
         document.addEventListener('DOMContentLoaded', () => {
+            selectSosSituation('thoughts');
+            updateOwlScoreboard();
+            syncOwlButtons();
+            resizeOwlCanvas();
+
             const savedTheme = localStorage.getItem('siteTheme') || 'forest';
             initFireflies();
             setAtmosphere(savedTheme, null);
+
+            const topBtn = document.getElementById('floatingScrollTopBtn');
+            if (topBtn) {
+                const toggleTopBtn = () => {
+                    topBtn.classList.toggle('is-visible', window.scrollY > 260);
+                };
+                toggleTopBtn();
+                window.addEventListener('scroll', toggleTopBtn, { passive: true });
+            }
         });
     </script>
 	<script>

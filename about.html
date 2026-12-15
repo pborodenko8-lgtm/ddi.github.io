@@ -16,7 +16,7 @@
             border-radius: 22px;
             box-sizing: border-box;
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            transition: border-color 0.45s ease, box-shadow 0.45s ease;
         }
 
         .constellation-box {
@@ -363,6 +363,45 @@
             color: #c8f274;
         }
 
+        .media-fallback-note {
+            display: none;
+            margin: 0;
+            font-size: 0.84rem;
+            color: #b5e655;
+        }
+
+        .media-fallback-note.visible {
+            display: block;
+        }
+
+        .scroll-top-wrap {
+            display: flex;
+            justify-content: center;
+            margin-top: 22px;
+        }
+
+        .scroll-top-btn {
+            cursor: pointer;
+            border: 1.5px solid rgba(212, 255, 112, 0.55);
+            background: rgba(19, 31, 8, 0.92);
+            color: #d4ff70;
+            border-radius: 999px;
+            padding: 9px 18px;
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .scroll-top-btn:hover {
+            background: #9ACD32;
+            color: #1a2408;
+            transform: translateY(-1px);
+        }
+
         /* Реакція сторінки на теми сайту */
         body.mode-fog .constellation-box,
         body.mode-mist .constellation-box,
@@ -502,7 +541,7 @@
                     </span>
                     <h2>Присвята моїм любим друзям</h2>
                 </div>
-                <p>Цей проєкт присвячений моїм любим друзям, близьким і т.д. (inside joke), які також у пошуках майбутнього та справах втратили сон.</p>
+                <p>Цей проєкт присвячений моїм любим друзям, які також у пошуках майбутнього та справах втратили сон.</p>
                 <p>Коли навколо стільки виборів, планів, навчання і щоденної біганини, відпочинок найчастіше відкладається на потім. Хай цей лісовий куточок стане нагадуванням, що навіть у великих справах і пошуках себе ти маєш право на тишу, відновлення і спокійну ніч.</p>
             </section>
 
@@ -535,12 +574,13 @@
                                 <h3 class="audio-capsule-title">Привітання для нових відвідувачів</h3>
                                 <p class="audio-capsule-desc">Можна слухати навіть не відкриваючи очей — просто вмостись зручніше й дай собі кілька хвилин тиші.</p>
                             </div>
-                            <button type="button" class="audio-quick-btn" id="quickAudioBtn" onclick="toggleQuickAudio()">Пуск / Пауза</button>
+                            <button type="button" class="audio-quick-btn" id="quickAudioBtn" onclick="toggleQuickAudio()">Пуск</button>
                         </div>
                         <audio id="aboutAudioPlayer" controls>
                             <source src="audio 1.m4a" type="audio/mpeg">
                             Твій браузер не підтримує аудіоелемент.
                         </audio>
+                        <p class="media-fallback-note" id="audioFallbackNote">Аудіофайл зараз недоступний — перевір, чи файл audio 1.m4a лежить поруч зі сторінкою.</p>
                     </div>
                 </div>
 
@@ -553,16 +593,27 @@
                             </video>
                         </div>
                         <p class="about-note-caption">Трішки про сайт та для чого він взагалі існує.</p>
+                        <p class="media-fallback-note" id="videoFallbackNote">Відеофайл зараз недоступний — перевір, чи файл відео 1.mp4 лежить поруч зі сторінкою.</p>
                     </div>
                 </div>
             </section>
+        </div>
+
+        <div class="scroll-top-wrap">
+            <button type="button" class="scroll-top-btn" onclick="scrollToPageTop()">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 19V5" />
+                    <path d="M5 12l7-7 7 7" />
+                </svg>
+                <span>Догори сторінки</span>
+            </button>
         </div>
 
         <footer class="site-footer">
             <p>розробниця учениця 11-д класу Поліна Бороденко (друге ім'я - безкінечне безсоння)</p>
         </footer>
     </main>
-
+<script src="script.js"></script>
     <script>
         const STAR_STORIES = {
             origin: {
@@ -581,6 +632,8 @@
                 mediaTab: 'audio'
             }
         };
+
+        let highlightFadeTimer = null;
 
         window.switchMediaPanel = function(mode) {
             const isAudio = mode === 'audio';
@@ -624,6 +677,10 @@
             }
         };
 
+        window.scrollToPageTop = function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
         window.selectStar = function(starKey) {
             const story = STAR_STORIES[starKey];
             if (!story) return;
@@ -645,10 +702,17 @@
                 card.classList.remove('highlighted');
             });
 
+            if (highlightFadeTimer) {
+                clearTimeout(highlightFadeTimer);
+            }
+
             const targetEl = document.getElementById(story.targetId);
             if (targetEl) {
                 targetEl.classList.add('highlighted');
                 targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                highlightFadeTimer = setTimeout(() => {
+                    targetEl.classList.remove('highlighted');
+                }, 2600);
             }
         };
 
@@ -678,6 +742,29 @@
             }
 
             applySavedTheme();
+
+            const audioEl = document.getElementById('aboutAudioPlayer');
+            const quickAudioBtn = document.getElementById('quickAudioBtn');
+            const audioFallback = document.getElementById('audioFallbackNote');
+            if (audioEl) {
+                audioEl.addEventListener('play', () => {
+                    if (quickAudioBtn) quickAudioBtn.textContent = 'Пауза';
+                });
+                audioEl.addEventListener('pause', () => {
+                    if (quickAudioBtn) quickAudioBtn.textContent = 'Пуск';
+                });
+                audioEl.addEventListener('error', () => {
+                    if (audioFallback) audioFallback.classList.add('visible');
+                }, true);
+            }
+
+            const videoEl = document.getElementById('aboutVideoPlayer');
+            const videoFallback = document.getElementById('videoFallbackNote');
+            if (videoEl) {
+                videoEl.addEventListener('error', () => {
+                    if (videoFallback) videoFallback.classList.add('visible');
+                }, true);
+            }
         });
     </script>
     <script>
