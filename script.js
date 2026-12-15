@@ -135,3 +135,106 @@ if (contactForm) {
         }
     });
 }
+// Плаваюча кнопка «Вгору» — на початку файлу, щоб не залежати від помилок нижче
+(function initScrollTopEarly() {
+    const BTN_ID = "floatingScrollTopBtn";
+    const STYLE_ID = "floatingScrollTopStyle";
+
+    function getScrollTop() {
+        return Math.max(
+            window.scrollY || 0,
+            window.pageYOffset || 0,
+            document.documentElement ? document.documentElement.scrollTop : 0,
+            document.body ? document.body.scrollTop : 0
+        );
+    }
+
+    function goTop() {
+        try {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch (err) {
+            window.scrollTo(0, 0);
+        }
+        if (document.documentElement) document.documentElement.scrollTop = 0;
+        if (document.body) document.body.scrollTop = 0;
+    }
+
+    function createBtn() {
+        if (!document.body) return;
+
+        if (!document.getElementById(STYLE_ID) && document.head) {
+            const style = document.createElement("style");
+            style.id = STYLE_ID;
+            style.textContent = `
+                html { scroll-behavior: smooth; }
+                #${BTN_ID} {
+                    position: fixed !important;
+                    right: 20px !important;
+                    bottom: 20px !important;
+                    z-index: 99999 !important;
+                    cursor: pointer !important;
+                    background: rgba(19, 31, 8, 0.96) !important;
+                    border: 1.5px solid rgba(212, 255, 112, 0.75) !important;
+                    color: #d4ff70 !important;
+                    border-radius: 999px !important;
+                    padding: 10px 16px !important;
+                    font-family: inherit !important;
+                    font-size: 0.85rem !important;
+                    font-weight: 700 !important;
+                    display: inline-flex !important;
+                    align-items: center !important;
+                    gap: 6px !important;
+                    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45) !important;
+                    opacity: 0;
+                    pointer-events: none;
+                    transform: translateY(10px);
+                    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+                }
+                #${BTN_ID}.is-visible {
+                    opacity: 1 !important;
+                    pointer-events: auto !important;
+                    transform: translateY(0) !important;
+                }
+                #${BTN_ID}:hover {
+                    background: #9ACD32 !important;
+                    color: #1a2408 !important;
+                    border-color: #ffffff !important;
+                }
+                @media (max-width: 768px) {
+                    #${BTN_ID} {
+                        right: 14px !important;
+                        bottom: 16px !important;
+                        padding: 9px 14px !important;
+                        font-size: 0.8rem !important;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        let btn = document.getElementById(BTN_ID);
+        if (!btn) {
+            btn = document.createElement("button");
+            btn.type = "button";
+            btn.id = BTN_ID;
+            btn.setAttribute("aria-label", "Прокрутити вгору");
+            btn.textContent = "↑ Вгору";
+            btn.addEventListener("click", goTop);
+            document.body.appendChild(btn);
+        }
+
+        const checkScroll = () => {
+            btn.classList.toggle("is-visible", getScrollTop() > 80);
+        };
+
+        checkScroll();
+        window.addEventListener("scroll", checkScroll, { passive: true });
+        document.addEventListener("scroll", checkScroll, { passive: true, capture: true });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", createBtn);
+    } else {
+        createBtn();
+    }
+})();
