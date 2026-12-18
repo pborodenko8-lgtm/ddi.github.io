@@ -94,6 +94,42 @@
             color: currentColor;
         }
 
+        /* Частинки світлячків: активні лише при увімкненому режимі fireflies */
+        #fireflies-layer {
+            display: none;
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 875;
+            overflow: hidden;
+        }
+
+        body.mode-fireflies #fireflies-layer {
+            display: block;
+        }
+
+        .firefly-dot {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: #f5ffad;
+            box-shadow:
+                0 0 8px 2px rgba(212, 255, 112, 0.9),
+                0 0 18px 5px rgba(154, 205, 50, 0.45);
+            animation: fireflyDrift 11s ease-in-out infinite, fireflyPulse 3.2s ease-in-out infinite;
+        }
+
+        @keyframes fireflyDrift {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(22px, -24px, 0); }
+        }
+
+        @keyframes fireflyPulse {
+            0%, 100% { opacity: 0.25; }
+            50% { opacity: 1; }
+        }
+
         .sos-spotlight-section {
             position: relative;
             background: rgba(19, 31, 8, 0.94);
@@ -609,7 +645,7 @@
 </head>
 <body id="siteBody">
 
-    <div id="fireflies-layer"></div>
+    <div id="fireflies-layer" aria-hidden="true"></div>
     <div id="winter-garland" aria-hidden="true"></div>
     <div id="winter-snow" aria-hidden="true"></div>
     <div id="winter-forest-bottom" aria-hidden="true"></div>
@@ -841,99 +877,85 @@
                     <div class="zigzag-text">
                         <span class="step-badge">ЯК ОБРАТИ СВІЙ СЦЕНАРІЙ</span>
                         <h2>Обери, що заважає тобі саме сьогодні</h2>
-                        <p><strong>Якщо в голові безліч думок:</strong> почни з розділу <a href="breath.html" class="text-link">Дихання та медитації</a> — короткі вправи заспокоять нервову систему за кілька хвилин.</p>
-                        <p><strong>Якщо важко в повній тиші:</strong> увімкни <a href="podcasts.html" class="text-link">Подкасти</a> зі спокійним голосом або м’яким фоном, щоб зменшити внутрішнє напруження.</p>
-                        <p><strong>Якщо хочеш закріпити вечірній ритм:</strong> зазирни у <a href="todo.html" class="text-link">Щоденник</a> і відзнач прості кроки перед сном.</p>
+                        <p><strong>Якщо в голові безліч думок:</strong> почни з розділу <a href="breath.html" class="text-link">Дихання та медитації</a> — вправи заспокоять нервову систему за кілька хвилин.</p>
+                        <p><strong>Якщо некомфортно в повній тиші:</strong> відкрий <a href="podcasts.html" class="text-link">Каталог подкастів</a> — спокійний голос м'яко перемкне увагу з тривог на історію.</p>
+                        <p><strong>Якщо хочеш дізнатися більше про ідею:</strong> зазирни на сторінку <a href="about.html" class="text-link">Про проєкт</a>, де я ділюся власним досвідом.</p>
                     </div>
                 </div>
             </div>
         </section>
 
+        <footer class="site-footer">
+            <p>розробниця учениця 11-д класу Поліна Бороденко (друге ім'я - безкінечне безсоння)</p>
+        </footer>
+
     </main>
 
     <script>
-        (function () {
-            const WINTER_KEY = "winterThemeEnabled";
+        const MOOD_STORAGE_KEY = 'sonAtmosphereMood';
+        const WINTER_STORAGE_KEY = 'sonWinterMode';
 
-            const sosSituations = {
-                thoughts: {
-                    title: "Ситуація: рої думок у голові",
-                    steps: [
-                        'Запиши тривожні думки або справи на завтра у <a href="todo.html">Щоденнику</a>, щоб відпустити їх на ніч.',
-                        'Перейди в розділ <a href="breath.html">«Дихання»</a> та зроби кілька спокійних циклів із довгим видихом.',
-                        'Увімкни м’який аудіофон у <a href="podcasts.html">«Подкастах»</a> і прикрий очі.'
-                    ]
-                },
-                silence: {
-                    title: "Ситуація: важко заснути в тиші",
-                    steps: [
-                        'Відкрий <a href="podcasts.html">«Подкасти»</a> та обери спокійний голос або природний шум.',
-                        'Зменш яскравість екрана й не гортай стрічку без мети.',
-                        'Дозволь звуку стати тихим фоном, а не завданням.'
-                    ]
-                },
-                tension: {
-                    title: "Ситуація: напруга в тілі",
-                    steps: [
-                        'Зверни увагу на плечі, щелепу й лоб — м’яко опусти їх донизу.',
-                        'Виконай вправу розслаблення у розділі <a href="breath.html">«Дихання»</a>.',
-                        'Не поспішай і дай тілу осісти у ліжку.'
-                    ]
-                },
-                routine: {
-                    title: "Ситуація: збитий режим дня",
-                    steps: [
-                        'Склади легкий вечірній чек-лист у <a href="todo.html">«Щоденнику»</a>.',
-                        'Починай заспокоювати темп за 15–20 хвилин до сну.',
-                        'Сприймай кожен вечір як м’яку підтримку, а не іспит.'
-                    ]
-                }
-            };
+        const SOS_SCENARIOS = {
+            thoughts: {
+                title: 'Ситуація: рої думок у голові',
+                steps: [
+                    'Запиши думки та справи на завтра у <a href="todo.html">Щоденнику сну</a>, щоб не тримати їх у голові.',
+                    'Зроби заспокійливу практику в розділі <a href="breath.html">Дихання</a>.',
+                    'Увімкни спокійний голос на фоні у <a href="podcasts.html">Подкастах</a> та заплющ очі.'
+                ]
+            },
+            silence: {
+                title: 'Ситуація: важко заснути в тиші',
+                steps: [
+                    'Перейди у <a href="podcasts.html">Подкасти</a> та обери вечірній випуск замість повної тиші.',
+                    'Поєднай прослуховування з вправою у розділі <a href="breath.html">Дихання</a>.',
+                    'Зранку зафіксуй стан після ночі у <a href="todo.html">Щоденнику сну</a>.'
+                ]
+            },
+            tension: {
+                title: 'Ситуація: напруга в тілі після дня',
+                steps: [
+                    'Відкрий <a href="breath.html">Дихання</a> та зніми напругу в плечах і щелепі.',
+                    'Додай тихий звуковий фон у <a href="podcasts.html">Подкастах</a>.',
+                    'За бажанням зазирни на <a href="about.html">Про проєкт</a> або напиши через <a href="contacts.html">Контакти</a>.'
+                ]
+            },
+            routine: {
+                title: 'Ситуація: збитий режим і безсоння',
+                steps: [
+                    'Запиши години сну та стан у <a href="todo.html">Щоденнику сну</a>, щоб бачити динаміку.',
+                    'Зроби коротку практику у розділі <a href="breath.html">Дихання</a> перед сном.',
+                    'Увімкни спокійний аудіосупровід у <a href="podcasts.html">Подкастах</a>.'
+                ]
+            }
+        };
 
-            window.selectSosSituation = function (sitKey) {
-                const data = sosSituations[sitKey] || sosSituations.thoughts;
-                document.querySelectorAll(".sos-sit-btn").forEach((btn) => {
-                    btn.classList.toggle("active", btn.dataset.sit === sitKey);
-                });
-                const titleEl = document.getElementById("sosSituationTitle");
-                const listEl = document.getElementById("sosStepsList");
-                if (titleEl) titleEl.textContent = data.title;
-                if (listEl) {
-                    listEl.innerHTML = data.steps.map((step) => `<li>${step}</li>`).join("");
-                }
-            };
+        function clearFireflyDots() {
+            const layer = document.getElementById('fireflies-layer');
+            if (layer) layer.innerHTML = '';
+        }
 
-            window.setAtmosphere = function (mood, btnEl) {
-                document.querySelectorAll(".mood-chip").forEach((chip) => chip.classList.remove("active"));
-                if (btnEl) btnEl.classList.add("active");
+        function spawnFireflyDots() {
+            const layer = document.getElementById('fireflies-layer');
+            if (!layer) return;
+            layer.innerHTML = '';
+            for (let i = 0; i < 16; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'firefly-dot';
+                dot.style.left = (8 + Math.random() * 84) + 'vw';
+                dot.style.top = (10 + Math.random() * 78) + 'vh';
+                dot.style.animationDuration = (9 + Math.random() * 7) + 's, ' + (2.6 + Math.random() * 2) + 's';
+                dot.style.animationDelay = (-Math.random() * 8) + 's, ' + (-Math.random() * 3) + 's';
+                layer.appendChild(dot);
+            }
+        }
 
-                const body = document.body;
-                body.classList.remove("mode-fog", "mode-mist");
-
-                const textEl = document.getElementById("portalText");
-                const orbEl = document.getElementById("orbLabel");
-
-                if (mood === "fireflies") {
-                    body.classList.add("mode-fog");
-                    if (textEl) textEl.textContent = "У темному лісі тихо мерехтять світлячки. Вдихай повільно й рівно.";
-                    if (orbEl) orbEl.textContent = "спокій";
-                } else if (mood === "mist") {
-                    body.classList.add("mode-mist");
-                    if (textEl) textEl.textContent = "Над хвойним лісом стелиться легкий туман. Кожен видих відпускає зайве.";
-                    if (orbEl) orbEl.textContent = "видих";
-                } else {
-                    if (textEl) textEl.textContent = "Уяви нічний хвойний ліс. Повітря прохолодне й тихе. Сфокусуйся на світлі кола.";
-                    if (orbEl) orbEl.textContent = "вдих";
-                }
-            };
-
-            function buildWinterSnow() {
-                const snow = document.getElementById("winter-snow");
-                if (!snow || snow.children.length > 0) return;
-
+        function buildWinterDecor() {
+            const snow = document.getElementById('winter-snow');
+            if (snow && snow.children.length === 0) {
                 for (let i = 0; i < 24; i++) {
-                    const flake = document.createElement("span");
-                    flake.className = "winter-flake";
+                    const flake = document.createElement('span');
+                    flake.className = 'winter-flake';
                     const size = 2.5 + Math.random() * 3.5;
                     flake.style.width = `${size}px`;
                     flake.style.height = `${size}px`;
@@ -944,12 +966,10 @@
                 }
             }
 
-            function buildWinterForestBottom() {
-                const container = document.getElementById("winter-forest-bottom");
-                if (!container || container.dataset.built === "1") return;
-                container.dataset.built = "1";
-
-                container.innerHTML = `
+            const bottom = document.getElementById('winter-forest-bottom');
+            if (bottom && bottom.dataset.built !== '1') {
+                bottom.dataset.built = '1';
+                bottom.innerHTML = `
                     <svg viewBox="0 0 1200 120" width="100%" height="100%" preserveAspectRatio="none">
                         <path d="M0 120 L0 72 L35 42 L70 74 L115 34 L160 76 L210 46 L260 78 L320 40 L375 80 L440 48 L505 82 L570 42 L635 80 L700 46 L765 82 L830 38 L895 78 L955 44 L1015 80 L1075 36 L1135 76 L1200 44 L1200 120 Z" fill="#132b20" opacity="0.92" />
                         <path d="M0 120 L0 84 L55 56 L110 86 L180 50 L250 88 L330 58 L410 90 L490 54 L570 88 L655 56 L740 90 L825 52 L910 88 L995 56 L1080 88 L1145 54 L1200 82 L1200 120 Z" fill="#1c3f2f" />
@@ -957,546 +977,365 @@
                     </svg>
                 `;
             }
+        }
 
-            window.toggleWinterTheme = function () {
-                const next = !document.body.classList.contains("winter-theme-active");
-                document.body.classList.toggle("winter-theme-active", next);
+        function setAtmosphere(mood, btnEl, skipSave) {
+            const validMood = (mood === 'fireflies' || mood === 'mist') ? mood : 'forest';
+            document.querySelectorAll('.mood-chip').forEach(chip => {
+                chip.classList.toggle('active', btnEl ? chip === btnEl : chip.dataset.mood === validMood);
+            });
 
-                if (next) {
-                    buildWinterSnow();
-                    buildWinterForestBottom();
-                }
+            const body = document.body;
+            body.classList.remove('mode-fireflies', 'fireflies-theme-active', 'mode-fog', 'mode-mist');
 
-                const btn = document.getElementById("winterThemeBtn");
-                if (btn) {
-                    btn.classList.toggle("is-active", next);
-                    btn.textContent = next ? "Зимова тема: увімк." : "Зимова тема: вимк.";
-                }
+            const textEl = document.getElementById('portalText');
+            const orbEl = document.getElementById('orbLabel');
 
+            if (validMood === 'fireflies') {
+                body.classList.add('mode-fireflies', 'fireflies-theme-active');
+                spawnFireflyDots();
+                if (textEl) textEl.textContent = 'Маленькі вогники повільно кружляють між деревами, забираючи з собою зайві думки.';
+                if (orbEl) orbEl.textContent = 'спокій';
+            } else if (validMood === 'mist') {
+                clearFireflyDots();
+                body.classList.add('mode-fog', 'mode-mist');
+                if (textEl) textEl.textContent = 'Над хвойним лісом стелиться легкий туман. Кожен видих відпускає зайве.';
+                if (orbEl) orbEl.textContent = 'видих';
+            } else {
+                clearFireflyDots();
+                if (textEl) textEl.textContent = 'Уяви нічний хвойний ліс. Повітря прохолодне й тихе. Сфокусуйся на світлі кола.';
+                if (orbEl) orbEl.textContent = 'вдих';
+            }
+
+            if (!skipSave) {
                 try {
-                    localStorage.setItem(WINTER_KEY, next ? "1" : "0");
+                    localStorage.setItem(MOOD_STORAGE_KEY, validMood);
                 } catch (e) {}
-            };
+            }
+        }
 
-            // Сова, дерева, різні перешкоди та бонусні вогники
-            let owlRunning = false;
-            let owlScore = 0;
-            let owlBest = 0;
-            let owlX = 68;
-            let owlY = 136;
-            let owlVy = 0;
-            let owlFrame = 0;
-            let sparkleTimer = 0;
-            let animId = null;
+        function applyWinterMode(enabled) {
+            document.body.classList.toggle('winter-theme-active', Boolean(enabled));
+            if (enabled) buildWinterDecor();
+            const btn = document.getElementById('winterThemeBtn');
+            if (btn) {
+                btn.classList.toggle('is-active', Boolean(enabled));
+                btn.textContent = enabled ? 'Зимова тема: увімк.' : 'Зимова тема: вимк.';
+            }
+        }
 
-            let bgTrees = [];
-            let obstacles = [];
-            let fireflyOrbs = [];
-            let spawnCooldown = 0;
-            let orbCooldown = 45;
+        function toggleWinterTheme() {
+            const next = !document.body.classList.contains('winter-theme-active');
+            applyWinterMode(next);
+            try {
+                localStorage.setItem(WINTER_STORAGE_KEY, next ? '1' : '0');
+            } catch (e) {}
+        }
 
-            function getGroundY(canvas) {
-                const h = canvas ? (canvas.clientHeight || 192) : 192;
-                return h - 28;
+        function selectSosSituation(key) {
+            const scenario = SOS_SCENARIOS[key];
+            if (!scenario) return;
+
+            const titleEl = document.getElementById('sosSituationTitle');
+            const listEl = document.getElementById('sosStepsList');
+            if (titleEl) titleEl.textContent = scenario.title;
+            if (listEl) {
+                listEl.innerHTML = scenario.steps.map(step => `<li>${step}</li>`).join('');
             }
 
-            function initBgTrees(w, h) {
-                const groundY = h - 24;
-                bgTrees = [];
-                for (let x = -20; x < w + 80; x += 42) {
-                    bgTrees.push({
-                        x,
-                        h: 36 + ((x * 17) % 34),
-                        w: 22 + ((x * 7) % 10),
-                        layer: (x / 42) % 2 === 0 ? 0 : 1
-                    });
-                }
-                owlY = groundY - 14;
+            document.querySelectorAll('.sos-sit-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.sit === key);
+            });
+        }
+
+        // Міні-гра «Сова над лісом»
+        const owlCanvas = document.getElementById('owlForestCanvas');
+        const owlCtx = owlCanvas ? owlCanvas.getContext('2d') : null;
+        let owlLogicalW = 380;
+        let owlLogicalH = 192;
+        let owlScore = 0;
+        let owlBest = Number(localStorage.getItem('owlTreeBestScore') || 0);
+        let owlStarted = false;
+        let owlGameOver = false;
+        let owlFrameId = null;
+
+        const owlState = {
+            x: 64,
+            y: 124,
+            vy: 0,
+            radius: 12,
+            baseY: 124,
+            trees: [],
+            stars: [],
+            spawnTimer: 22,
+            starTimer: 46
+        };
+
+        function updateScoreLabel() {
+            const el = document.getElementById('owlGameScore');
+            if (el) el.textContent = `Очки: ${owlScore} • Рекорд: ${owlBest}`;
+        }
+
+        function resizeOwlCanvas() {
+            if (!owlCanvas || !owlCtx) return;
+            const wrap = owlCanvas.parentElement;
+            const cssW = Math.max(240, wrap ? wrap.clientWidth : 380);
+            const cssH = Math.max(150, wrap ? wrap.clientHeight : 192);
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            owlLogicalW = cssW;
+            owlLogicalH = cssH;
+            owlCanvas.width = Math.round(cssW * dpr);
+            owlCanvas.height = Math.round(cssH * dpr);
+            owlCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            owlState.baseY = owlLogicalH - 36;
+            if (!owlStarted) {
+                owlState.y = owlState.baseY;
+            }
+        }
+
+        function drawOwlScene() {
+            if (!owlCtx) return;
+            const groundY = owlLogicalH - 22;
+
+            owlCtx.clearRect(0, 0, owlLogicalW, owlLogicalH);
+            owlCtx.fillStyle = '#091507';
+            owlCtx.fillRect(0, 0, owlLogicalW, owlLogicalH);
+
+            owlCtx.fillStyle = '#19300c';
+            owlCtx.fillRect(0, groundY, owlLogicalW, owlLogicalH - groundY);
+            owlCtx.fillStyle = '#9ACD32';
+            owlCtx.fillRect(0, groundY, owlLogicalW, 2);
+
+            owlState.stars.forEach(st => {
+                owlCtx.fillStyle = '#fff3a8';
+                owlCtx.beginPath();
+                owlCtx.arc(st.x, st.y, 5, 0, Math.PI * 2);
+                owlCtx.fill();
+            });
+
+            owlState.trees.forEach(tr => {
+                owlCtx.fillStyle = '#3a2514';
+                owlCtx.fillRect(tr.x + tr.w * 0.4, groundY - 8, tr.w * 0.2, 8);
+                owlCtx.fillStyle = '#579925';
+                owlCtx.beginPath();
+                owlCtx.moveTo(tr.x, groundY - 7);
+                owlCtx.lineTo(tr.x + tr.w * 0.5, groundY - tr.h);
+                owlCtx.lineTo(tr.x + tr.w, groundY - 7);
+                owlCtx.closePath();
+                owlCtx.fill();
+            });
+
+            owlCtx.save();
+            owlCtx.translate(owlState.x, owlState.y);
+            owlCtx.fillStyle = '#b5e346';
+            owlCtx.beginPath();
+            owlCtx.arc(0, 0, owlState.radius, 0, Math.PI * 2);
+            owlCtx.fill();
+
+            owlCtx.fillStyle = '#fff9d6';
+            owlCtx.beginPath();
+            owlCtx.arc(-4, -3, 3.5, 0, Math.PI * 2);
+            owlCtx.arc(4, -3, 3.5, 0, Math.PI * 2);
+            owlCtx.fill();
+
+            owlCtx.fillStyle = '#122108';
+            owlCtx.beginPath();
+            owlCtx.arc(-3.5, -3, 1.7, 0, Math.PI * 2);
+            owlCtx.arc(4.5, -3, 1.7, 0, Math.PI * 2);
+            owlCtx.fill();
+
+            owlCtx.fillStyle = '#ffb84d';
+            owlCtx.beginPath();
+            owlCtx.moveTo(-2, 0);
+            owlCtx.lineTo(2, 0);
+            owlCtx.lineTo(0, 4);
+            owlCtx.closePath();
+            owlCtx.fill();
+            owlCtx.restore();
+        }
+
+        function updateOwlFrame() {
+            if (!owlStarted || owlGameOver) return;
+            const groundY = owlLogicalH - 22;
+            const restY = groundY - owlState.radius;
+            const speed = 3.2 + Math.min(2.2, owlScore * 0.08);
+
+            owlState.vy += 0.42;
+            owlState.y += owlState.vy;
+            if (owlState.y > restY) {
+                owlState.y = restY;
+                owlState.vy = 0;
+            }
+            if (owlState.y < 18) {
+                owlState.y = 18;
+                owlState.vy = 0;
             }
 
-            function createObstacle(w, groundY) {
-                const types = ["pine", "twinPine", "snowRock", "lowBranch"];
-                const type = types[Math.floor(Math.random() * types.length)];
-
-                if (type === "twinPine") {
-                    return { type, x: w + 24, y: groundY, w: 44, h: 36, passed: false };
-                }
-                if (type === "snowRock") {
-                    return { type, x: w + 24, y: groundY, w: 28, h: 22, passed: false };
-                }
-                if (type === "lowBranch") {
-                    const branchBottom = groundY - 28;
-                    return { type, x: w + 24, y: 0, w: 36, h: branchBottom, branchBottom, passed: false };
-                }
-                return { type: "pine", x: w + 24, y: groundY, w: 28, h: 42, passed: false };
-            }
-
-            function createFireflyOrb(w, groundY) {
-                return {
-                    x: w + 20,
-                    y: groundY - 46 - Math.floor(Math.random() * 48),
-                    r: 6.5,
-                    phase: Math.random() * Math.PI * 2,
-                    collected: false
-                };
-            }
-
-            function drawPineTree(ctx, cx, baseY, treeW, treeH, fillMain, fillSnow) {
-                ctx.fillStyle = "#3a2514";
-                ctx.fillRect(cx - treeW * 0.1, baseY - 6, treeW * 0.2, 6);
-
-                ctx.fillStyle = fillMain;
-                ctx.beginPath();
-                ctx.moveTo(cx - treeW * 0.5, baseY - 5);
-                ctx.lineTo(cx, baseY - treeH * 0.65);
-                ctx.lineTo(cx + treeW * 0.5, baseY - 5);
-                ctx.closePath();
-                ctx.fill();
-
-                ctx.beginPath();
-                ctx.moveTo(cx - treeW * 0.38, baseY - treeH * 0.36);
-                ctx.lineTo(cx, baseY - treeH);
-                ctx.lineTo(cx + treeW * 0.38, baseY - treeH * 0.36);
-                ctx.closePath();
-                ctx.fill();
-
-                if (fillSnow) {
-                    ctx.fillStyle = fillSnow;
-                    ctx.beginPath();
-                    ctx.moveTo(cx, baseY - treeH);
-                    ctx.lineTo(cx - treeW * 0.22, baseY - treeH * 0.62);
-                    ctx.lineTo(cx, baseY - treeH * 0.55);
-                    ctx.lineTo(cx + treeW * 0.22, baseY - treeH * 0.62);
-                    ctx.closePath();
-                    ctx.fill();
-                }
-            }
-
-            function drawPrettyOwl(ctx, x, y, vy, frame, sparkle) {
-                ctx.save();
-                ctx.translate(x, y);
-                const tilt = Math.max(-0.22, Math.min(0.22, vy * 0.022));
-                ctx.rotate(tilt);
-
-                // Короткочасне сяйво, коли сова підбирає вогник
-                if (sparkle > 0) {
-                    ctx.fillStyle = `rgba(246, 231, 156, ${0.14 * sparkle})`;
-                    ctx.beginPath();
-                    ctx.arc(0, 0, 23, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-
-                // Крило рухається нижче й відведено назад, щоб ніколи не закривати очі
-                const wingSwing = Math.sin(frame * 0.24) * 3.5;
-
-                // Округлий тулуб
-                ctx.fillStyle = "#b5e346";
-                ctx.beginPath();
-                ctx.ellipse(0, 1, 13.5, 16, 0, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Світлий животик
-                ctx.fillStyle = "#eaffb2";
-                ctx.beginPath();
-                ctx.ellipse(1.5, 5.5, 8.5, 9.5, 0, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.strokeStyle = "rgba(124, 168, 32, 0.45)";
-                ctx.lineWidth = 1.2;
-                ctx.beginPath();
-                ctx.arc(1.5, 4, 4, 0.15 * Math.PI, 0.85 * Math.PI);
-                ctx.arc(1.5, 8.5, 4.5, 0.15 * Math.PI, 0.85 * Math.PI);
-                ctx.stroke();
-
-                // Вушка-пір'їнки
-                ctx.fillStyle = "#9acd32";
-                ctx.beginPath();
-                ctx.moveTo(-9, -9);
-                ctx.lineTo(-13, -19);
-                ctx.lineTo(-3, -12);
-                ctx.closePath();
-                ctx.fill();
-
-                ctx.beginPath();
-                ctx.moveTo(9, -9);
-                ctx.lineTo(13, -19);
-                ctx.lineTo(3, -12);
-                ctx.closePath();
-                ctx.fill();
-
-                // М'яке кліпання кожні кілька секунд
-                const blinkCycle = frame % 150;
-                const isBlinking = blinkCycle > 142;
-
-                if (isBlinking) {
-                    ctx.strokeStyle = "#122108";
-                    ctx.lineWidth = 2;
-                    ctx.lineCap = "round";
-                    ctx.beginPath();
-                    ctx.moveTo(-8, -4);
-                    ctx.lineTo(-1, -4);
-                    ctx.moveTo(2, -4);
-                    ctx.lineTo(9, -4);
-                    ctx.stroke();
-                } else {
-                    ctx.fillStyle = "#fff9d6";
-                    ctx.beginPath();
-                    ctx.arc(-4.5, -4, 4.6, 0, Math.PI * 2);
-                    ctx.arc(5.2, -4, 4.6, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    ctx.fillStyle = "#122108";
-                    ctx.beginPath();
-                    ctx.arc(-3.8, -4, 2.3, 0, Math.PI * 2);
-                    ctx.arc(5.9, -4, 2.3, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    ctx.fillStyle = "#ffffff";
-                    ctx.beginPath();
-                    ctx.arc(-3.0, -5.0, 1.1, 0, Math.PI * 2);
-                    ctx.arc(6.7, -5.0, 1.1, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-
-                // Рум'янець
-                ctx.fillStyle = "rgba(255, 166, 158, 0.55)";
-                ctx.beginPath();
-                ctx.arc(-8.5, 1, 2.3, 0, Math.PI * 2);
-                ctx.arc(9.5, 1, 2.3, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Дзьобик
-                ctx.fillStyle = "#ffb84d";
-                ctx.beginPath();
-                ctx.moveTo(-2.5, -0.5);
-                ctx.lineTo(3.2, -0.5);
-                ctx.lineTo(0.4, 4.2);
-                ctx.closePath();
-                ctx.fill();
-
-                // Крило низько збоку (нижче лінії очей та дзьоба)
-                ctx.fillStyle = "#88b828";
-                ctx.beginPath();
-                ctx.ellipse(-6, 7 + wingSwing * 0.45, 7.5, 5.2, -0.25 + wingSwing * 0.04, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.restore();
-            }
-
-            function drawObstacle(ctx, obs, groundY) {
-                if (obs.type === "pine") {
-                    drawPineTree(ctx, obs.x + obs.w * 0.5, groundY, obs.w, obs.h, "#4f8a22", "#e8f7ee");
-                } else if (obs.type === "twinPine") {
-                    drawPineTree(ctx, obs.x + 11, groundY, 22, obs.h, "#467d1e", "#e8f7ee");
-                    drawPineTree(ctx, obs.x + 32, groundY, 20, obs.h - 7, "#65a82b", "#e8f7ee");
-                } else if (obs.type === "snowRock") {
-                    ctx.fillStyle = "#3a4d3c";
-                    ctx.beginPath();
-                    ctx.moveTo(obs.x, groundY);
-                    ctx.lineTo(obs.x + 7, groundY - obs.h);
-                    ctx.lineTo(obs.x + 21, groundY - obs.h + 2);
-                    ctx.lineTo(obs.x + obs.w, groundY);
-                    ctx.closePath();
-                    ctx.fill();
-
-                    ctx.fillStyle = "#e8f7ee";
-                    ctx.beginPath();
-                    ctx.moveTo(obs.x + 7, groundY - obs.h);
-                    ctx.lineTo(obs.x + 21, groundY - obs.h + 2);
-                    ctx.lineTo(obs.x + 16, groundY - obs.h + 9);
-                    ctx.lineTo(obs.x + 4, groundY - obs.h + 8);
-                    ctx.closePath();
-                    ctx.fill();
-                } else if (obs.type === "lowBranch") {
-                    ctx.fillStyle = "#5a3b1e";
-                    ctx.fillRect(obs.x, 0, obs.w, obs.branchBottom);
-
-                    ctx.fillStyle = "#5d9c28";
-                    ctx.beginPath();
-                    ctx.ellipse(obs.x + obs.w * 0.5, obs.branchBottom, obs.w * 0.65, 9, 0, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            }
-
-            function drawFireflyOrb(ctx, orb, frame) {
-                const pulse = 1 + Math.sin(frame * 0.14 + orb.phase) * 0.2;
-                ctx.save();
-                ctx.translate(orb.x, orb.y);
-                ctx.fillStyle = "rgba(246, 231, 156, 0.24)";
-                ctx.beginPath();
-                ctx.arc(0, 0, orb.r * 2.1 * pulse, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.fillStyle = "#fff3a8";
-                ctx.beginPath();
-                ctx.arc(0, 0, orb.r * 0.75, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            }
-
-            function drawOwlScene() {
-                const canvas = document.getElementById("owlForestCanvas");
-                if (!canvas) return;
-                const ctx = canvas.getContext("2d");
-                const w = canvas.width = canvas.clientWidth || 380;
-                const h = canvas.height = canvas.clientHeight || 192;
-
-                if (bgTrees.length === 0) {
-                    initBgTrees(w, h);
-                }
-
-                const groundY = h - 24;
-                const restingY = groundY - 14;
-                if (!owlRunning && owlY > restingY) {
-                    owlY = restingY;
-                }
-
-                ctx.clearRect(0, 0, w, h);
-                ctx.fillStyle = "#091507";
-                ctx.fillRect(0, 0, w, h);
-
-                bgTrees.forEach((t) => {
-                    const color = t.layer === 0 ? "#162b10" : "#1f3b16";
-                    drawPineTree(ctx, t.x, groundY, t.w, t.h, color, null);
+            owlState.spawnTimer -= 1;
+            if (owlState.spawnTimer <= 0) {
+                owlState.trees.push({
+                    x: owlLogicalW + 20,
+                    w: 26,
+                    h: 34 + Math.floor(Math.random() * 14),
+                    passed: false
                 });
-
-                ctx.fillStyle = "#1b330d";
-                ctx.fillRect(0, groundY, w, h - groundY);
-                ctx.fillStyle = "#9ACD32";
-                ctx.fillRect(0, groundY, w, 2);
-
-                fireflyOrbs.forEach((orb) => drawFireflyOrb(ctx, orb, owlFrame));
-                obstacles.forEach((obs) => drawObstacle(ctx, obs, groundY));
-                drawPrettyOwl(ctx, owlX, owlY, owlVy, owlFrame, sparkleTimer);
+                owlState.spawnTimer = 64 + Math.floor(Math.random() * 28);
             }
 
-            function checkCollision(obs, groundY) {
-                const owlLeft = owlX - 9;
-                const owlRight = owlX + 9;
-                const owlTop = owlY - 12;
-                const owlBottom = owlY + 12;
-
-                if (obs.type === "lowBranch") {
-                    const hitX = owlRight > obs.x + 3 && owlLeft < obs.x + obs.w - 3;
-                    const hitY = owlTop < obs.branchBottom - 2;
-                    return hitX && hitY;
-                }
-
-                const obsLeft = obs.x + 4;
-                const obsRight = obs.x + obs.w - 4;
-                const obsTop = groundY - obs.h + 5;
-                return owlRight > obsLeft && owlLeft < obsRight && owlBottom > obsTop;
-            }
-
-            function stepOwl() {
-                if (!owlRunning) return;
-                const canvas = document.getElementById("owlForestCanvas");
-                if (!canvas) return;
-                const w = canvas.clientWidth || 380;
-                const h = canvas.clientHeight || 192;
-                const groundY = h - 24;
-                const restingY = groundY - 14;
-
-                owlFrame += 1;
-                if (sparkleTimer > 0) sparkleTimer -= 0.08;
-                const speed = 3.1 + Math.min(2.2, owlScore * 0.08);
-
-                bgTrees.forEach((t) => {
-                    t.x -= t.layer === 0 ? speed * 0.35 : speed * 0.6;
-                    if (t.x < -45) {
-                        t.x = w + 35;
-                    }
+            owlState.starTimer -= 1;
+            if (owlState.starTimer <= 0) {
+                owlState.stars.push({
+                    x: owlLogicalW + 16,
+                    y: groundY - 48 - Math.floor(Math.random() * 40)
                 });
-
-                owlVy += 0.38;
-                owlY += owlVy;
-                if (owlY < 22) {
-                    owlY = 22;
-                    owlVy = 0;
-                }
-                if (owlY > restingY) {
-                    owlY = restingY;
-                    owlVy = 0;
-                }
-
-                orbCooldown -= 1;
-                if (orbCooldown <= 0 && fireflyOrbs.length < 2) {
-                    fireflyOrbs.push(createFireflyOrb(w, groundY));
-                    orbCooldown = 85 + Math.floor(Math.random() * 55);
-                }
-
-                for (let j = fireflyOrbs.length - 1; j >= 0; j--) {
-                    const orb = fireflyOrbs[j];
-                    orb.x -= speed * 0.92;
-                    orb.y += Math.sin(owlFrame * 0.08 + orb.phase) * 0.45;
-
-                    const dx = owlX - orb.x;
-                    const dy = owlY - orb.y;
-                    if (Math.hypot(dx, dy) < orb.r + 15) {
-                        owlScore += 1;
-                        if (owlScore > owlBest) owlBest = owlScore;
-                        sparkleTimer = 1;
-                        const scoreEl = document.getElementById("owlGameScore");
-                        if (scoreEl) scoreEl.textContent = `Очки: ${owlScore} • Рекорд: ${owlBest}`;
-                        fireflyOrbs.splice(j, 1);
-                        continue;
-                    }
-
-                    if (orb.x < -25) {
-                        fireflyOrbs.splice(j, 1);
-                    }
-                }
-
-                spawnCooldown -= 1;
-                if (spawnCooldown <= 0 && obstacles.length < 3) {
-                    obstacles.push(createObstacle(w, groundY));
-                    spawnCooldown = Math.max(56, 86 - Math.min(24, owlScore * 2));
-                }
-
-                for (let i = obstacles.length - 1; i >= 0; i--) {
-                    const obs = obstacles[i];
-                    obs.x -= speed;
-
-                    if (!obs.passed && obs.x + obs.w < owlX - 8) {
-                        obs.passed = true;
-                        owlScore += 1;
-                        if (owlScore > owlBest) owlBest = owlScore;
-                        const scoreEl = document.getElementById("owlGameScore");
-                        if (scoreEl) scoreEl.textContent = `Очки: ${owlScore} • Рекорд: ${owlBest}`;
-                    }
-
-                    if (checkCollision(obs, groundY)) {
-                        owlRunning = false;
-                        const hint = document.getElementById("owlGameHint");
-                        const mainBtn = document.getElementById("owlStartOrJumpBtn");
-                        const restartBtn = document.getElementById("owlRestartBtn");
-                        if (hint) hint.textContent = "Сова зупинилася на перешкоді. Натисни «Заново».";
-                        if (mainBtn) mainBtn.style.display = "none";
-                        if (restartBtn) restartBtn.style.display = "inline-block";
-                        drawOwlScene();
-                        return;
-                    }
-
-                    if (obs.x + obs.w < -40) {
-                        obstacles.splice(i, 1);
-                    }
-                }
-
-                drawOwlScene();
-                animId = requestAnimationFrame(stepOwl);
+                owlState.starTimer = 85 + Math.floor(Math.random() * 40);
             }
 
-            window.handleOwlPrimaryAction = function () {
-                const canvas = document.getElementById("owlForestCanvas");
-                const restingY = getGroundY(canvas) - 14;
-                const hint = document.getElementById("owlGameHint");
-                const btn = document.getElementById("owlStartOrJumpBtn");
-
-                if (!owlRunning) {
-                    owlRunning = true;
-                    owlVy = -7.2;
-                    if (hint) hint.textContent = "Стрибай через перешкоди та лови світлячки (+1 очко).";
-                    if (btn) btn.textContent = "Стрибок";
-                    cancelAnimationFrame(animId);
-                    animId = requestAnimationFrame(stepOwl);
-                } else if (owlY >= restingY - 45) {
-                    owlVy = -7.4;
+            for (let i = owlState.stars.length - 1; i >= 0; i--) {
+                const st = owlState.stars[i];
+                st.x -= speed;
+                if (Math.hypot(owlState.x - st.x, owlState.y - st.y) < owlState.radius + 7) {
+                    owlScore += 1;
+                    if (owlScore > owlBest) {
+                        owlBest = owlScore;
+                        localStorage.setItem('owlTreeBestScore', String(owlBest));
+                    }
+                    updateScoreLabel();
+                    owlState.stars.splice(i, 1);
+                    continue;
                 }
-            };
+                if (st.x < -20) owlState.stars.splice(i, 1);
+            }
 
-            window.handleOwlCanvasClick = function () {
-                const restartBtn = document.getElementById("owlRestartBtn");
-                if (!owlRunning && restartBtn && restartBtn.style.display !== "none") {
-                    window.restartOwlGame();
+            for (let i = owlState.trees.length - 1; i >= 0; i--) {
+                const tr = owlState.trees[i];
+                tr.x -= speed;
+                if (!tr.passed && tr.x + tr.w < owlState.x - owlState.radius) {
+                    tr.passed = true;
+                    owlScore += 1;
+                    if (owlScore > owlBest) {
+                        owlBest = owlScore;
+                        localStorage.setItem('owlTreeBestScore', String(owlBest));
+                    }
+                    updateScoreLabel();
+                }
+
+                const hitX = owlState.x + owlState.radius - 3 > tr.x + 4 && owlState.x - owlState.radius + 3 < tr.x + tr.w - 4;
+                const hitY = owlState.y + owlState.radius - 2 > groundY - tr.h + 5;
+                if (hitX && hitY) {
+                    owlGameOver = true;
+                    owlStarted = false;
+                    const hint = document.getElementById('owlGameHint');
+                    const startBtn = document.getElementById('owlStartOrJumpBtn');
+                    const restartBtn = document.getElementById('owlRestartBtn');
+                    if (hint) hint.textContent = 'Сова зачепила дерево. Натисни «Заново».';
+                    if (startBtn) startBtn.style.display = 'none';
+                    if (restartBtn) restartBtn.style.display = 'inline-block';
+                    drawOwlScene();
                     return;
                 }
-                window.handleOwlPrimaryAction();
-            };
 
-            window.restartOwlGame = function () {
-                const canvas = document.getElementById("owlForestCanvas");
-                const w = canvas ? (canvas.clientWidth || 380) : 380;
-                const h = canvas ? (canvas.clientHeight || 192) : 192;
-                initBgTrees(w, h);
-                obstacles = [];
-                fireflyOrbs = [];
-                spawnCooldown = 10;
-                orbCooldown = 35;
-                sparkleTimer = 0;
-                owlScore = 0;
-                owlY = h - 38;
-                owlVy = -6.8;
-                owlRunning = true;
+                if (tr.x + tr.w < -30) owlState.trees.splice(i, 1);
+            }
 
-                const scoreEl = document.getElementById("owlGameScore");
-                const mainBtn = document.getElementById("owlStartOrJumpBtn");
-                const restartBtn = document.getElementById("owlRestartBtn");
-                const hint = document.getElementById("owlGameHint");
+            drawOwlScene();
+            owlFrameId = requestAnimationFrame(updateOwlFrame);
+        }
 
-                if (scoreEl) scoreEl.textContent = `Очки: 0 • Рекорд: ${owlBest}`;
-                if (mainBtn) {
-                    mainBtn.style.display = "inline-block";
-                    mainBtn.textContent = "Стрибок";
+        function handleOwlPrimaryAction() {
+            const restY = owlLogicalH - 22 - owlState.radius;
+            const hint = document.getElementById('owlGameHint');
+            const btn = document.getElementById('owlStartOrJumpBtn');
+            if (!owlStarted) {
+                owlStarted = true;
+                owlGameOver = false;
+                owlState.vy = -7.4;
+                if (hint) hint.textContent = 'Стрибай через верхівки дерев (Клік або Пробіл).';
+                if (btn) btn.textContent = 'Стрибок';
+                cancelAnimationFrame(owlFrameId);
+                owlFrameId = requestAnimationFrame(updateOwlFrame);
+            } else if (owlState.y >= restY - 40) {
+                owlState.vy = -7.6;
+            }
+        }
+
+        function handleOwlCanvasClick() {
+            if (owlGameOver) {
+                restartOwlGame();
+                return;
+            }
+            handleOwlPrimaryAction();
+        }
+
+        function restartOwlGame() {
+            cancelAnimationFrame(owlFrameId);
+            resizeOwlCanvas();
+            owlScore = 0;
+            owlStarted = true;
+            owlGameOver = false;
+            owlState.trees = [];
+            owlState.stars = [];
+            owlState.spawnTimer = 12;
+            owlState.starTimer = 35;
+            owlState.y = owlLogicalH - 22 - owlState.radius;
+            owlState.vy = -7.2;
+            updateScoreLabel();
+
+            const hint = document.getElementById('owlGameHint');
+            const startBtn = document.getElementById('owlStartOrJumpBtn');
+            const restartBtn = document.getElementById('owlRestartBtn');
+            if (hint) hint.textContent = 'Стрибай через верхівки дерев (Клік або Пробіл).';
+            if (startBtn) {
+                startBtn.style.display = 'inline-block';
+                startBtn.textContent = 'Стрибок';
+            }
+            if (restartBtn) restartBtn.style.display = 'none';
+            owlFrameId = requestAnimationFrame(updateOwlFrame);
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.code === 'Space' || e.code === 'ArrowUp') {
+                const tag = document.activeElement && document.activeElement.tagName;
+                if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+                    e.preventDefault();
+                    if (owlGameOver) restartOwlGame();
+                    else handleOwlPrimaryAction();
                 }
-                if (restartBtn) restartBtn.style.display = "none";
-                if (hint) hint.textContent = "Стрибай через перешкоди та лови світлячки (+1 очко).";
+            }
+        });
 
-                cancelAnimationFrame(animId);
-                animId = requestAnimationFrame(stepOwl);
-            };
+        window.addEventListener('resize', () => {
+            resizeOwlCanvas();
+            drawOwlScene();
+        });
 
-            document.addEventListener("keydown", function (e) {
-                if (e.code === "Space" || e.code === "ArrowUp") {
-                    const activeTag = document.activeElement && document.activeElement.tagName;
-                    if (activeTag !== "INPUT" && activeTag !== "TEXTAREA") {
-                        e.preventDefault();
-                        const restartBtn = document.getElementById("owlRestartBtn");
-                        if (!owlRunning && restartBtn && restartBtn.style.display !== "none") {
-                            window.restartOwlGame();
-                        } else {
-                            window.handleOwlPrimaryAction();
-                        }
-                    }
-                }
-            });
+        window.addEventListener('storage', e => {
+            if (e.key === MOOD_STORAGE_KEY) {
+                const chip = document.querySelector(`.mood-chip[data-mood="${e.newValue}"]`);
+                setAtmosphere(e.newValue || 'forest', chip || null, true);
+            } else if (e.key === WINTER_STORAGE_KEY) {
+                applyWinterMode(e.newValue === '1');
+            }
+        });
 
-            window.addEventListener("resize", function () {
-                const canvas = document.getElementById("owlForestCanvas");
-                if (!canvas) return;
-                const w = canvas.clientWidth || 380;
-                const h = canvas.clientHeight || 192;
-                initBgTrees(w, h);
-                if (!owlRunning) {
-                    owlY = h - 38;
-                    drawOwlScene();
-                }
-            });
+        document.addEventListener('DOMContentLoaded', () => {
+            selectSosSituation('thoughts');
 
-            document.addEventListener("DOMContentLoaded", function () {
-                window.selectSosSituation("thoughts");
-                const canvas = document.getElementById("owlForestCanvas");
-                if (canvas) {
-                    initBgTrees(canvas.clientWidth || 380, canvas.clientHeight || 192);
-                }
-                drawOwlScene();
+            let savedMood = 'forest';
+            let savedWinter = false;
+            try {
+                savedMood = localStorage.getItem(MOOD_STORAGE_KEY) || 'forest';
+                savedWinter = localStorage.getItem(WINTER_STORAGE_KEY) === '1';
+            } catch (e) {}
 
-                let savedWinter = false;
-                try {
-                    savedWinter = localStorage.getItem(WINTER_KEY) === "1";
-                } catch (e) {}
+            const chip = document.querySelector(`.mood-chip[data-mood="${savedMood}"]`);
+            setAtmosphere(savedMood, chip || null, true);
+            applyWinterMode(savedWinter);
 
-                if (savedWinter) {
-                    document.body.classList.add("winter-theme-active");
-                    buildWinterSnow();
-                    buildWinterForestBottom();
-                    const btn = document.getElementById("winterThemeBtn");
-                    if (btn) {
-                        btn.classList.add("is-active");
-                        btn.textContent = "Зимова тема: увімк.";
-                    }
-                }
-            });
-        })();
+            updateScoreLabel();
+            resizeOwlCanvas();
+            drawOwlScene();
+        });
     </script>
 </body>
 </html>

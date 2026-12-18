@@ -52,11 +52,156 @@
             border-color: rgba(110, 145, 45, 0.35);
             color: #b8c99a;
         }
+
+        /* Спільні стилі тем для сторінки */
+        #shared-fireflies-layer {
+            display: none;
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 875;
+            overflow: hidden;
+        }
+
+        body.mode-fireflies #shared-fireflies-layer {
+            display: block;
+        }
+
+        .shared-firefly-dot {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: #f5ffad;
+            box-shadow:
+                0 0 8px 2px rgba(212, 255, 112, 0.9),
+                0 0 18px 5px rgba(154, 205, 50, 0.45);
+            animation: sharedFireflyDrift 11s ease-in-out infinite, sharedFireflyPulse 3.2s ease-in-out infinite;
+        }
+
+        @keyframes sharedFireflyDrift {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(22px, -24px, 0); }
+        }
+
+        @keyframes sharedFireflyPulse {
+            0%, 100% { opacity: 0.25; }
+            50% { opacity: 1; }
+        }
+
+        body.mode-fireflies h1,
+        body.mode-fireflies h2,
+        body.mode-fireflies h3,
+        body.fireflies-theme-active h1,
+        body.fireflies-theme-active h2,
+        body.fireflies-theme-active h3 {
+            color: #f6ffb8;
+            text-shadow:
+                0 0 12px rgba(212, 255, 112, 0.85),
+                0 0 26px rgba(154, 205, 50, 0.5);
+        }
+
+        body.mode-fireflies p,
+        body.mode-fireflies li,
+        body.mode-fireflies label,
+        body.fireflies-theme-active p,
+        body.fireflies-theme-active li,
+        body.fireflies-theme-active label {
+            color: #f3ffcf;
+            text-shadow:
+                0 0 10px rgba(212, 255, 112, 0.42),
+                0 0 20px rgba(154, 205, 50, 0.22);
+        }
+
+        body.winter-theme-active {
+            background-color: #0b1812 !important;
+            background-image:
+                radial-gradient(circle at 20% 10%, rgba(246, 231, 156, 0.14), transparent 36%),
+                radial-gradient(circle at 80% 16%, rgba(183, 228, 199, 0.14), transparent 40%),
+                linear-gradient(180deg, #0d1e17 0%, #12281e 55%, #09140f 100%) !important;
+            color: #edf9f1 !important;
+        }
+
+        body.winter-theme-active h1,
+        body.winter-theme-active h2,
+        body.winter-theme-active h3 {
+            color: #f6e79c !important;
+        }
+
+        #shared-winter-garland {
+            position: fixed;
+            top: 46px;
+            left: 0;
+            right: 0;
+            height: 44px;
+            pointer-events: none;
+            z-index: 880;
+            opacity: 0;
+            transition: opacity 0.55s ease;
+            background:
+                radial-gradient(circle at 6% 12px, rgba(246, 231, 156, 0.88) 0 3px, rgba(246, 231, 156, 0.22) 9px, transparent 18px),
+                radial-gradient(circle at 15% 22px, rgba(212, 255, 112, 0.82) 0 2.5px, rgba(212, 255, 112, 0.2) 8px, transparent 16px),
+                radial-gradient(circle at 25% 11px, rgba(255, 224, 150, 0.78) 0 2.5px, rgba(255, 224, 150, 0.18) 8px, transparent 16px),
+                radial-gradient(circle at 75% 11px, rgba(255, 224, 150, 0.78) 0 2.5px, rgba(255, 224, 150, 0.18) 8px, transparent 16px),
+                radial-gradient(circle at 85% 22px, rgba(212, 255, 112, 0.82) 0 2.5px, rgba(212, 255, 112, 0.2) 8px, transparent 16px),
+                radial-gradient(circle at 94% 12px, rgba(246, 231, 156, 0.88) 0 3px, rgba(246, 231, 156, 0.22) 9px, transparent 18px);
+        }
+
+        body.winter-theme-active #shared-winter-garland {
+            opacity: 0.94;
+        }
+
+        #shared-winter-snow {
+            display: none;
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 890;
+            overflow: hidden;
+        }
+
+        body.winter-theme-active #shared-winter-snow {
+            display: block;
+        }
+
+        .shared-winter-flake {
+            position: absolute;
+            top: -12px;
+            border-radius: 999px;
+            background: rgba(242, 255, 247, 0.85);
+            animation: sharedWinterFall linear infinite;
+        }
+
+        @keyframes sharedWinterFall {
+            0% { transform: translate3d(0, -12px, 0); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.65; }
+            100% { transform: translate3d(20px, 104vh, 0); opacity: 0; }
+        }
+
+        #shared-winter-forest {
+            display: none;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 112px;
+            pointer-events: none;
+            z-index: 882;
+        }
+
+        body.winter-theme-active #shared-winter-forest {
+            display: block;
+        }
     </style>
 </head>
 <body id="siteBody">
-   
+
     <div id="fireflies-layer"></div>
+    <div id="shared-fireflies-layer" aria-hidden="true"></div>
+    <div id="shared-winter-garland" aria-hidden="true"></div>
+    <div id="shared-winter-snow" aria-hidden="true"></div>
+    <div id="shared-winter-forest" aria-hidden="true"></div>
 
     <header class="top-header">
         <h1>КОНТАКТИ</h1>
@@ -73,7 +218,7 @@
 
     <main class="main-content">
         <p>Якщо маєте бажання зв'язатися з нами напряму, натисніть на потрібну кнопку:</p>
-        
+
         <div class="contacts-info">
             <button type="button" class="contact-btn" onclick="showPhone()">
                 <span class="ui-icon" aria-hidden="true">
@@ -101,9 +246,9 @@
                 </span>
                 наш Telegram
             </button>
-            
+
             <br><br>
-            
+
             <button type="button" class="contact-btn date-btn" onclick="showDate()">
                 <span class="ui-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -178,15 +323,81 @@
 
     <script src="script.js"></script>
     <script>
-        function syncAtmosphereFromStorage() {
-            const savedTheme = localStorage.getItem('siteTheme');
-            document.body.classList.remove('mode-fireflies', 'mode-fog');
+        const MOOD_KEY = 'sonAtmosphereMood';
+        const WINTER_KEY = 'sonWinterMode';
 
-            if (savedTheme === 'fireflies') {
-                document.body.classList.add('mode-fireflies');
-            } else if (savedTheme === 'mist' || savedTheme === 'fog') {
-                document.body.classList.add('mode-fog');
+        function clearSharedFireflies() {
+            const layer = document.getElementById('shared-fireflies-layer');
+            if (layer) layer.innerHTML = '';
+        }
+
+        function spawnSharedFireflies() {
+            const layer = document.getElementById('shared-fireflies-layer');
+            if (!layer) return;
+            layer.innerHTML = '';
+            for (let i = 0; i < 16; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'shared-firefly-dot';
+                dot.style.left = (8 + Math.random() * 84) + 'vw';
+                dot.style.top = (10 + Math.random() * 78) + 'vh';
+                dot.style.animationDuration = (9 + Math.random() * 7) + 's, ' + (2.6 + Math.random() * 2) + 's';
+                dot.style.animationDelay = (-Math.random() * 8) + 's, ' + (-Math.random() * 3) + 's';
+                layer.appendChild(dot);
             }
+        }
+
+        function ensureSharedWinter() {
+            const snow = document.getElementById('shared-winter-snow');
+            if (snow && snow.children.length === 0) {
+                for (let i = 0; i < 24; i++) {
+                    const flake = document.createElement('span');
+                    flake.className = 'shared-winter-flake';
+                    const size = 2.5 + Math.random() * 3.5;
+                    flake.style.width = size + 'px';
+                    flake.style.height = size + 'px';
+                    flake.style.left = (Math.random() * 100) + '%';
+                    flake.style.animationDuration = (12 + Math.random() * 10) + 's';
+                    flake.style.animationDelay = (-Math.random() * 14) + 's';
+                    snow.appendChild(flake);
+                }
+            }
+
+            const forest = document.getElementById('shared-winter-forest');
+            if (forest && forest.dataset.built !== '1') {
+                forest.dataset.built = '1';
+                forest.innerHTML = `
+                    <svg viewBox="0 0 1200 120" width="100%" height="100%" preserveAspectRatio="none">
+                        <path d="M0 120 L0 72 L35 42 L70 74 L115 34 L160 76 L210 46 L260 78 L320 40 L375 80 L440 48 L505 82 L570 42 L635 80 L700 46 L765 82 L830 38 L895 78 L955 44 L1015 80 L1075 36 L1135 76 L1200 44 L1200 120 Z" fill="#132b20" opacity="0.92" />
+                        <path d="M0 120 L0 84 L55 56 L110 86 L180 50 L250 88 L330 58 L410 90 L490 54 L570 88 L655 56 L740 90 L825 52 L910 88 L995 56 L1080 88 L1145 54 L1200 82 L1200 120 Z" fill="#1c3f2f" />
+                        <path d="M0 96 Q 300 82, 600 96 T 1200 94 L 1200 120 L 0 120 Z" fill="#e9f7ef" />
+                    </svg>
+                `;
+            }
+        }
+
+        function applyPageThemes() {
+            let mood = 'forest';
+            let winter = false;
+            try {
+                mood = localStorage.getItem(MOOD_KEY) || localStorage.getItem('siteTheme') || 'forest';
+                winter = localStorage.getItem(WINTER_KEY) === '1';
+            } catch (e) {}
+
+            const body = document.body;
+            body.classList.remove('mode-fireflies', 'fireflies-theme-active', 'mode-fog', 'mode-mist');
+
+            if (mood === 'fireflies') {
+                body.classList.add('mode-fireflies', 'fireflies-theme-active');
+                spawnSharedFireflies();
+            } else if (mood === 'mist' || mood === 'fog') {
+                clearSharedFireflies();
+                body.classList.add('mode-fog', 'mode-mist');
+            } else {
+                clearSharedFireflies();
+            }
+
+            body.classList.toggle('winter-theme-active', winter);
+            if (winter) ensureSharedWinter();
         }
 
         function escapeHTML(str) {
@@ -272,28 +483,6 @@
                 }, true);
             }
 
-            const firefliesLayer = document.getElementById('fireflies-layer');
-            if (firefliesLayer && firefliesLayer.children.length === 0) {
-                for (let i = 0; i < 28; i++) {
-                    const dot = document.createElement('div');
-                    dot.className = 'firefly-dot';
-                    dot.style.left = Math.random() * 100 + 'vw';
-                    dot.style.top = (Math.random() * 100 + 10) + 'vh';
-                    dot.style.animationDuration = (6 + Math.random() * 8) + 's, ' + (1.5 + Math.random() * 2) + 's';
-                    dot.style.animationDelay = (Math.random() * 4) + 's';
-                    firefliesLayer.appendChild(dot);
-                }
-            }
-
-            // Викликаємо в самому кінці, щоб перебити можливі зміни класів з інших скриптів
-            syncAtmosphereFromStorage();
-            setTimeout(syncAtmosphereFromStorage, 50);
-        });
-
-        window.addEventListener('load', syncAtmosphereFromStorage);
-    </script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
             const targets = document.querySelectorAll(
                 'section, .theory-card, .capsule-card, .zigzag-row, .pillow-message-card, .day-record-card'
             );
@@ -338,7 +527,12 @@
             } else {
                 targets.forEach(el => el.classList.add('is-visible'));
             }
+
+            applyPageThemes();
         });
+
+        window.addEventListener('storage', applyPageThemes);
+        window.addEventListener('load', applyPageThemes);
     </script>
 </body>
 </html>
