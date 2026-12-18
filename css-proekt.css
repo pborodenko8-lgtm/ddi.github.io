@@ -1959,3 +1959,444 @@ button.btn,
         height: 70px;
     }
 }
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #0e1a06;
+    color: #eef7dc;
+    transition: background-color 0.45s ease, color 0.35s ease;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+    max-width: 100%;
+}
+
+a {
+    color: #d4ff70;
+}
+
+/* Навігація */
+.main-nav {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: rgba(14, 24, 7, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(212, 255, 112, 0.25);
+}
+
+.main-nav a,
+.winter-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid rgba(212, 255, 112, 0.35);
+    background: rgba(24, 40, 12, 0.85);
+    color: #eef7dc;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.25s ease;
+}
+
+.main-nav a.active,
+.main-nav a:hover {
+    background: #9ACD32;
+    color: #152006;
+    border-color: #e6ff9e;
+}
+
+/* Основні контейнери та картки */
+.top-header,
+.main-content {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 18px 16px;
+}
+
+.hero-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 20px;
+    align-items: center;
+}
+
+.section-block,
+.sos-spotlight-section,
+.forest-portal,
+.theory-card,
+.capsule-card,
+.sos-box-card,
+.owl-game-card,
+.zigzag-row,
+.sleep-form-section,
+.stats-card-box,
+.day-record-card,
+.pillow-message-card {
+    background: rgba(18, 30, 9, 0.9);
+    border: 1px solid rgba(212, 255, 112, 0.3);
+    border-radius: 22px;
+    padding: 18px;
+    margin-top: 16px;
+    min-width: 0;
+}
+
+.diary-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(212, 255, 112, 0.35);
+    background: rgba(10, 18, 5, 0.9);
+    color: #f4ffe0;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.contact-btn,
+.btn-pill,
+.mood-chip,
+.sos-sit-btn,
+.sos-mini-btn {
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+}
+
+.contact-btn {
+    width: 100%;
+    padding: 11px 16px;
+    background: #9ACD32;
+    color: #152006;
+    border: 1px solid #e6ff9e;
+    font-size: 0.95rem;
+}
+
+.theory-grid,
+.capsules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.capsules-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.zigzag-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 18px;
+    align-items: center;
+}
+
+.chart-days-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.day-pill-mini {
+    background: rgba(154, 205, 50, 0.14);
+    border: 1px solid rgba(212, 255, 112, 0.35);
+    border-radius: 12px;
+    padding: 4px 8px;
+    font-size: 0.78rem;
+    color: #e8f5c8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hours-badge {
+    background: rgba(154, 205, 50, 0.2);
+    border: 1px solid rgba(212, 255, 112, 0.45);
+    color: #d4ff70;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 24px 12px 96px;
+    color: rgba(232, 245, 200, 0.75);
+    font-size: 0.85rem;
+}
+
+/* Новорічна / зимова тема на всіх сторінках */
+body.winter-theme-active {
+    background-color: #091711 !important;
+    background-image:
+        radial-gradient(circle at 18% 12%, rgba(255, 226, 138, 0.16), transparent 36%),
+        radial-gradient(circle at 82% 14%, rgba(168, 230, 196, 0.16), transparent 40%),
+        linear-gradient(180deg, #0b1f17 0%, #10291e 55%, #07130e 100%) !important;
+    color: #effaf3 !important;
+}
+
+body.winter-theme-active .main-nav {
+    background: rgba(9, 22, 16, 0.95) !important;
+    border-bottom-color: rgba(255, 226, 138, 0.35) !important;
+}
+
+body.winter-theme-active .main-nav a.active,
+body.winter-theme-active .main-nav a:hover {
+    background: linear-gradient(135deg, #ffe28a, #b7e4c7) !important;
+    color: #0d1d15 !important;
+    border-color: #ffffff !important;
+}
+
+body.winter-theme-active .winter-toggle-btn {
+    background: linear-gradient(135deg, #ffe28a, #b7e4c7) !important;
+    color: #0d1d15 !important;
+    border-color: #ffffff !important;
+}
+
+body.winter-theme-active .section-block,
+body.winter-theme-active .sos-spotlight-section,
+body.winter-theme-active .forest-portal,
+body.winter-theme-active .theory-card,
+body.winter-theme-active .capsule-card,
+body.winter-theme-active .sos-box-card,
+body.winter-theme-active .owl-game-card,
+body.winter-theme-active .zigzag-row,
+body.winter-theme-active .sleep-form-section,
+body.winter-theme-active .stats-card-box,
+body.winter-theme-active .day-record-card,
+body.winter-theme-active .pillow-message-card {
+    background: rgba(12, 29, 22, 0.92) !important;
+    border-color: rgba(255, 226, 138, 0.35) !important;
+}
+
+body.winter-theme-active h1,
+body.winter-theme-active h2,
+body.winter-theme-active h3,
+body.winter-theme-active a {
+    color: #ffe28a !important;
+}
+
+body.winter-theme-active .contact-btn {
+    background: linear-gradient(135deg, #ffe28a, #b7e4c7) !important;
+    color: #0d1d15 !important;
+    border-color: #ffffff !important;
+}
+
+#winter-garland {
+    position: fixed;
+    top: 46px;
+    left: 0;
+    right: 0;
+    height: 36px;
+    pointer-events: none;
+    z-index: 880;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background:
+        radial-gradient(circle at 8% 12px, rgba(255, 226, 138, 0.92) 0 3px, rgba(255, 226, 138, 0.22) 8px, transparent 16px),
+        radial-gradient(circle at 22% 20px, rgba(255, 138, 138, 0.88) 0 3px, rgba(255, 138, 138, 0.2) 8px, transparent 16px),
+        radial-gradient(circle at 36% 11px, rgba(168, 245, 200, 0.88) 0 3px, rgba(168, 245, 200, 0.2) 8px, transparent 16px),
+        radial-gradient(circle at 64% 11px, rgba(168, 245, 200, 0.88) 0 3px, rgba(168, 245, 200, 0.2) 8px, transparent 16px),
+        radial-gradient(circle at 78% 20px, rgba(255, 138, 138, 0.88) 0 3px, rgba(255, 138, 138, 0.2) 8px, transparent 16px),
+        radial-gradient(circle at 92% 12px, rgba(255, 226, 138, 0.92) 0 3px, rgba(255, 226, 138, 0.22) 8px, transparent 16px);
+}
+
+body.winter-theme-active #winter-garland {
+    opacity: 0.95;
+}
+
+#winter-snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 885;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+body.winter-theme-active #winter-snow {
+    opacity: 1;
+}
+
+.winter-flake {
+    position: absolute;
+    top: -12px;
+    border-radius: 999px;
+    background: rgba(245, 255, 250, 0.88);
+    animation: winterFlakeFall linear infinite;
+}
+
+@keyframes winterFlakeFall {
+    0% {
+        transform: translate3d(0, -12px, 0);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.85;
+    }
+    85% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translate3d(18px, 104vh, 0);
+        opacity: 0;
+    }
+}
+
+#winter-forest-bottom {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 84px;
+    pointer-events: none;
+    z-index: 875;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+body.winter-theme-active #winter-forest-bottom {
+    opacity: 0.95;
+    transform: translateY(0);
+}
+
+/* АДАПТАЦІЯ ПІД ТЕЛЕФОН */
+@media (max-width: 768px) {
+    html,
+    body {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+        font-size: 15px;
+    }
+
+    .main-nav {
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 8px 10px !important;
+        gap: 6px !important;
+    }
+
+    .main-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .main-nav a,
+    .winter-toggle-btn {
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+        font-size: 0.76rem !important;
+        padding: 6px 11px !important;
+        min-height: 34px;
+    }
+
+    .top-header,
+    .main-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 12px 10px !important;
+    }
+
+    .hero-split,
+    .diary-layout,
+    .theory-grid,
+    .capsules-grid,
+    .zigzag-row {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    .section-block,
+    .sos-spotlight-section,
+    .forest-portal,
+    .theory-card,
+    .capsule-card,
+    .sos-box-card,
+    .owl-game-card,
+    .zigzag-row,
+    .sleep-form-section,
+    .stats-card-box,
+    .day-record-card,
+    .pillow-message-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 13px !important;
+        border-radius: 16px !important;
+        margin-top: 12px !important;
+    }
+
+    h1 {
+        font-size: 1.75rem !important;
+        line-height: 1.15 !important;
+    }
+
+    h2 {
+        font-size: 1.2rem !important;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 16px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    #winter-garland {
+        top: 42px;
+        height: 28px;
+    }
+
+    #winter-forest-bottom {
+        height: 60px;
+    }
+}
