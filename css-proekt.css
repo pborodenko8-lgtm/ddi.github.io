@@ -1749,3 +1749,213 @@ body.mode-mist .floating-top-btn {
         font-size: 0.8rem;
     }
 }
+/* Універсальні правила, щоб жодна сторінка не розтягувалася по горизонталі на телефоні */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+    max-width: 100%;
+}
+
+/* Акуратне заокруглення для карток і плашок на всіх сторінках */
+.section-block,
+.sos-spotlight-section,
+.forest-portal,
+.theory-card,
+.capsule-card,
+.sos-box-card,
+.owl-game-card,
+.zigzag-row,
+.pillow-message-card,
+.day-record-card,
+.podcast-card,
+.breath-card,
+.contact-card,
+.about-card,
+.todo-box,
+.form-card {
+    border-radius: 24px;
+    min-width: 0;
+}
+
+.tag-pill,
+.step-badge,
+.capsule-num,
+.owl-score-pill,
+.winter-badge,
+.mood-chip,
+.btn-pill,
+button.btn,
+.sos-sit-btn,
+.sos-mini-btn,
+.winter-toggle-btn,
+.filter-btn,
+.timer-btn {
+    border-radius: 999px;
+}
+
+@media (max-width: 768px) {
+    body {
+        font-size: 15px;
+    }
+
+    /* Горизонтальне меню без виходу за край екрана */
+    .main-nav {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 10px;
+    }
+
+    .main-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .main-nav a,
+    .winter-toggle-btn {
+        flex: 0 0 auto;
+        font-size: 0.76rem;
+        padding: 6px 11px;
+        white-space: nowrap;
+        min-height: 34px;
+    }
+
+    /* Шапка та герої */
+    .top-header,
+    .hero-split {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 14px 12px;
+    }
+
+    .hero-left h1,
+    h1 {
+        font-size: 1.9rem;
+        line-height: 1.15;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+        line-height: 1.25;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .hero-actions .btn-pill,
+    .hero-actions button {
+        width: 100%;
+        justify-content: center;
+        min-height: 40px;
+    }
+
+    /* Секції та картки на всіх сторінках */
+    .section-block,
+    .sos-spotlight-section {
+        padding: 14px 12px;
+        border-radius: 18px;
+    }
+
+    .theory-card,
+    .capsule-card,
+    .sos-box-card,
+    .owl-game-card,
+    .pillow-message-card,
+    .day-record-card,
+    .podcast-card,
+    .breath-card,
+    .contact-card,
+    .about-card,
+    .todo-box,
+    .form-card {
+        padding: 13px;
+        border-radius: 16px;
+    }
+
+    /* Усі сітки в одну колонку на вузьких екранах */
+    .theory-grid,
+    .capsules-grid,
+    .zigzag-row,
+    .sos-layout-grid,
+    .podcasts-grid,
+    .breath-grid,
+    .contacts-grid,
+    .about-grid,
+    .diary-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* Фільтри, чіпи, кнопки в 1–2 зручні колонки */
+    .portal-controls {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .portal-controls .mood-chip {
+        width: 100%;
+        justify-content: center;
+        min-height: 36px;
+    }
+
+    .sos-situations,
+    .filter-bar,
+    .timer-controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .sos-sit-btn,
+    .filter-btn,
+    .timer-btn {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        min-height: 36px;
+        font-size: 0.76rem;
+    }
+
+    /* Форми, поля вводу та списки завдань */
+    input,
+    select,
+    textarea {
+        width: 100%;
+        max-width: 100%;
+        font-size: 16px; /* запобігає авто-зуму в iOS Safari */
+    }
+
+    .todo-row,
+    .todo-item,
+    .list-item {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    /* Зимові декорації на мобільному не перекривають контент */
+    #winter-garland {
+        top: 42px;
+        height: 30px;
+    }
+
+    #winter-forest-bottom {
+        height: 70px;
+    }
+}
